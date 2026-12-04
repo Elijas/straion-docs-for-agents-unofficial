@@ -1,7 +1,7 @@
 ---
 title: "CLI changelog"
 source: https://straion.com/docs/changelog
-description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.28, published November 20, 2026."
+description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.29, published December 4, 2026."
 section: "References"
 order: 21
 prev: cli-api-reference.md
@@ -19,6 +19,17 @@ npm install -g @straion/cli@latest
 
 To hear about new releases, subscribe to the [RSS feed](https://straion.com/docs/changelog/rss.xml). The
 [CLI reference](cli-api-reference.md) describes every command.
+
+## 0.1.29
+
+December 4, 2026
+
+- **Feature:** `straion find-rules` now ends the line of a rule that blocks the change when violated with `[blocking]`.
+- **Fix:** `straion find-rules` no longer gives C++ rules to tasks that only touch C files. A task whose only C or C++ files are `.h` headers now counts as both C and C++, so it keeps the rules of both languages. Before, every C task also got the C++ rules.
+- **Fix:** `straion import-rules` now validates rules and collections like `straion source repo sync` and accepts a `gate` on a rule. A `deny` gate is kept when importing into, or connecting, a rules repository.
+- **Feature:** Agents can now read and write the audit trail in `~/.straion/audit`, the logs in `~/.straion/logs` and `~/.straion/credentials.json`. Before, the hooks denied every file write or shell command that named these paths, which also stopped an agent from reading its own trail with `cat` or `tail`. The hooks still deny `straion audit` subcommands that only the hooks run.
+- **Fix:** `straion find-rules` now starts its output with a `Rules for:` line per file, naming the repository whose rules were matched. Before, nothing showed which repository a file was matched to, so a path missing its submodule folder silently got the parent repository’s rules instead of the submodule’s.
+- **Fix:** `straion find-rules` now warns when a file in `--files` does not exist where given but does exist inside a submodule, and names the full path to use instead.
 
 ## 0.1.28
 
