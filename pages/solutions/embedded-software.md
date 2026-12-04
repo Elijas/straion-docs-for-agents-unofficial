@@ -105,7 +105,7 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Cursor. Your source code never leaves the developer's machine.
 
-![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b0582111ac3dd9075fbe9d9) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b0582111ac3dd9075fbe9d9) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b0582111ac3dd9075fbe9d9) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b0582111ac3dd9075fbe9d9)
+![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b12d1460cf9629195e799f6) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b12d1460cf9629195e799f6) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b12d1460cf9629195e799f6) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b12d1460cf9629195e799f6)
 
 Same prompt, two outcomes 
 
