@@ -76,15 +76,15 @@ Start a fresh agent session afterwards, since skills are loaded at session start
 
 Setup steps live on the [SAML SSO](sso.md) page.
 
-### ”The connection is not setup for login. Please contact your organization admin!”
+### “The connection is not setup for login. Please contact your organization admin!”
 
 No SAML connection exists for that subdomain. Check the spelling (the subdomain is the slug in your workspace URL — `acme` for `acme.straion.app`) and confirm the connection exists on the Identity & provisioning page.
 
-### ”User not part of organization”
+### “User not part of organization”
 
 SSO authenticated the user, but they aren’t a member of your Straion organization yet. [Invite them](invite-users.md) or provision them via [SCIM](scim.md) first. The email address in your IdP must match their Straion account email exactly.
 
-### ”SAML connection could not be created / updated”
+### “SAML connection could not be created / updated”
 
 Straion couldn’t fetch or parse the metadata. Two common causes:
 
@@ -103,7 +103,7 @@ Setup steps live on the [SCIM provisioning](scim.md) page.
 
 The bearer token doesn’t match. Copy the **SCIM Secret** again (use the copy button — a revealed secret can be mis-selected) and make sure the authentication mode is *HTTP Header / Bearer token*. If the connection was deleted and recreated in Straion, the old secret is no longer valid.
 
-### ”User already exists” when assigning someone
+### “User already exists” when assigning someone
 
 The user was already provisioned through this connection — usually after retrying a partially failed assignment. Unassign and re-assign them, or check whether they already appear in User Management.
 
