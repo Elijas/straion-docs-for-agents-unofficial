@@ -14,11 +14,11 @@ with your engineering standards, at every step from first prompt to merge.
 Built for lead engineers, platform teams, engineering managers, and any team already using
 Claude Code, Codex, Cursor, or GitHub Copilot.
 
-[Start free trial](https://straion.app/auth/signup)  [See how it works](how-it-works.md)
+[Start free trial](https://straion.app/auth/signup)   [See how it works](how-it-works.md)
 
 Works with
 
-![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b18090c59b170e2c4b2e005)![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b18090c59b170e2c4b2e005)![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b18090c59b170e2c4b2e005)![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b18090c59b170e2c4b2e005)
+![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b195a07fe2e6a1455dbbe87) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b195a07fe2e6a1455dbbe87)
 
 straion governance check
 
@@ -135,7 +135,7 @@ Who it's for
 Straion is most useful once your team has adopted an AI coding agent and discovered the output
 needs consistent guardrails.
 
-Lead engineers
+Lead engineers 
 
 ### Stop repeating yourself in review
 
@@ -143,7 +143,7 @@ Your architecture decisions (repository patterns, required abstractions, service
 
 Plan Validation · ↓ Rework
 
-Platform teams
+Platform teams 
 
 ### Publish once. Enforced everywhere.
 
@@ -151,7 +151,7 @@ Define a standard a single time and Straion scopes it to the right team, repo, a
 
 Rule Hub + Dynamic Rule Selection
 
-Engineering managers
+Engineering managers 
 
 ### Review for judgment. See where it slips.
 
@@ -159,7 +159,7 @@ Validation happens before the PR, so senior engineers review for intent instead 
 
 Plan Validation + Reporting · 8 hrs/week back per senior engineer
 
-Teams using AI tools
+Teams using AI tools 
 
 ### Output that matches your standards, the first time
 

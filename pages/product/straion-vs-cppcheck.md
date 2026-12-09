@@ -22,7 +22,7 @@ review, after the code exists. Then the work goes back to be generated again. St
 the rules in the agent's context at plan, prompt and generation time, so most violations
 never get written.
 
-  
+ 
 
 Straion acts at plan, prompt and generation time. The continuous audit records which rules
 applied and what happened to each one.
