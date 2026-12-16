@@ -1,7 +1,7 @@
 ---
 title: "CLI changelog"
 source: https://straion.com/docs/changelog
-description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.29, published December 4, 2026."
+description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026."
 section: "References"
 order: 21
 prev: cli-api-reference.md
@@ -19,6 +19,20 @@ npm install -g @straion/cli@latest
 
 To hear about new releases, subscribe to the [RSS feed](https://straion.com/docs/changelog/rss.xml). The
 [CLI reference](cli-api-reference.md) describes every command.
+
+## 0.1.30
+
+December 15, 2026
+
+- **Feature:** With the hooks installed, a shell command that runs `straion find-rules` and keeps only part of its output is refused, and the agent is told to run it again and read the whole list. The cutters are `head`, `tail` (not `tail -n +N`), `sed -n` with line numbers, `sed Nq` and `grep -m`, later in the same pipeline, also behind wrappers such as `timeout 120` or `npx -y`, inside a subshell and inside an unquoted `$(…)`. A cutter on a file the output was saved to with `>` or `tee` is refused too, directly or after `cat` and similar commands read it. A later, unrelated command such as `; head README.md` is allowed, and so is `straion find-rules --help` cut. Wrappers are now also recognised when the hook refuses a hook-only `straion audit` call, so `timeout 5 straion audit record` is refused from audit mode `trail` up.
+- **Feature:** With automode on, the rules index an agent gets at session start now tells it to run `straion find-rules` for the parts it will change, and read the whole list, before it designs or writes code. This reaches Claude Code, Codex, Cursor and GitHub Copilot.
+- **Fix:** A verdict is asked again less often. A change that another agent session makes no longer reopens a verdict of your session. Only changes by your session’s agent and changes you make yourself do. A verdict the agent recorded without editing files now reopens only when the files it looked at change, not on any change. If it looked at no files, it reopens when your session’s agent changes a file afterwards.
+- **Fix:** The end of a turn is no longer held for rules without a verdict when no file changed in that turn. Outside a git repository the turn is still held, because changes can’t be seen there.
+- **Feature:** In Claude Code, the agent now asks you in Claude Code’s own question dialog before it records a rule violation as accepted or the rule as not applicable. The dialog shows the rule, its collection, the agent’s reason and the files, and you pick fix, accept or not applicable. Straion records your pick in the audit trail as confirmed by you. The agent cannot record accepted or not applicable until you answer. Run `straion setup` to update the hooks. Until you do, the agent tells you that your answer cannot be captured.
+- **Fix:** Straion’s file copies under `.git/straion` no longer pile up after an agent session stops in the middle of a tool call. Such a call now keeps at most one copy of each file.
+- **Feature:** The experimental opencode support is removed. `straion setup` no longer offers opencode, and `--agent opencode` is rejected. If you set it up before, remove the straion plugin entry from your opencode config.
+- **Fix:** When the agent records several verdicts in one call and one of them accepts a violation of a rule that blocks violations outright, only that verdict is refused. The others are recorded, so the agent no longer sends them all again.
+- **Fix:** When the agent changes code after recording its verdicts, the end of the turn is held again so it re-records the verdicts that change reopened. Before, a turn that had been held once ended anyway, and the agent could report every rule as decided while some were open again.
 
 ## 0.1.29
 

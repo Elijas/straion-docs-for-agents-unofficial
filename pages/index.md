@@ -39,7 +39,7 @@ and when. Your next audit gets an answer instead of a shrug.
 
 [Read how to catch violations before review](blog/rule-violations-code-review.md)
 
-   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b195a07fe2e6a1455dbbe87)
+   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b212725fa4bc85c304bef5e)
 
 ---
 
@@ -188,7 +188,7 @@ Catch mistakes before they cost tokens. Validate your AI's proposed approach aga
 
 Claude Code, Codex, GitHub Copilot & Cursor ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
 
-![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b195a07fe2e6a1455dbbe87) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b195a07fe2e6a1455dbbe87)
+![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b212725fa4bc85c304bef5e) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b212725fa4bc85c304bef5e) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b212725fa4bc85c304bef5e) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b212725fa4bc85c304bef5e)
 
 ### Rules Live in Your Git
 
@@ -206,6 +206,12 @@ Demo
 
 ## See Straion in action
 
+Straion demo
+
+This video plays from YouTube. YouTube sets cookies when it loads.
+
+[Watch on YouTube](https://www.youtube.com/watch?v=5hUG40uBU-g)
+
 ## Get started in under 5 minutes, stay on track as you scale
 
 Your architecture rules, security policies, and coding standards, automatically in
@@ -222,7 +228,7 @@ Partners
 
 ## Shaping the future with our pilot partners
 
-[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b195a07fe2e6a1455dbbe87)](https://www.dynatrace.com/)
+[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b212725fa4bc85c304bef5e)](https://www.dynatrace.com/)
 
 Ready to join?
 
@@ -237,8 +243,8 @@ Funding
 
 ## Supported & funded by
 
-[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b195a07fe2e6a1455dbbe87)](https://marathon.vc/)
+[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b212725fa4bc85c304bef5e)](https://marathon.vc/)
 
-[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b195a07fe2e6a1455dbbe87)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b195a07fe2e6a1455dbbe87) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b195a07fe2e6a1455dbbe87)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b195a07fe2e6a1455dbbe87)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b195a07fe2e6a1455dbbe87)](https://daytona.io/startups?utm_source=straion.com)
+[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b212725fa4bc85c304bef5e)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b212725fa4bc85c304bef5e) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b212725fa4bc85c304bef5e)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b212725fa4bc85c304bef5e)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b212725fa4bc85c304bef5e)](https://daytona.io/startups?utm_source=straion.com)
 
 ---
