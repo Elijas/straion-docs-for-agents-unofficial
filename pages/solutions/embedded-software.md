@@ -105,7 +105,7 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Cursor. Your source code never leaves the developer's machine.
 
-![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b195a07fe2e6a1455dbbe87) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b195a07fe2e6a1455dbbe87) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b195a07fe2e6a1455dbbe87)
+![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b212725fa4bc85c304bef5e) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b212725fa4bc85c304bef5e) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b212725fa4bc85c304bef5e) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b212725fa4bc85c304bef5e)
 
 Same prompt, two outcomes 
 
@@ -301,3 +301,5 @@ qualified. No credit card required.
 
 We'll go through your rule pack, your agent setup, and how a deviation gets recorded and
 approved. Bring your safety lead.
+
+Pick a time for a call. The booking calendar loads from cal.com.
