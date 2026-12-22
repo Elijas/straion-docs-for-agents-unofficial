@@ -16,7 +16,7 @@ AI Coding Agents  Engineering Leadership  Git  Straion  Product
 
 Straion already gets your rules to every agent in your organization. Rule bindings let you decide, as code, which repositories each rule reaches. Every change goes through a pull request.
 
-Straion already gets your rules to every agent in your organization. A developer in any repository, on Claude Code, Codex, Cursor, or GitHub Copilot, gets the rules that fit their task. Nobody copies a CLAUDE.md from repo to repo anymore.
+Straion already gets your rules to every agent in your organization. A developer in any repository, on Claude Code, Codex, Grok Build, or GitHub Copilot, gets the rules that fit their task. Nobody copies a CLAUDE.md from repo to repo anymore.
 
 Until now, you had two choices for where a rule applied. Rules you create in the Straion app apply to every repository. Rules in a [connected repository](straion-rules-now-live-in-git.md) apply only to that repository. Most organizations need something in between.
 
@@ -80,7 +80,7 @@ Bindings build on [rules in Git](straion-rules-now-live-in-git.md). If your rule
 3. Protect the rules branch and require a review.
 4. Add your first binding as `bindings/<name>.yaml` and open a pull request.
 
-The [rule bindings docs](../docs/rule-bindings.md) walk you through each step and have more examples. The [binding file reference](../docs/binding-file-reference.md) lists every field.
+The [rule bindings docs](../docs/concepts/bindings.md) walk you through each step and have more examples. The [binding file reference](../docs/reference/binding-file-format.md) lists every field.
 
 Don’t need any of this? If your rules apply everywhere, or each repository only needs its own, you’re set. Bindings are for everything in between.
 
@@ -95,7 +95,7 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
@@ -107,7 +107,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Fabian Friedl
 

@@ -30,7 +30,7 @@ What you are asking for is a layer that makes an AI coding assistant usable insi
 
 ## The problem is not speed
 
-Teams that have rolled out Cursor, Claude Code, or GitHub Copilot are not struggling with output volume. They’re struggling with what happens when agents move fast in the wrong direction.
+Teams that have rolled out Grok Build, Claude Code, or GitHub Copilot are not struggling with output volume. They’re struggling with what happens when agents move fast in the wrong direction.
 
 When an agent skips a mandatory workflow step, violates your naming conventions, or ignores a compliance rule, the cost is on your team, in the form of review cycles, rework, and the growing suspicion that you can’t actually trust the tool for anything that matters.
 
@@ -80,7 +80,7 @@ Straion is not another place to store your `CLAUDE.md`. It’s the enforcement l
 
 Here’s what that looks like in practice:
 
-**One source of truth, not fifteen files.** You import your engineering standards once into Straion. Every developer on your team, whether they’re using Cursor, Claude Code, or GitHub Copilot, gets the same rules automatically, without touching a file in any repo.
+**One source of truth, not fifteen files.** You import your engineering standards once into Straion. Every developer on your team, whether they’re using Grok Build, Claude Code, or GitHub Copilot, gets the same rules automatically, without touching a file in any repo.
 
 **Context injection that scales.** Dumping every rule into every session hits the context ceiling immediately. Straion selects the rules relevant to the current task, based on implementation step, team, project, domain, and stack, and injects only what’s needed. This is especially important once you have more than a handful of rules.
 
@@ -109,13 +109,13 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Katrin Freihofner
 

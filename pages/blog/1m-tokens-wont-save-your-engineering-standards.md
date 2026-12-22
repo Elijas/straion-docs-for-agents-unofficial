@@ -312,7 +312,7 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
@@ -350,7 +350,7 @@ Sourcegraph. (2026). *CodeScaleBench: Testing coding agents on large codebases a
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Lukas Holzer
 

@@ -33,7 +33,7 @@ Because organizational context is missing.
 
 Today, we’re announcing that **Straion raised a €1.1M seed round led by [Marathon Venture Capital](https://marathon.vc/)** to solve this problem.
 
-![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b212725fa4bc85c304bef5e)
+![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2a396ac8af4c6ce5c059f5)
 
 ## The problem we’re building for
 
@@ -66,7 +66,7 @@ Straion helps teams:
 1. **Centralize engineering standards** in one rule hub.
 2. **Select relevant rules dynamically** for each task.
 3. **Validate plans before implementation**, not only after code generation.
-4. **Integrate into existing workflows** (Claude Code, Cursor, Copilot, and others).
+4. **Integrate into existing workflows** (Claude Code, Grok Build, Copilot, and others).
 
 The goal is straightforward:
 **increase development speed, minimize drift, and strengthen confidence in the reliability of generated code.**
@@ -101,15 +101,15 @@ If you lead an engineering team and want to stop AI drift before review, we’d 
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Lukas Holzer
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Katrin Freihofner
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Fabian Friedl
 

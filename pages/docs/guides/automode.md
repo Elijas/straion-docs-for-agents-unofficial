@@ -1,14 +1,14 @@
 ---
-title: "Automode"
-source: https://straion.com/docs/automode
+title: "Turn on Automode"
+source: https://straion.com/docs/guides/automode
 description: "Automode makes your agent look up your rules before it changes code, in every session. You turn it on once and keep working as usual."
-section: "Using Straion"
-order: 14
-prev: validate-code.md
-next: audit-trail.md
+section: "Guides"
+order: 11
+prev: check-compliance.md
+next: read-the-audit-report.md
 ---
 
-# Automode
+# Turn on Automode
 
 Automode makes sure your agent asks Straion for your rules in every session. Without it, the agent only asks when you use one of Straion’s skills (e.g. `/straion-implement`).
 
@@ -18,7 +18,7 @@ You don’t change how you work. You give the agent a task, and it looks up the 
 
 Most of the time, nothing. The agent looks up the rules on its own and gets on with the task.
 
-![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b212725fa4bc85c304bef5e)
+![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b2a396ac8af4c6ce5c059f5)
 
 Every so often, the agent changes code without looking anything up. Then it doesn’t hand the work back to you yet. Straion sends it back once to find the rules and check its change against them. You see this note:
 
@@ -38,13 +38,13 @@ A few things never trigger it:
 - **A second try.** Straion sends the agent back only once, so your agent never gets stuck.
 - **Files outside your repository.** Automode only watches the git repository you’re working in.
 
-Every rule search lands in the [audit trail](audit-trail.md). So for any session, you can see whether the agent looked up your rules.
+Every rule search lands in the [audit trail](../concepts/audit-trail.md). So for any session, you can see whether the agent looked up your rules.
 
-## Turn on Automode
+## Set it up
 
 ### Prerequisites
 
-- The Straion CLI and the Straion plugin for your coding agent. See [Getting Started](getting-started.md).
+- The Straion CLI and the Straion plugin for your coding agent. See [Getting Started](../get-started/quickstart.md).
 - A project in a git repository.
 
 ### Step 1: Turn it on
@@ -129,6 +129,6 @@ It doesn’t check:
 - whether the agent searched for the right task
 - whether the code follows the rules it found
 
-The [audit trail](audit-trail.md) covers that part. It shows whether the agent followed each rule, and who approved any exceptions.
+The [audit trail](../concepts/audit-trail.md) covers that part. It shows whether the agent followed each rule, and who approved any exceptions.
 
-Automode works with every [audit trail](audit-trail.md#audit-mode-setting) setting.
+Automode works with every [audit trail](read-the-audit-report.md#audit-mode-setting) setting.

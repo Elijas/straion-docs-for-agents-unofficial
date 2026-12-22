@@ -95,7 +95,7 @@ Yes, and that’s a requirement rather than a gap. Accepting a violation with a 
 
 ### Which coding agents does this work with?
 
-Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), and Cursor are supported.
+Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), and Grok Build are supported.
 
 None of the logic is tied to a specific agent. Each additional one is a small adapter, not a second implementation.
 
@@ -122,17 +122,17 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Fabian Friedl
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Katrin Freihofner
 

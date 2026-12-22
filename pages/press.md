@@ -4,7 +4,7 @@ source: https://straion.com/press
 description: "Press kit, media assets, and Straion press release in German and English."
 ---
 
-![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b212725fa4bc85c304bef5e)
+![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2a396ac8af4c6ce5c059f5)
 
 ---
 
@@ -20,7 +20,7 @@ range of sizes.
 For interview opportunities or to schedule a product demonstration, please contact
 [team@straion.com](mailto:team@straion.com).
 
-[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b212725fa4bc85c304bef5e) 
+[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 From left to right: Fabian Friedl, Lukas Holzer, Katrin Freihofner
 
@@ -49,7 +49,7 @@ Straion, an Austrian AI startup based in Linz, has raised €1.1 million in seed
 by Marathon Venture Capital to help enterprises ship AI-generated code they can actually
 trust. The company also previously secured €280,000 in pre-seed support through government
 grants and the AWS startup program. As companies rapidly adopt AI coding agents like Claude
-Code, GitHub Copilot, and Cursor, Straion provides the missing layer of organizational
+Code, GitHub Copilot, and Grok Build, Straion provides the missing layer of organizational
 context that ensures AI-generated code follows internal standards, security rules, and
 architecture guidelines, unlocking the productivity benefits that AI promised.
 
@@ -122,7 +122,7 @@ Höhe von 1,1 Mio. € von Marathon Venture Capital erhalten, um Unternehmen dab
 KI-generierten Code zuverlässig in production einzusetzen. Zuvor sicherte sich das
 Unternehmen bereits 280.000 € Pre-Seed-Unterstützung durch staatliche Förderungen sowie das
 AWS Startup-Programm. Während Unternehmen KI-Coding-Agenten wie Claude Code, GitHub Copilot
-und Cursor zunehmend einsetzen, liefert Straion die fehlende organisatorische Kontextebene,
+und Grok Build zunehmend einsetzen, liefert Straion die fehlende organisatorische Kontextebene,
 die sicherstellt, dass KI-generierter Code interne Standards, Sicherheitsanforderungen und
 Architekturvorgaben einhält – und damit die von KI versprochenen Produktivitätsvorteile
 tatsächlich realisiert werden können.

@@ -1,14 +1,14 @@
 ---
-title: "Implement with rules"
-source: https://straion.com/docs/implement-with-rules
+title: "Build with rules"
+source: https://straion.com/docs/guides/build-with-rules
 description: "Use the straion-implement workflow to have Straion select relevant rules, validate your plan, generate constrained code, and check the output before you commit."
-section: "Using Straion"
-order: 10
-prev: best-practices.md
-next: validate-specs.md
+section: "Guides"
+order: 8
+prev: connect-a-rule-source.md
+next: example-prompts.md
 ---
 
-# Implement with rules
+# Build with rules
 
 The `/straion-implement` workflow guides AI-assisted development from the start. Straion selects the rules most relevant to your task, validates your existing spec or plan against those rules, builds an implementation plan constrained by those rules, generates code under those constraints, and then validates the output before you commit.
 
@@ -27,7 +27,7 @@ Trigger the skill directly:
 /straion-implement I want to add a password reset flow using email verification
 ```
 
-If you prefer not to use the slash command, you can phrase the request naturally and Claude will invoke the Straion skill automatically:
+If you prefer not to use the slash command, you can phrase the request naturally and your agent will invoke the Straion skill automatically:
 
 ```text
 Implement and validate the following task using Straion: [task description]
@@ -37,6 +37,8 @@ Implement and validate the following task using Straion: [task description]
 Use Straion to build [feature description]
 ```
 
+To have your agent look up rules in every session, not only when you use a skill, turn on [Automode](automode.md).
+
 ## What happens step by step
 
 ### 1. Rule selection
@@ -45,19 +47,19 @@ Straion queries your rules and matches rules to the task context, the feature de
 
 ### 2. Spec or task validation
 
-If you provide a spec or existing task definition, Straion validates it against the matched rules before planning begins. This catches gaps or conflicts at the cheapest possible stage, before any code is written. See [Validate specs](validate-specs.md) for details on how this works.
+If you provide a spec or existing task definition, Straion validates it against the matched rules before planning begins. This catches gaps or conflicts at the cheapest possible stage, before any code is written. See [Validate specs](check-compliance.md) for details on how this works.
 
 ### 3. Implementation planning
 
-Straion produces an implementation plan and validates it against the matched rules. Each step in the plan is checked for rule compliance before code generation starts. See [Validate implementation plans](validate-implementation-plan.md) for details on the plan validation report.
+Straion produces an implementation plan and validates it against the matched rules. Each step in the plan is checked for rule compliance before code generation starts. See [Validate implementation plans](check-compliance.md) for details on the plan validation report.
 
 ### 4. Code generation
 
 The AI generates code using the matched rules and any sample code they contain as explicit constraints. This replaces generic AI defaults with your team’s actual patterns.
 
-### 5. Code validation
+### 5. Audit trail
 
-After code is generated, Straion validates the output against the same matched rules and produces a validation report. Issues are surfaced before you commit, not during code review. See [Validate code](validate-code.md) for details on the code validation report.
+While the agent works, Straion records a verdict on every matched rule in the audit trail. The agent cannot finish until each rule is settled, and a violation that ships needs your approval. You read one audit report for the session before you commit. See [Audit trail](../concepts/audit-trail.md) for how it works and [Read the audit report](read-the-audit-report.md) for the steps.
 
 ## Example prompts
 

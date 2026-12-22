@@ -28,7 +28,7 @@ Straion is built to close this gap. It imports your existing standards, translat
 
 ## What you’d actually have to build
 
-“Inject our rules into Cursor” sounds like an easy project, doesn’t it?
+“Inject our rules into Grok Build” sounds like an easy project, doesn’t it?
 
 **Rule management layer**
 
@@ -36,7 +36,7 @@ Security leads, compliance teams, and architects need to define, version, and up
 
 **Multi-tool adapter layer**
 
-Rules need to reach Claude Code, Cursor, GitHub Copilot, Windsurf, and whatever ships next quarter. Each tool has a different injection mechanism, context format, and update cadence. Building adapters for each is not a one-time project. Every time a tool updates its API or context format, the adapters break. Someone has to catch that and fix it.
+Rules need to reach Claude Code, Grok Build, GitHub Copilot, Windsurf, and whatever ships next quarter. Each tool has a different injection mechanism, context format, and update cadence. Building adapters for each is not a one-time project. Every time a tool updates its API or context format, the adapters break. Someone has to catch that and fix it.
 
 **Selective context injection**
 
@@ -104,13 +104,13 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Katrin Freihofner
 
