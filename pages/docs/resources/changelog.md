@@ -1,11 +1,10 @@
 ---
 title: "CLI changelog"
-source: https://straion.com/docs/changelog
+source: https://straion.com/docs/resources/changelog
 description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026."
-section: "References"
+section: "Resources"
 order: 21
-prev: cli-api-reference.md
-next: troubleshooting.md
+prev: troubleshooting.md
 ---
 
 # CLI changelog
@@ -17,8 +16,8 @@ first. Run this to update to the latest version:
 npm install -g @straion/cli@latest
 ```
 
-To hear about new releases, subscribe to the [RSS feed](https://straion.com/docs/changelog/rss.xml). The
-[CLI reference](cli-api-reference.md) describes every command.
+To hear about new releases, subscribe to the [RSS feed](https://straion.com/docs/resources/changelog/rss.xml). The
+[CLI reference](../reference/cli.md) describes every command.
 
 ## 0.1.30
 

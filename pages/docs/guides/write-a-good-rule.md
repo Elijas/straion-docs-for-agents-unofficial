@@ -1,20 +1,20 @@
 ---
-title: "Best practices"
-source: https://straion.com/docs/best-practices
+title: "Write a good rule"
+source: https://straion.com/docs/guides/write-a-good-rule
 description: "How to write clear, well-formed rules that AI coding agents can interpret correctly"
-section: "Rules"
-order: 9
-prev: binding-file-reference.md
-next: implement-with-rules.md
+section: "Guides"
+order: 6
+prev: ../concepts/audit-trail.md
+next: connect-a-rule-source.md
 ---
 
-# Best practices
+# Write a good rule
 
-The following are some best practices for writing great rules. Straion’s import functionality produces rules in this format automatically, so imported rules already follow them. When you edit rules by hand in a [connected repository](connect-repository.md), these are the habits that keep them clear and machine-readable.
+The following are some best practices for writing great rules. Straion’s import functionality produces rules in this format automatically, so imported rules already follow them. When you edit rules by hand in a [connected repository](connect-a-rule-source.md), these are the habits that keep them clear and machine-readable.
 
 ## Start with an RFC 2119 keyword
 
-Every rule statement begins with an RFC 2119 keyword, and that keyword is the **first word** of the statement, in uppercase. [Core Concepts](core-concepts.md#how-a-rule-is-structured) explains what each keyword means and how Straion uses it. This page is about phrasing: lead with the keyword so both people and agents read the strength the same way.
+Every rule statement begins with an RFC 2119 keyword, and that keyword is the **first word** of the statement, in uppercase. [Core Concepts](../concepts/rules-and-collections.md#how-a-rule-is-structured) explains what each keyword means and how Straion uses it. This page is about phrasing: lead with the keyword so both people and agents read the strength the same way.
 
 - Good: `MUST reject requests without an Authorization header.`
 - Good: `SHOULD prefer composition over inheritance for shared behavior.`
@@ -58,4 +58,4 @@ int maxRetries = 3;
 ```
 ````
 
-See [Rule file format](rule-file-format.md) for the full anatomy of a rule file and how examples are structured.
+See [Rule file format](../reference/rule-file-format.md) for the full anatomy of a rule file and how examples are structured.

@@ -69,7 +69,7 @@ Always validate your plan and tasks with Straion.
 
 No 200-line rule dump that degrades performance. No nested markdown files bloating the context window. No duplicated standards across repos that nobody keeps in sync.
 
-Every AI coding tool, Claude Code, Cursor, Copilot, whatever your team uses reads this one line, checks in with Straion, and gets exactly the rules it needs. Nothing more.
+Every AI coding tool, Claude Code, Grok Build, Copilot, whatever your team uses reads this one line, checks in with Straion, and gets exactly the rules it needs. Nothing more.
 
 ---
 
@@ -82,7 +82,7 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
@@ -110,7 +110,7 @@ Gloaguen, T., Mündler, N., Müller, M., Raychev, V., & Vechev, M. (2026). *Eval
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Fabian Friedl
 

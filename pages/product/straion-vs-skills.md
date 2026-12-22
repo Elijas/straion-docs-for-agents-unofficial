@@ -1,7 +1,7 @@
 ---
 title: "\"I already have custom skills.What does Straion add?\""
 source: https://straion.com/product/straion-vs-skills
-description: "Already using custom skills in Claude Code or Cursor? Here's what Straion adds, and why the maintenance problem only grows at team scale."
+description: "Already using custom skills in Claude Code or Grok Build? Here's what Straion adds, and why the maintenance problem only grows at team scale."
 ---
 
 # "I already have custom skills. What does Straion add?"
@@ -122,7 +122,7 @@ Skills are all-or-nothing: when one fires its entire content lands in context, a
 
   Which AI coding tools does Straion work with?  
 
-Straion works with Claude Code, Codex, Cursor, and GitHub Copilot, including Copilot in VS Code and the GitHub Copilot CLI. It integrates through the official integration points of each agent, so your team keeps its existing workflow.
+Straion works with Claude Code, Codex, Grok Build, and GitHub Copilot, including Copilot in VS Code and the GitHub Copilot CLI. It integrates through the official integration points of each agent, so your team keeps its existing workflow.
 
  
 
@@ -130,7 +130,7 @@ Straion works with Claude Code, Codex, Cursor, and GitHub Copilot, including Cop
 
 Import your existing skills. See what Straion adds. No credit card required.
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build.
 
 [Start free trial
 →](https://straion.app/auth/signup)

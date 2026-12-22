@@ -1,414 +1,405 @@
 {
   "entries": {
     "https://straion.com/": {
-      "description": "Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Cursor, and Copilot.",
-      "etag": "W/\"79647c712798707047287905da2b867a-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Grok Build, and Copilot.",
+      "etag": "W/\"1e3ecf68c87f1256f5cee125df093611-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/index.md",
-      "sha256": "733ca6afadba1cd33a4db4cd9625b38daffac8eaf0abec3504b0a222d47945f6",
+      "sha256": "24240670c97f7f9c7a130786929f739af5b5061df898fd89fe9f9a94cae8de54",
       "title": "Make them code your way."
     },
     "https://straion.com/about-us": {
       "description": "We've seen this movie before. Straion keeps AI coding agents aligned with real engineering standards.",
-      "etag": "W/\"49115477d53e3a79114fc89957da4978-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"627a65411e20fed1a71de2f9d11f8154-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/about-us.md",
-      "sha256": "16d45bd42e880681d09df8ba0bc7ac6ffd9d53a706113c826afbb3655d228dfc",
+      "sha256": "d413addca0de934f787539be9608faa47feb15cd6f3e25458a03dcf7425bfc6a",
       "title": "We've Seen This Movie Before"
     },
     "https://straion.com/blog": {
       "description": "Insights on AI-assisted development, coding standards at scale, and building software that stays on track. Lessons, deep dives, and perspectives.",
-      "etag": "W/\"8fec73deaac64c40e2277177757c342c-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"1fbac8f84ca417ee5ea3e10ab3a9f0b6-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog.md",
-      "sha256": "86b9ec2a64647662717907b9016f4c2313e7e5e11b4810c9c5bb0561e9f4f020",
+      "sha256": "0d457c5f2c41a0b6e8410f979972aba8aad7429a27d34a200063d4fc7c6990a5",
       "title": "The Straion Blog"
     },
     "https://straion.com/blog/1m-tokens-wont-save-your-engineering-standards": {
       "description": "Sourcegraph data from 1,281 agent runs confirms the research: more context degrades AI coding performance. Why less context wins, and what it means for tools.",
-      "etag": "W/\"2921531e206e131712a4ff342fa7330a-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"262f86c2ff715e991a8c6d278b33f59a-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/1m-tokens-wont-save-your-engineering-standards.md",
-      "sha256": "87b4b068cbe4b7ae50190909a69f394a205ae83abcc55ccead311f4290c0fdca",
+      "sha256": "04888b96a288b9fbd2611238aa4a1037ca4eda2a50990efe5f74ae8cd616c583",
       "title": "1M Tokens Won't Save Your Engineering Standards"
     },
     "https://straion.com/blog/90-percent-rule-adherence-straion-coding-agents": {
       "description": "When Claude Code runs with Straion, rule adherence climbs into the 90%+ range. See how the automated context layer keeps AI code on your standards.",
-      "etag": "W/\"963c164e9a2e0c9508fae5fca1877a41-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"7afc1024bf063ff05f9a251a03aa9728-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/90-percent-rule-adherence-straion-coding-agents.md",
-      "sha256": "6316ca3df8dd81fceac0c82e922bf602cec997763a0fe14167f8147e16ab70c2",
+      "sha256": "117a392d2342b4b560bbbe2e5d1a93c005a0b7d02d9d7a278c1d1bc1f68d5a7f",
       "title": "90% Rule Adherence"
     },
     "https://straion.com/blog/audit-trail-in-claude-code": {
       "description": "straion-trail is a Claude Code mod that shows what Straion corrected while the agent works, and tells you when it waits for your approval.",
-      "etag": "W/\"1dd2b1d8894d9a187b47c529903c1be1-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"df040c65eb33858cf1dd8fc492198298-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/audit-trail-in-claude-code.md",
-      "sha256": "ee097d0f77dae72200cb44d31c0b274f2b21edf94c827a07f4410d08ac21499e",
+      "sha256": "2dfcc7244f780d7e7638b4c18b1372d01e341f379cdbe7c44aa54b6566039976",
       "title": "See the Straion Audit Trail Live in Claude Code"
     },
     "https://straion.com/blog/build-vs-buy-ai-coding-governance": {
       "description": "Building your own AI coding governance layer sounds like a config project. It isn't. Here is what it actually takes, and when buying is the smarter call.",
-      "etag": "W/\"e224956eb550b0f8ba904b77bd7f778b-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"46e3f9cdf25239221546dfb7a1663243-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/build-vs-buy-ai-coding-governance.md",
-      "sha256": "9f019954d785e09a09336a885c4383e899f7c21d06b7b2b26bcd3ddff90a4c3b",
+      "sha256": "af3620c0c90ac07b4f844049eebf7c29d148d03645c8e7407b53741e6b194485",
       "title": "The Real Cost of Building AI Coding Governance"
     },
     "https://straion.com/blog/delete-your-claude-md-science-says-so": {
       "description": "ETH Zurich research: LLM-generated AGENTS.md and CLAUDE.md files cut resolve rates and raise cost. The fix is delivering only the rules that matter, per task.",
-      "etag": "W/\"fae591e2c60578c1a58ce0d5bbf911c0-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"91aba46907acdfdf020b1b587606f7be-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/delete-your-claude-md-science-says-so.md",
-      "sha256": "1bc23039e73bafe629983957308480acb647d0654096d33d270cdc38a239d3d4",
+      "sha256": "1f0bc1ab4d432f0c1bcf8b38bf0385786d07383eee8fcda1cba8e26234885c4f",
       "title": "Your AGENTS.md is costing more than you think"
     },
     "https://straion.com/blog/developers-asked-anthropic-to-build-this": {
       "description": "A developer filed GitHub issue #14467 on claude-code describing exactly the problem Straion solves. We built it. Here is the full story.",
-      "etag": "W/\"3432619a2cec50b54a540ca52addc689-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"0948e101de89746caf00f0790af1d216-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/developers-asked-anthropic-to-build-this.md",
-      "sha256": "c3525867175ba3efda27c4b9c23537f4216ac60c6f39bb190125e6e85cfb7532",
+      "sha256": "95f6c56e44a4a454814f6d7f96478d040eba482eb5ef90f6e645513c0af1c084",
       "title": "Developers Asked Anthropic to Build This. We Did."
     },
     "https://straion.com/blog/rule-violations-code-review": {
       "description": "Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.",
-      "etag": "W/\"e53b4b551216afbfcf10f9befabab7d3-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"40308e031ac0c9c1413c4a2ee5265fc0-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/rule-violations-code-review.md",
-      "sha256": "353d4ce185298a3b27afbee388c7eb00df8a508a23e9c464654d7b9ebb4ea0a0",
+      "sha256": "44ad3a8d77ddf7a0f49f8a35aa6ab977f5ced7c906d64c8e9a56a7bcb98278b2",
       "title": "You Shouldn't Be Finding Rule Violations in Code Review"
     },
     "https://straion.com/blog/straion-automode": {
       "description": "With Automode, your coding agent looks up your Straion rules in every session, without anyone calling a skill. If it skips that step, Straion sends it back.",
-      "etag": "W/\"030166c14f15a5213f96f73b43c39751-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"021e6af49d3da3aa161f3b38c52501dc-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/straion-automode.md",
-      "sha256": "39886673f1eefed5c5e31e7ccf003760a0e941b52daef3311b39a50cc325ec5b",
+      "sha256": "3b7fbf281d67a91935552ee12c5dc8669042768311edea6bde2efb325a99af3a",
       "title": "Automode: Straion Now Runs in Every Session"
     },
     "https://straion.com/blog/straion-now-supports-codex": {
-      "description": "Straion now works with Codex. Your rules, Automode, and the audit trail work the same as in Claude Code, Cursor, and GitHub Copilot. Run straion setup and pick Codex.",
-      "etag": "W/\"7634356fc3bd46c31974a6c79feaccd1-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Straion now works with Codex. Your rules, Automode, and the audit trail work the same as in Claude Code, Grok Build, and GitHub Copilot. Run straion setup and pick Codex.",
+      "etag": "W/\"5496e43b2a5d9ab7e6f78682e9e12329-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/straion-now-supports-codex.md",
-      "sha256": "de35c4af2eb2fc53ef4297918bbfed2298674c24ebf86ed854db48a51ccf2d02",
+      "sha256": "364d09d51428121b5a4ac3c6f44df3917b36046a972eaf4a0075d035a710e7cc",
       "title": "Straion Now Supports Codex"
     },
     "https://straion.com/blog/straion-rule-bindings": {
       "description": "Straion already gets your rules to every agent in your organization. Rule bindings let you decide, as code, which repositories each rule reaches. Every change goes through a pull request.",
-      "etag": "W/\"25149c14b444e084ebdf2b855dc4525e-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"ab2cab5217d7e7dfb3ab157a92c0f9a2-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/straion-rule-bindings.md",
-      "sha256": "8bda9dd8cb67f65923ec10ff85e182b39d6288b26f9781df4189004df80865de",
+      "sha256": "1e518dbdaa9ff9609f5db672c224c21b1d26517a82d200be5b13a013254e20b8",
       "title": "Control Where Your Rules Land"
     },
     "https://straion.com/blog/straion-rules-now-live-in-git": {
       "description": "Straion rules can now be managed in Git: versioning, pull request reviews, and full history. Available on the enterprise plan and in the free trial.",
-      "etag": "W/\"e929d3ddb56aef78ab323cf2e980671d-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"4f58eb87a24c585f557a6f9a93a45172-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/straion-rules-now-live-in-git.md",
-      "sha256": "093f76a1d5364a44dc51cb06c8a20f3a73f6749e927d775aba0767b46e4e22a9",
+      "sha256": "888f4e95d8cba4b4e9f23ff8d796b56d80acbb301661bdb62e616d005123d6f8",
       "title": "Straion Rules Now Live in Git"
     },
     "https://straion.com/blog/we-raised-1-1m-to-fix-ai-coding-drift": {
       "description": "Straion announces its \u20ac1.1M seed round led by Marathon VC and outlines why autonomous engineering needs a rules layer to prevent AI coding drift.",
-      "etag": "W/\"7d033fdaa2d4498712382764c8edc4ea-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"be5516e487d23608d08a410a20ecf8cb-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/blog/we-raised-1-1m-to-fix-ai-coding-drift.md",
-      "sha256": "1e96c195e2522699e057c78a95a9f0dfee79561d091974d065e8ce0e97c46ecd",
+      "sha256": "c5a5bc0642c4e12132740773925b45c6d2d5d08ef91ba34e8b38afa86ceaeb5f",
       "title": "We raised \u20ac1.1M to fix AI coding drift"
     },
     "https://straion.com/career": {
       "description": "Explore career opportunities at Straion. We offer remote positions in the EU within our team.",
-      "etag": "W/\"80d3a1ca019ce53fe76458fd2d911267-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"f251c24f049d0b0ef7f098263e89d15a-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/career.md",
-      "sha256": "513b997ea4dee10477b914c3d67e198073ceebe6742a4d141a0034d400e59a49",
+      "sha256": "c5cee2e736aac2b0b3a4cf57716edfca58dd499a49d47d898e279c823190854a",
       "title": "Careers - Join Our Team | Straion"
     },
-    "https://straion.com/docs/audit-trail": {
-      "description": "Every rule Straion matches to a task needs a recorded decision before the agent can finish. To ship a violation, the agent needs your approval, and the trail records the decisions and who made them.",
-      "etag": "W/\"9964a74fa23acf854dc5b023410d4b51-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+    "https://straion.com/docs": {
+      "description": "Set up Straion, connect your coding agent, and make it follow your team's rules.",
+      "etag": "W/\"543dad27897f232b24725e1aaeac3fd6-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/audit-trail.md",
-      "sha256": "7072b7eac959f2561597e42eb82531d64eb5469a99ef646f8102dc3dfc3b4a0f",
+      "path": "pages/docs.md",
+      "sha256": "0a62bc6044bfee53869c40c7d27157bb67443c32a5f1324da0f09417ab076eca",
+      "title": "Straion documentation"
+    },
+    "https://straion.com/docs/administration/members-and-roles": {
+      "description": "How to invite team members to your Straion organization: add email addresses, manage pending invites, and assign member roles.",
+      "etag": "W/\"7d00c2a21166adca6fa8d7001e07a4a8-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/administration/members-and-roles.md",
+      "sha256": "9b3b79de6dcbbb7213ddbae5bc5c87b4ddddfcc9a892416d183b65fc966bf911",
+      "title": "Manage members and roles"
+    },
+    "https://straion.com/docs/administration/saml-sso": {
+      "description": "Connect Straion to your identity provider with SAML SSO: step-by-step setup guides for Okta, Microsoft Entra ID, OneLogin, and any SAML 2.0 provider.",
+      "etag": "W/\"64c394055f62f782b4b4bef2d2999841-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/administration/saml-sso.md",
+      "sha256": "0b5ec22a3c1be91c2c4766b4b8c1db45932dacde3272f645e2149a9680bfc666",
+      "title": "Set up SAML single sign-on"
+    },
+    "https://straion.com/docs/administration/scim-provisioning": {
+      "description": "Automatically create, update, and deactivate Straion users from your identity provider with SCIM 2.0: setup guides for Okta, Microsoft Entra ID, OneLogin, and other providers.",
+      "etag": "W/\"c2e6afb11c4b4fcbb7308d3df5e8a38c-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/administration/scim-provisioning.md",
+      "sha256": "43c7878d6d339555ad0a99add8bf9170645a6b88c922ccf82567192779aa809c",
+      "title": "Set up SCIM provisioning"
+    },
+    "https://straion.com/docs/agent-integrations/claude-code-live-pane": {
+      "description": "The straion-trail mod shows the audit trail in Claude Code while the agent works: what Straion corrected, what the agent fixed, and when Straion needs your approval.",
+      "etag": "W/\"ac2f368cffe5c854b2a27ce89269ae7c-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/agent-integrations/claude-code-live-pane.md",
+      "sha256": "21172cc07361440e05d792ea90725c808ef374a90cda696a96426c1bbca54b5e",
+      "title": "Use the live pane in Claude Code"
+    },
+    "https://straion.com/docs/concepts/audit-trail": {
+      "description": "The audit trail records a decision on every rule that applies to a session, and who approved each violation that ships.",
+      "etag": "W/\"df8c2a863cbb4f3a1cf928b0be4ff674-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/concepts/audit-trail.md",
+      "sha256": "4eaa45603a26678a6ff6d2a58817ba37f722a66b2d3d36bca2d172357ce993a9",
       "title": "Audit trail"
     },
-    "https://straion.com/docs/audit-trail/live-pane": {
-      "description": "The straion-trail mod shows the audit trail in Claude Code while the agent works: what Straion corrected, what the agent fixed, and when Straion needs your approval.",
-      "etag": "W/\"977599edf37aa2090617de82f0d3a856-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+    "https://straion.com/docs/concepts/bindings": {
+      "description": "Apply rule collections from one repository to other repositories, and review each change through a pull request.",
+      "etag": "W/\"2007125805b0cde2687516cc239c1715-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/audit-trail/live-pane.md",
-      "sha256": "5f3cf26e61f3ab691b410e4d2a3b12b85ec031051cfdbd84a461fe96daa55466",
-      "title": "Live pane"
+      "path": "pages/docs/concepts/bindings.md",
+      "sha256": "5d521b2ca9a48122e7ccb1659b5a9bfdf79bf5da68d70fc67a1646294f23687b",
+      "title": "Bindings"
     },
-    "https://straion.com/docs/automode": {
+    "https://straion.com/docs/concepts/rules-and-collections": {
+      "description": "What rules are and how Straion uses them to keep AI coding agents aligned with your standards",
+      "etag": "W/\"df3be89b735105f18cc90fde7ec72319-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/concepts/rules-and-collections.md",
+      "sha256": "af7651194664ac4b4d18b5ee4dea394e2d53e09d1269574e9432bbf4bb6cbc48",
+      "title": "Rules and collections"
+    },
+    "https://straion.com/docs/get-started/import-rules": {
+      "description": "How Straion turns your existing standards and repository instruction files into structured, validated rule collections",
+      "etag": "W/\"4d9499110fd17d7e4d27e299e92b77af-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/get-started/import-rules.md",
+      "sha256": "f83b20f9ff9ca4c8f0075023d86afff4d8f85d327540aba1b3bcbfc2daeaf9cb",
+      "title": "Import AGENTS.md, CLAUDE.md and Grok Build rules"
+    },
+    "https://straion.com/docs/get-started/quickstart": {
+      "description": "A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes.",
+      "etag": "W/\"9d3d38c835f87de709a715fe560d4c1c-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/get-started/quickstart.md",
+      "sha256": "789e090d2ec130634b587fc5b89997090dfed2a0d8d00a15b5ff0ccaf0955718",
+      "title": "Get started with Straion"
+    },
+    "https://straion.com/docs/guides/automode": {
       "description": "Automode makes your agent look up your rules before it changes code, in every session. You turn it on once and keep working as usual.",
-      "etag": "W/\"2653ac3991f7f74516a7c4bc55889156-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"cd4d293b18506d06109a6af36aad35ae-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/automode.md",
-      "sha256": "28b0af6905e115950aae5b6b9362e6c85a8de2eea2003f6fa51c678119c5e7a5",
-      "title": "Automode"
+      "path": "pages/docs/guides/automode.md",
+      "sha256": "f37bcc2823e506767613574c7feb472d6e94b066643979d8f61a26b9f9bb5dcd",
+      "title": "Turn on Automode"
     },
-    "https://straion.com/docs/best-practices": {
+    "https://straion.com/docs/guides/build-with-rules": {
+      "description": "Use the straion-implement workflow to have Straion select relevant rules, validate your plan, generate constrained code, and check the output before you commit.",
+      "etag": "W/\"0e84c4827eda3440ad61adc46a53c334-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/guides/build-with-rules.md",
+      "sha256": "287c706ac3789e46e1ce41b1fcac7d74c265c57e18f138882cfbb46868acf4c8",
+      "title": "Build with rules"
+    },
+    "https://straion.com/docs/guides/check-compliance": {
+      "description": "Check a spec, an implementation plan or a code change against your rules before you build or merge it.",
+      "etag": "W/\"f609481726ebe7d25629b235f16e710f-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/guides/check-compliance.md",
+      "sha256": "9ce270c20837394ba1da730461bc6f4f33e31d90e17aa043a98edbd56292a584",
+      "title": "Check compliance"
+    },
+    "https://straion.com/docs/guides/connect-a-rule-source": {
+      "description": "Store your rules as code in your own git repository and keep them in sync with Straion.",
+      "etag": "W/\"9060a1ddb36e461cd3b0b02dfe2fff28-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/guides/connect-a-rule-source.md",
+      "sha256": "5e23f72ffbf0d5a7360a03965f74c2f855676cdc7b17fd61416cdbcc617b857c",
+      "title": "Connect a rule source"
+    },
+    "https://straion.com/docs/guides/example-prompts": {
+      "description": "Copy-paste prompts for common Straion workflows: build a feature end-to-end, plan an implementation, validate a spec, and validate code.",
+      "etag": "W/\"dafc56948789c7ff6d19bbc1c393fdde-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/guides/example-prompts.md",
+      "sha256": "861ca5538b7e9413b0efd758bf9d9d21eea4d55cde77a155b31f210ec4444ff4",
+      "title": "Use example prompts"
+    },
+    "https://straion.com/docs/guides/read-the-audit-report": {
+      "description": "Read the audit report for a session, choose the audit mode, and set up your coding agent for the audit trail.",
+      "etag": "W/\"db83cac1fae52d1e702f3fd140981b3c-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
+      "last_modified": null,
+      "path": "pages/docs/guides/read-the-audit-report.md",
+      "sha256": "0cf9ade70d0506ea3618cfbb0326cb9d79af6b8ec211261e54420adc2916968b",
+      "title": "Read the audit report"
+    },
+    "https://straion.com/docs/guides/write-a-good-rule": {
       "description": "How to write clear, well-formed rules that AI coding agents can interpret correctly",
-      "etag": "W/\"8d9931b6a29473852a38dcd5354ceb19-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"919c804c8e8603c6a69a16b23e2677eb-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/best-practices.md",
-      "sha256": "818b8ff56ea77cd9fbf765a3d63e75bb0fcc4c6099c8c19381414c20f8979ad4",
-      "title": "Best practices"
+      "path": "pages/docs/guides/write-a-good-rule.md",
+      "sha256": "ac2528e332cdf908d582a93b9c0799770b3b30f368ad310d88cd5be20d6ec7c2",
+      "title": "Write a good rule"
     },
-    "https://straion.com/docs/binding-file-reference": {
+    "https://straion.com/docs/reference/binding-file-format": {
       "description": "The on-disk layout and file format for rule binding files in a central source.",
-      "etag": "W/\"99411e7149ca4ed27d2ae447c107c17c-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"e1d402fe4c97706adba21986a60f4822-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/binding-file-reference.md",
-      "sha256": "df0e9d242ef6ec7394f18079e9e5355e21423b62a3fdd1f4d72630700510ae25",
-      "title": "Binding file reference"
+      "path": "pages/docs/reference/binding-file-format.md",
+      "sha256": "6d71d75a6f281bdcc7e89cac5410bbe1e59f6534232b9ab47f5fb3ee8abaf3ed",
+      "title": "Binding file format"
     },
-    "https://straion.com/docs/changelog": {
-      "description": "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026.",
-      "etag": "W/\"372e22d23a61516c9718b8ec41907519-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/changelog.md",
-      "sha256": "3784e0842d91658902dc8f11712c410aadf393d5e7ca025eb8d2605926c3eb4c",
-      "title": "CLI changelog"
-    },
-    "https://straion.com/docs/cli-api-reference": {
+    "https://straion.com/docs/reference/cli": {
       "description": "Reference for every Straion CLI command: login, logout, setup, and import-rules, with the options and flags each command accepts.",
-      "etag": "W/\"c3d37a8123786002153b7274dd9e35bb-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"f3fa50ff87b40be07cb6ce3954b86bcf-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/cli-api-reference.md",
-      "sha256": "66ab2af9d2b4e7756fbe228247d33ed6231982a76085d4ac0f2f4dd588c21eac",
+      "path": "pages/docs/reference/cli.md",
+      "sha256": "d5d5a05b3f73838bab41a56b29226a49908b4cf597f359049ebf8784f33b43f5",
       "title": "CLI reference"
     },
-    "https://straion.com/docs/connect-repository": {
-      "description": "Store your rules as code in your own git repository and keep them in sync with Straion.",
-      "etag": "W/\"b8fdb47be8e6d1d24b654db7ad78354d-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/connect-repository.md",
-      "sha256": "a58b5ce4dd8075737a0ebcdb6252bf9b2052155531c06ab147488c28cc9c40a9",
-      "title": "Connect a repository"
-    },
-    "https://straion.com/docs/core-concepts": {
-      "description": "What rules are and how Straion uses them to keep AI coding agents aligned with your standards",
-      "etag": "W/\"dc71c0e070c57cc8e2350db76a2bc348-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/core-concepts.md",
-      "sha256": "5ec34dbe12841bc3b65bae0e8d5af4e85e2ceba1ed41653ae0dc0be38f005952",
-      "title": "Core concepts"
-    },
-    "https://straion.com/docs/example-prompts": {
-      "description": "Copy-paste prompts for common Straion workflows: build a feature end-to-end, plan an implementation, validate a spec, and validate code.",
-      "etag": "W/\"f3e8e91a8204e7b2b0c7806f4b0a8041-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/example-prompts.md",
-      "sha256": "8ac23c8b543e9ae4741642ee4d0ed27cacd93e7defc9d43cc077ae0dbb7e152d",
-      "title": "Example prompts"
-    },
-    "https://straion.com/docs/getting-started": {
-      "description": "A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes.",
-      "etag": "W/\"e1164bc4b68785e60da3abd48e8f3385-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/getting-started.md",
-      "sha256": "b467ff097c0311c9b0ad89e4f952caeba57ffb0ef5a2dc573da6e7e4835b85fa",
-      "title": "Getting started"
-    },
-    "https://straion.com/docs/implement-with-rules": {
-      "description": "Use the straion-implement workflow to have Straion select relevant rules, validate your plan, generate constrained code, and check the output before you commit.",
-      "etag": "W/\"0c1c4c9ecc8d7e95746d934e58f87748-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/implement-with-rules.md",
-      "sha256": "ccd48e94933b27de40c30cc4b1d025aba8e5aef4b507f4c52114a84c25ec8593",
-      "title": "Implement with rules"
-    },
-    "https://straion.com/docs/import-rules": {
-      "description": "How Straion turns your existing standards and repository instruction files into structured, validated rule collections",
-      "etag": "W/\"4fbad05494bd7906fc56102571e305e0-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/import-rules.md",
-      "sha256": "21627616134e550540abc2386334df03ff07fd28fe210f4937b78eb85f9957b4",
-      "title": "Import rules"
-    },
-    "https://straion.com/docs/invite-users": {
-      "description": "How to invite team members to your Straion organization: add email addresses, manage pending invites, and assign member roles.",
-      "etag": "W/\"3cdd481cf1527e55d2a5b0400c976b32-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/invite-users.md",
-      "sha256": "f90ac6c0fbd37dba26b1a0333d2c0e5a1cf06987dd4258f3e4e82b13aabdc5db",
-      "title": "Invite Users"
-    },
-    "https://straion.com/docs/prerequisites": {
-      "description": "What you need before you start using Straion: a workspace, a supported AI coding agent (Claude Code, Codex, Cursor, or Copilot), and access to your team's rules.",
-      "etag": "W/\"e74576fb91cef83dcdfe3481f980b51d-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/prerequisites.md",
-      "sha256": "93223f1ae510dfb74e75a82a94859616534b5ad954e9722f224e3958b73c8f30",
-      "title": "Prerequisites"
-    },
-    "https://straion.com/docs/rule-bindings": {
-      "description": "Apply rule collections from one repository to other repositories, and review each change through a pull request.",
-      "etag": "W/\"c4c122ba7d7b9a2886aac41902c2cad9-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/rule-bindings.md",
-      "sha256": "fa490f2440e79a4e3d1462df3de56b97c0a0ca531a2a307fb544aaa1b3d57d64",
-      "title": "Rule bindings"
-    },
-    "https://straion.com/docs/rule-file-format": {
+    "https://straion.com/docs/reference/rule-file-format": {
       "description": "The on-disk layout and file format for rules stored in a connected git repository.",
-      "etag": "W/\"775ca98227786566c747059c7a9ce1e7-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"89a9f751cbdc643e0160fb808ccf29f0-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/rule-file-format.md",
-      "sha256": "4b22817d1dc8edb137e62b85ad6f274279964cff7f8c8ef3c594103bf503e488",
+      "path": "pages/docs/reference/rule-file-format.md",
+      "sha256": "05221f23d5b9a1de5633c2693b553c89dcaed409eb91e228ebf6aac63f3f5ab4",
       "title": "Rule file format"
     },
-    "https://straion.com/docs/scim": {
-      "description": "Automatically create, update, and deactivate Straion users from your identity provider with SCIM 2.0: setup guides for Okta, Microsoft Entra ID, OneLogin, and other providers.",
-      "etag": "W/\"96bb2ada7fc008c0cbffae37aa3364b3-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+    "https://straion.com/docs/resources/changelog": {
+      "description": "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026.",
+      "etag": "W/\"92f93ea44a7722b8cdae47986c63210f-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/scim.md",
-      "sha256": "c7b9a115aef95baf88cc41a189f8fbd5a383574200321a06e68627b7eebaf988",
-      "title": "SCIM provisioning"
+      "path": "pages/docs/resources/changelog.md",
+      "sha256": "fbcd44c86849fbcf31997f2b8dd89fcc0f57239b794524561bb7a9c1c14aad22",
+      "title": "CLI changelog"
     },
-    "https://straion.com/docs/sso": {
-      "description": "Connect Straion to your identity provider with SAML SSO: step-by-step setup guides for Okta, Microsoft Entra ID, OneLogin, and any SAML 2.0 provider.",
-      "etag": "W/\"c1f6b0bce487d032738b5bae0cc526b6-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+    "https://straion.com/docs/resources/troubleshooting": {
+      "description": "Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors.",
+      "etag": "W/\"289ffa42f42ce01d92e3e54596ca9641-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
-      "path": "pages/docs/sso.md",
-      "sha256": "803b9973244ab5b2146c505a0ccc21749896e5f50663df9d378f965212f04def",
-      "title": "SAML Single Sign-On (SSO)"
-    },
-    "https://straion.com/docs/troubleshooting": {
-      "description": "Solutions to common Straion issues: agent setup checks, firewall and permission problems, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors.",
-      "etag": "W/\"e4d13fd7d52cf92326b32e3f14d7b8bd-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/troubleshooting.md",
-      "sha256": "e6b9180a2626c4945ebd6d1cf5c082cd4da4d9e6d74c5f8c6a452196ec41cc32",
+      "path": "pages/docs/resources/troubleshooting.md",
+      "sha256": "e206fc9169fb9537a24d2d98df0ed69253e073d4b70638b296c0854b8ccfbf2b",
       "title": "Troubleshooting"
-    },
-    "https://straion.com/docs/validate-code": {
-      "description": "Validate a PR, diff, or AI-generated changes against your rules before merge",
-      "etag": "W/\"191150999558e5ae4c88a5be11164ed4-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/validate-code.md",
-      "sha256": "8f7cd1cc503b44d94b5b84afa890a6662dbd04fc9f333fb4303f6ae0d1d1563c",
-      "title": "Validate code"
-    },
-    "https://straion.com/docs/validate-implementation-plan": {
-      "description": "Catch rule violations in an implementation plan before any code is written",
-      "etag": "W/\"16a652f433d13dfdae39b530ad71829a-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/validate-implementation-plan.md",
-      "sha256": "a27d8ccb644273484f6e4c5ed9712552255f4e3f8d49be525957e9678d31c32e",
-      "title": "Validate implementation plans"
-    },
-    "https://straion.com/docs/validate-specs": {
-      "description": "Check specs, RFCs, and design docs against your rules before implementation begins",
-      "etag": "W/\"ec00e527054136eff827f0c5c6c6330d-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
-      "last_modified": null,
-      "path": "pages/docs/validate-specs.md",
-      "sha256": "f912bb45410bd90ce6d87deb4393e219bb3b4b00e5be2f35ce9cf6bc04fd82e5",
-      "title": "Validate specs"
     },
     "https://straion.com/faqs": {
       "description": "Answers to the most common questions about Straion, setup, security, and AI coding guidance.",
-      "etag": "W/\"c22f31ae4a5d791a75b43e129bd42945-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"34c5219e15d58f19368f3fa41962470e-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/faqs.md",
-      "sha256": "c66df05d1f089003858a81f1992b5e9739c6f5f2fa8081901c139bb909d1a7c5",
+      "sha256": "93f97f1806e4431d7479db993e6033eec9b110e87a62448a9842cffda0a7ff99",
       "title": "Frequently Asked Questions"
     },
     "https://straion.com/how-it-works": {
       "description": "Straion selects rules by context, team, project, stack, and change type, then validates every AI task plan and PR against them. See the full mechanics.",
-      "etag": "W/\"c2f9c94652e2380d8ab40024fa23cc28-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"0ec2a5e1f613517794fb40fa5cee43b7-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/how-it-works.md",
-      "sha256": "20725eab7ebabe31e3dd0b08c2654b154ba9261612001b3b0f4719131d05f54d",
+      "sha256": "15eba61efad8805ae3f6295ec69b2726739b71aa6ca69578a271c05b95bdfcf9",
       "title": "Rules defined once.Applied exactlywhere they matter."
     },
     "https://straion.com/press": {
       "description": "Press kit, media assets, and Straion press release in German and English.",
-      "etag": "W/\"9e44e0c89b7bd869ed28a9570386d90b-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"129c5e607b6abfd28bb5e229cc9c63cf-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/press.md",
-      "sha256": "23e24fa9c2398a997080995bb5b34f999b011635dbff43c3fc605d250b50b2d5",
+      "sha256": "0c049a7fdd5f5d89c42b16c278d5a82c0b5bae4c73630441b7cb611fcf900460",
       "title": "Press | Straion"
     },
     "https://straion.com/pricing": {
       "description": "Straion pricing: start free, then scale with team and enterprise options for AI coding rule management and validation.",
-      "etag": "W/\"a1ded7a9676fb1b1771019ae452ccb45-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"9ded07fa0e42340c3af86022e3fc0855-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/pricing.md",
-      "sha256": "81b16d06d789fde0e923eebbad8f97105ed156963794c5d1572f2bb5aedd2ded",
+      "sha256": "2dcc07d66ed237578a288282abefef4b2e764658f69f83805f599ac3c879d1e6",
       "title": "Start free. Scale with your team."
     },
     "https://straion.com/product": {
-      "description": "Straion is the governance layer for AI coding. It keeps Claude Code, Codex, Cursor, and Copilot aligned with your rules and standards, from first prompt to merge.",
-      "etag": "W/\"451e2c317b09de5a9dd0c7cb0bb88202-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Straion is the governance layer for AI coding. It keeps Claude Code, Codex, Grok Build, and Copilot aligned with your rules and standards, from first prompt to merge.",
+      "etag": "W/\"5bbdabd4042b2e0c5fd7a85d50f9aefe-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product.md",
-      "sha256": "4b65a634c930e4c000be13926ca4ef49cbf7136c10e8c3ebd8eef19e38844d78",
+      "sha256": "d2db3dd39b53cf8f8a3821f3cb491d1d682a5f8f31e82a62b94ba932e33fab40",
       "title": "The governancelayer for AI coding."
     },
     "https://straion.com/product/ai-coding-guidance": {
-      "description": "Guide Claude Code, Codex, Cursor, and Copilot with company-specific rules so AI-generated code follows your architecture, security, and quality standards.",
-      "etag": "W/\"1c4811314f55550b439ec137bc8f0c99-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Guide Claude Code, Codex, Grok Build, and Copilot with company-specific rules so AI-generated code follows your architecture, security, and quality standards.",
+      "etag": "W/\"ba37a55b33007e1950e6823ac15bacde-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/ai-coding-guidance.md",
-      "sha256": "f0ec7f6e73931dc1d3da97678235e1f8916581d9637c28964c3fc41aefeb19d5",
+      "sha256": "fbc80b97d6102cba6d887783e135077f690e81b5d7b0e6d0469248ba5100f3f3",
       "title": "AI Coding Agent Guidance with Company Standards | Straion"
     },
     "https://straion.com/product/code-review": {
       "description": "Automate pull request validation against non-functional requirements. Straion reduces manual review time and keeps code aligned with company standards.",
-      "etag": "W/\"86311252c0ad11c67ce448268b2535f5-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"68ccaeeb512dcba93801ec71221c41be-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/code-review.md",
       "sha256": "14d0eb36a2babd51046f0b9e33b0b0131a45e4ddaaa4398d09f2ea5e2c7b6095",
@@ -416,182 +407,188 @@
     },
     "https://straion.com/product/feedback-on-requirements": {
       "description": "Capture and manage your organization's requirements, and ensure your software specifications and code stay aligned every step of the way.",
-      "etag": "W/\"ae0b3d552c9a526bb445b6117ace8f20-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"19032b6739fb87453edc0e62f57cdb9a-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/feedback-on-requirements.md",
-      "sha256": "c9839db063331afa665773ae558c71b45176d63c9a9b9a7137f4922b70e1f7f5",
+      "sha256": "71c9a04f42fe7eb08275cdff102fb3d54e0b4da8309727a40ee1d328c4f9e850",
       "title": "Transform vague ideas into actionable requirements"
     },
     "https://straion.com/product/straion-vs-agents-md": {
       "description": "Already using AGENTS.md across your repos? See what Straion adds: a real before/after import, plus why the file breaks down at team scale.",
-      "etag": "W/\"ca78ba58c2b782d684e90e5e53260a2a-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"bb9075e70222595dfc76631e625c2edf-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/straion-vs-agents-md.md",
-      "sha256": "891dfb7eee65acc174c40db024f9ab7a13a34446e609c051f184a96de9b4eb61",
+      "sha256": "72239dacd5fd2e853e30bf6e07b2db49f0e5717cfef4966039b42df4319f01a4",
       "title": "\"We already use AGENTS.md.Why do we need Straion?\""
     },
     "https://straion.com/product/straion-vs-cppcheck": {
       "description": "Cppcheck finds MISRA violations after the code exists. Straion stops AI coding agents from writing them. An honest comparison, and why most AI-assisted MISRA teams should run both.",
-      "etag": "W/\"ad390de3d1287fa34d727c1dea61e7dd-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"ce2f6d9ffca9303e59757b9a3c756efc-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/straion-vs-cppcheck.md",
-      "sha256": "87e4a231c0046f1f40d7506fc3c51a8647fd76a1a241704661feaf1f9daf32ce",
+      "sha256": "a942238317936b7a5a74fe60eda7aa4dd62775291273ea8569315fcf661f8408",
       "title": "\"We already run Cppcheck.Why would we need Straion?\""
     },
     "https://straion.com/product/straion-vs-skills": {
-      "description": "Already using custom skills in Claude Code or Cursor? Here's what Straion adds, and why the maintenance problem only grows at team scale.",
-      "etag": "W/\"4a589c4de20e04e0256b0145b6c6ef27-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Already using custom skills in Claude Code or Grok Build? Here's what Straion adds, and why the maintenance problem only grows at team scale.",
+      "etag": "W/\"e19fd71eefe2f412c31b142f711ef10a-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/product/straion-vs-skills.md",
-      "sha256": "4827c1bc3ab4662a8cfb76079652a70578e71c6d83a4b8cdb95a4de0311df776",
+      "sha256": "b4630db76ec9e49f660ad9d436e14571f73f13599de57a9b21e0cd00d4c59672",
       "title": "\"I already have custom skills.What does Straion add?\""
     },
     "https://straion.com/security": {
       "description": "Straion enforces your engineering standards without touching your source code. See the exact data flow, what the CLI sends, EU hosting, and our compliance status.",
-      "etag": "W/\"e8e3ae6f3d862cd86bd938ac2c7c3fe0-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"dade13376ee397af218f7e1d5525b380-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/security.md",
-      "sha256": "054aa7c4d2a2c09d2bf2752f909fe94f438b940e16ef65e625444b77c99b13bf",
+      "sha256": "12a7c55a6ce64bfb060de8cf2e72c83bfea170a3513dfd21ded1708e82e11cac",
       "title": "Enterprise-Ready.Secure by Design."
     },
     "https://straion.com/solutions/embedded-software": {
-      "description": "Straion gives every developer's AI agent the MISRA rules that apply to the task before it writes, and records the reason and approver behind every deviation. Works with Claude Code, Codex, Copilot and Cursor.",
-      "etag": "W/\"edcdb7a8e348cf135cbc64fb9d60b290-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "description": "Straion gives every developer's AI agent the MISRA rules that apply to the task before it writes, and records the reason and approver behind every deviation. Works with Claude Code, Codex, Copilot and Grok Build.",
+      "etag": "W/\"5f44ccfe573f11053eb41aede0131f8b-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/solutions/embedded-software.md",
-      "sha256": "f5d6101e8dfe763212edd11d5e8a5adced24b00b0ba4df073c49fdfe2b30c6b1",
+      "sha256": "329508e283d2c9c7516b70feed4c904005d64011d11131f8c33ec68aa077a36e",
       "title": "Agents move fast. Safety-critical code cannot.Straion is how you get both."
     },
     "https://straion.com/sustainability": {
       "description": "Straion\u2019s sustainability commitment: remote-first collaboration, efficient cloud infrastructure, and inclusive team practices.",
-      "etag": "W/\"31d74f0f6e4b14d0abfbf707386e6409-ssl\"",
-      "fetched_at": "2026-12-16T02:20:39+00:00",
+      "etag": "W/\"704e8df913f560869ac2b35602c3a865-ssl\"",
+      "fetched_at": "2026-12-22T14:02:58+00:00",
       "last_modified": null,
       "path": "pages/sustainability.md",
       "sha256": "1aa0e480d91dc2db4a76b4ba5e4250b26ccc1ea9979e265b2df9a2be58d14279",
       "title": "Straion \ud83d\udc9a \ud83c\udf0d"
     }
   },
-  "generated_at": "2026-12-16T02:20:39+00:00",
+  "generated_at": "2026-12-22T14:02:58+00:00",
   "nav": [
     {
       "pages": [
         {
-          "title": "Getting Started",
-          "url": "https://straion.com/docs/getting-started"
+          "title": "Quickstart",
+          "url": "https://straion.com/docs/get-started/quickstart"
         },
-        {
-          "title": "Prerequisites",
-          "url": "https://straion.com/docs/prerequisites"
-        },
-        {
-          "title": "Core Concepts",
-          "url": "https://straion.com/docs/core-concepts"
-        }
-      ],
-      "section": "Start here"
-    },
-    {
-      "pages": [
         {
           "title": "Import rules",
-          "url": "https://straion.com/docs/import-rules"
-        },
-        {
-          "title": "Connect a repository",
-          "url": "https://straion.com/docs/connect-repository"
-        },
-        {
-          "title": "Rule file format",
-          "url": "https://straion.com/docs/rule-file-format"
-        },
-        {
-          "title": "Rule bindings",
-          "url": "https://straion.com/docs/rule-bindings"
-        },
-        {
-          "title": "Binding file reference",
-          "url": "https://straion.com/docs/binding-file-reference"
-        },
-        {
-          "title": "Best practices",
-          "url": "https://straion.com/docs/best-practices"
+          "url": "https://straion.com/docs/get-started/import-rules"
         }
       ],
-      "section": "Rules"
+      "section": "Get started"
     },
     {
       "pages": [
         {
-          "title": "Implement with rules",
-          "url": "https://straion.com/docs/implement-with-rules"
+          "title": "Rules and collections",
+          "url": "https://straion.com/docs/concepts/rules-and-collections"
         },
         {
-          "title": "Validate specs",
-          "url": "https://straion.com/docs/validate-specs"
-        },
-        {
-          "title": "Validate implementation plans",
-          "url": "https://straion.com/docs/validate-implementation-plan"
-        },
-        {
-          "title": "Validate code",
-          "url": "https://straion.com/docs/validate-code"
-        },
-        {
-          "title": "Automode",
-          "url": "https://straion.com/docs/automode"
+          "title": "Bindings",
+          "url": "https://straion.com/docs/concepts/bindings"
         },
         {
           "title": "Audit trail",
-          "url": "https://straion.com/docs/audit-trail"
-        },
-        {
-          "title": "Live paneClaude Code",
-          "url": "https://straion.com/docs/audit-trail/live-pane"
+          "url": "https://straion.com/docs/concepts/audit-trail"
         }
       ],
-      "section": "Using Straion"
+      "section": "Concepts"
     },
     {
       "pages": [
         {
-          "title": "Invite users",
-          "url": "https://straion.com/docs/invite-users"
+          "title": "Write a good rule",
+          "url": "https://straion.com/docs/guides/write-a-good-rule"
         },
         {
-          "title": "SAML SSO",
-          "url": "https://straion.com/docs/sso"
+          "title": "Connect a rule source",
+          "url": "https://straion.com/docs/guides/connect-a-rule-source"
+        },
+        {
+          "title": "Build with rules",
+          "url": "https://straion.com/docs/guides/build-with-rules"
+        },
+        {
+          "title": "Use example prompts",
+          "url": "https://straion.com/docs/guides/example-prompts"
+        },
+        {
+          "title": "Check compliance",
+          "url": "https://straion.com/docs/guides/check-compliance"
+        },
+        {
+          "title": "Turn on Automode",
+          "url": "https://straion.com/docs/guides/automode"
+        },
+        {
+          "title": "Read the audit report",
+          "url": "https://straion.com/docs/guides/read-the-audit-report"
+        }
+      ],
+      "section": "Guides"
+    },
+    {
+      "pages": [
+        {
+          "title": "Live paneClaude Code",
+          "url": "https://straion.com/docs/agent-integrations/claude-code-live-pane"
+        }
+      ],
+      "section": "Agent integrations"
+    },
+    {
+      "pages": [
+        {
+          "title": "Members and roles",
+          "url": "https://straion.com/docs/administration/members-and-roles"
+        },
+        {
+          "title": "SAML single sign-on",
+          "url": "https://straion.com/docs/administration/saml-sso"
         },
         {
           "title": "SCIM provisioning",
-          "url": "https://straion.com/docs/scim"
+          "url": "https://straion.com/docs/administration/scim-provisioning"
         }
       ],
-      "section": "Organization & Account"
+      "section": "Administration"
     },
     {
       "pages": [
         {
-          "title": "CLI Reference",
-          "url": "https://straion.com/docs/cli-api-reference"
+          "title": "CLI reference",
+          "url": "https://straion.com/docs/reference/cli"
         },
         {
-          "title": "CLI Changelog",
-          "url": "https://straion.com/docs/changelog"
+          "title": "Rule file format",
+          "url": "https://straion.com/docs/reference/rule-file-format"
         },
         {
-          "title": "Troubleshooting",
-          "url": "https://straion.com/docs/troubleshooting"
+          "title": "Binding file format",
+          "url": "https://straion.com/docs/reference/binding-file-format"
         }
       ],
-      "section": "References"
+      "section": "Reference"
+    },
+    {
+      "pages": [
+        {
+          "title": "Troubleshooting",
+          "url": "https://straion.com/docs/resources/troubleshooting"
+        },
+        {
+          "title": "CLI changelog",
+          "url": "https://straion.com/docs/resources/changelog"
+        }
+      ],
+      "section": "Resources"
     }
   ],
   "site": "https://straion.com",

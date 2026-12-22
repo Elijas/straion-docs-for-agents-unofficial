@@ -1,22 +1,22 @@
 ---
-title: "Binding file reference"
-source: https://straion.com/docs/binding-file-reference
+title: "Binding file format"
+source: https://straion.com/docs/reference/binding-file-format
 description: "The on-disk layout and file format for rule binding files in a central source."
-section: "Rules"
-order: 8
-prev: rule-bindings.md
-next: best-practices.md
+section: "Reference"
+order: 19
+prev: rule-file-format.md
+next: ../resources/troubleshooting.md
 ---
 
-# Binding file reference
+# Binding file format
 
-A central source keeps its bindings as YAML files next to its rules. This page is the reference for that layout and file format: what a binding file looks like, what each field accepts, and the things you need to get right when you edit one by hand. To learn what bindings do and how to set them up, see [Rule bindings](rule-bindings.md).
+A central source keeps its bindings as YAML files next to its rules. This page is the reference for that layout and file format: what a binding file looks like, what each field accepts, and the things you need to get right when you edit one by hand. To learn what bindings do and how to set them up, see [Rule bindings](../concepts/bindings.md).
 
 ## Layout
 
 Binding files live on the `straion/rules/v1` branch, in a `bindings/` folder next to `rules/`. Each file is `<name>.yaml` or `<name>.yml`, directly in `bindings/`:
 
-```plaintext
+```text
 rules/
   idempotency/
     README.md

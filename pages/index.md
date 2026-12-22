@@ -1,7 +1,7 @@
 ---
 title: "Make them code your way."
 source: https://straion.com/
-description: "Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Cursor, and Copilot."
+description: "Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Grok Build, and Copilot."
 ---
 
 Your team adopted AI coding assistants.
@@ -39,7 +39,7 @@ and when. Your next audit gets an answer instead of a shrug.
 
 [Read how to catch violations before review](blog/rule-violations-code-review.md)
 
-   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b212725fa4bc85c304bef5e)
+   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b2a396ac8af4c6ce5c059f5)
 
 ---
 
@@ -85,7 +85,7 @@ Your rules live in your own Git, reviewed like code. Here's the race plan.
 
 1. ### Install the CLI
 
-   Start your free trial, install the Straion CLI, and connect it to your coding agent. Straion works with Claude Code, Codex, Cursor, and GitHub Copilot.
+   Start your free trial, install the Straion CLI, and connect it to your coding agent. Straion works with Claude Code, Codex, Grok Build, and GitHub Copilot.
 2. ### Connect Your Repo
 
    Straion creates a dedicated branch in your repo and migrates your AGENTS.md and CLAUDE.md files into rules. From then on a rule change is a commit and a pull request, reviewed like code.
@@ -186,9 +186,9 @@ Catch mistakes before they cost tokens. Validate your AI's proposed approach aga
 
 ### Integrates with Your Tools
 
-Claude Code, Codex, GitHub Copilot & Cursor ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
+Claude Code, Codex, GitHub Copilot & Grok Build ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
 
-![Cursor](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b212725fa4bc85c304bef5e) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b212725fa4bc85c304bef5e) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b212725fa4bc85c304bef5e) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b212725fa4bc85c304bef5e)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2a396ac8af4c6ce5c059f5) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2a396ac8af4c6ce5c059f5) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2a396ac8af4c6ce5c059f5) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2a396ac8af4c6ce5c059f5)
 
 ### Rules Live in Your Git
 
@@ -217,7 +217,7 @@ This video plays from YouTube. YouTube sets cookies when it loads.
 Your architecture rules, security policies, and coding standards, automatically in
 every developer's AI agent from day one.
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 [Start free trial
 →](https://straion.app/auth/signup)
@@ -228,7 +228,7 @@ Partners
 
 ## Shaping the future with our pilot partners
 
-[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b212725fa4bc85c304bef5e)](https://www.dynatrace.com/)
+[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b2a396ac8af4c6ce5c059f5)](https://www.dynatrace.com/)
 
 Ready to join?
 
@@ -243,8 +243,8 @@ Funding
 
 ## Supported & funded by
 
-[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b212725fa4bc85c304bef5e)](https://marathon.vc/)
+[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2a396ac8af4c6ce5c059f5)](https://marathon.vc/)
 
-[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b212725fa4bc85c304bef5e)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b212725fa4bc85c304bef5e) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b212725fa4bc85c304bef5e)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b212725fa4bc85c304bef5e)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b212725fa4bc85c304bef5e)](https://daytona.io/startups?utm_source=straion.com)
+[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b2a396ac8af4c6ce5c059f5)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b2a396ac8af4c6ce5c059f5) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b2a396ac8af4c6ce5c059f5)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b2a396ac8af4c6ce5c059f5)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b2a396ac8af4c6ce5c059f5)](https://daytona.io/startups?utm_source=straion.com)
 
 ---

@@ -1,16 +1,16 @@
 ---
-title: "Rule bindings"
-source: https://straion.com/docs/rule-bindings
+title: "Bindings"
+source: https://straion.com/docs/concepts/bindings
 description: "Apply rule collections from one repository to other repositories, and review each change through a pull request."
-section: "Rules"
-order: 7
-prev: rule-file-format.md
-next: binding-file-reference.md
+section: "Concepts"
+order: 4
+prev: rules-and-collections.md
+next: audit-trail.md
 ---
 
-# Rule bindings
+# Bindings
 
-By default, the rules of a [connected repository](connect-repository.md) apply only to that repository. Rule bindings let you apply them to other repositories too.
+By default, the rules of a [connected repository](../guides/connect-a-rule-source.md) apply only to that repository. Rule bindings let you apply them to other repositories too.
 
 A binding is a small YAML file in your rules repository. It says: these collections apply to these repositories.
 
@@ -29,7 +29,7 @@ You change bindings through pull requests, like the rules themselves. A binding 
 
 ## Examples
 
-Each example is one file in the `bindings/` folder of your rules repository. To set up that repository the first time, see [Set up bindings](#set-up-bindings). For every field and check, see [Binding file reference](binding-file-reference.md).
+Each example is one file in the `bindings/` folder of your rules repository. To set up that repository the first time, see [Set up bindings](#set-up-bindings). For every field and check, see [Binding file reference](../reference/binding-file-format.md).
 
 ### Apply collections to every repository
 
@@ -49,7 +49,7 @@ submodules: exclude
 
 ### Apply collections to a team’s repositories
 
-List each repository by its key, for example `github.com/acme/billing`. See [Repository keys](binding-file-reference.md#repository-keys).
+List each repository by its key, for example `github.com/acme/billing`. See [Repository keys](../reference/binding-file-format.md#repository-keys).
 
 ```yaml
 $schema: https://straion.com/schemas/rule-binding/v1.json
@@ -120,7 +120,7 @@ submodules: exclude
 
 You do this once for each rules repository. It is a normal connected repository that you mark as central.
 
-1. **Connect the rules repository.** Follow [Connect a repository](connect-repository.md). You can use a new repository or one that is already connected.
+1. **Connect the rules repository.** Follow [Connect a repository](../guides/connect-a-rule-source.md). You can use a new repository or one that is already connected.
 2. **Mark it as central.** Run this command in a checkout of the repository. You must be an organization admin.
 
    ```bash
@@ -128,10 +128,10 @@ You do this once for each rules repository. It is a normal connected repository 
    ```
 
    It adds no files. You add them in the next steps.
-3. **Check that CI syncs the rules branch.** Use the two workflows from [Connect a repository](connect-repository.md#step-3-sync-on-every-change): `straion source repo sync` after each merge, and `straion source repo sync --dry-run` on each pull request. They check and upload the bindings together with the rules, so bindings need no extra job. Mark the pull request check as required in your branch protection, so an invalid binding can’t be merged.
+3. **Check that CI syncs the rules branch.** Use the two workflows from [Connect a repository](../guides/connect-a-rule-source.md#step-3-sync-on-every-change): `straion source repo sync` after each merge, and `straion source repo sync --dry-run` on each pull request. They check and upload the bindings together with the rules, so bindings need no extra job. Mark the pull request check as required in your branch protection, so an invalid binding can’t be merged.
 4. **Protect the branch.** Require a review for `straion/rules/v1`, and do not push to it directly. To choose who must approve, add a `CODEOWNERS` file on the branch:
 
-   ```plaintext
+   ```text
    /bindings/ @acme/platform
    /rules/ @acme/platform
    /rules/payments-safety/ @acme/payments
@@ -166,4 +166,4 @@ When your agent works on a file, it follows the collections that apply to the re
 - **A fork is its own repository.** Straion uses the `origin` remote, which in a fork is usually your fork. Bindings for the upstream repository don’t reach it.
 - **Your agent still sees every collection name at the start of a session.** The rules it checks a file against are only the ones that apply.
 
-For the exact resolution, see [How a file gets its collections](binding-file-reference.md#how-a-file-gets-its-collections).
+For the exact resolution, see [How a file gets its collections](../reference/binding-file-format.md#how-a-file-gets-its-collections).

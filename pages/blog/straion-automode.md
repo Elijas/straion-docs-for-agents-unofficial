@@ -56,7 +56,7 @@ rules it returns.
 
 So it looks up the rules and checks what it just wrote against them.
 
-Automode ignores sessions that only answer questions, and it never gets your agent stuck. The [Automode docs](../docs/automode.md) cover the details.
+Automode ignores sessions that only answer questions, and it never gets your agent stuck. The [Automode docs](../docs/guides/automode.md) cover the details.
 
 ## Why we built it this way
 
@@ -66,7 +66,7 @@ A few decisions shape how Automode behaves.
 
 **It sends the agent back once, then lets go.** A check that traps an agent is a check developers turn off. One nudge gives the agent a chance to fix its own miss. If it stops again, Straion lets it, and tells you the rules were skipped.
 
-**It checks one thing.** Automode asks a single question: did the agent look up your rules before it changed your code? It doesn’t check that the agent searched for the right task, or that the code follows the rules it found. That’s the job of the [audit trail](../docs/audit-trail.md). It records a decision for every rule and asks you before an exception ships. We wrote about that part in [You Shouldn’t Be Finding Rule Violations in Code Review](rule-violations-code-review.md).
+**It checks one thing.** Automode asks a single question: did the agent look up your rules before it changed your code? It doesn’t check that the agent searched for the right task, or that the code follows the rules it found. That’s the job of the [audit trail](../docs/concepts/audit-trail.md). It records a decision for every rule and asks you before an exception ships. We wrote about that part in [You Shouldn’t Be Finding Rule Violations in Code Review](rule-violations-code-review.md).
 
 **You can check it.** Every rule search lands in the audit trail, in every audit mode, even off. So for any session, you can see whether the agent looked. You never have to take its word for it.
 
@@ -98,11 +98,11 @@ The order is simple: organization beats repo, and repo beats global. Automode st
 
 ## Getting started
 
-1. Install the Straion CLI and the Straion plugin for Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), or Cursor. See [Getting Started](../docs/getting-started.md).
+1. Install the Straion CLI and the Straion plugin for Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), or Grok Build. See [Getting Started](../docs/get-started/quickstart.md).
 2. Run `straion config automode true` in a repo.
 3. Start a new session.
 
-The full setup is in the [Automode docs](../docs/automode.md).
+The full setup is in the [Automode docs](../docs/guides/automode.md).
 
 ---
 
@@ -114,7 +114,7 @@ Yes, when you want them. Skills like `/straion-implement` still guide you step b
 
 ### Which coding agents does Automode work with?
 
-Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), and Cursor.
+Claude Code, Codex, GitHub Copilot (with the Copilot CLI installed), and Grok Build.
 
 ### Can a developer turn it off?
 
@@ -135,17 +135,17 @@ less than 5 minutes.
 [Start free trial
 →](https://straion.app/auth/signup) 
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor. No credit card required.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card required.
 
 ---
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Lukas Holzer
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b212725fa4bc85c304bef5e) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2a396ac8af4c6ce5c059f5) 
 
 Written by Fabian Friedl
 

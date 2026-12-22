@@ -148,7 +148,7 @@ qualified analyzer, stays in CI as the verification gate.
 
    ### Developer + agent
 
-   Claude Code, Codex, Copilot or Cursor, driven by your engineer.
+   Claude Code, Codex, Copilot or Grok Build, driven by your engineer.
 2. 02
 
    ### Straion
@@ -191,11 +191,11 @@ No. If you need MISRA compliance evidence, a qualified analyzer such as Cppcheck
 
   Do I need Straion if my team does not use AI coding agents?  
 
-Probably not. Straion works through AI coding agents like Claude Code, Codex, GitHub Copilot and Cursor. If nobody on the team uses one, Straion adds little, and Cppcheck alone is the relevant choice.
+Probably not. Straion works through AI coding agents like Claude Code, Codex, GitHub Copilot and Grok Build. If nobody on the team uses one, Straion adds little, and Cppcheck alone is the relevant choice.
 
   Which AI coding tools does Straion work with?  
 
-Straion works with Claude Code, Codex, Cursor, and GitHub Copilot, including Copilot in VS Code and the GitHub Copilot CLI. It integrates through the official integration points of each agent, so your team keeps its existing workflow.
+Straion works with Claude Code, Codex, Grok Build, and GitHub Copilot, including Copilot in VS Code and the GitHub Copilot CLI. It integrates through the official integration points of each agent, so your team keeps its existing workflow.
 
  
 
@@ -204,7 +204,7 @@ Straion works with Claude Code, Codex, Cursor, and GitHub Copilot, including Cop
 Keep Cppcheck as your gate. Let Straion handle what happens before it. No credit card
 required.
 
-Works with Claude Code, Codex, GitHub Copilot & Cursor.
+Works with Claude Code, Codex, GitHub Copilot & Grok Build.
 
 [Start free trial
 →](https://straion.app/auth/signup)

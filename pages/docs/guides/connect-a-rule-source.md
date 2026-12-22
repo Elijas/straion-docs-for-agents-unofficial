@@ -1,14 +1,14 @@
 ---
-title: "Connect a repository"
-source: https://straion.com/docs/connect-repository
+title: "Connect a rule source"
+source: https://straion.com/docs/guides/connect-a-rule-source
 description: "Store your rules as code in your own git repository and keep them in sync with Straion."
-section: "Rules"
-order: 5
-prev: import-rules.md
-next: rule-file-format.md
+section: "Guides"
+order: 7
+prev: write-a-good-rule.md
+next: build-with-rules.md
 ---
 
-# Connect a repository
+# Connect a rule source
 
 Connecting a repository lets you keep your rules **as code, in your own git repository**. You review them through your normal git workflow (pull requests, code review, branch protection) and Straion keeps a read-only copy in sync so your agents always match against the current rules.
 
@@ -24,7 +24,7 @@ Straion never needs write access to your repository. The sync runs inside your o
 
 ## Prerequisites
 
-- The Straion CLI installed. See [Getting Started](getting-started.md).
+- The Straion CLI installed. See [Getting Started](../get-started/quickstart.md).
 - An access token. We recommend using an *Organization Access Token* to use in CI. Creating an Organization Access Token requires certain permissions. [Organization Token](https://straion.app/organization/tokens).
 - git 2.42 or newer, and a configured git identity (`user.name` and `user.email`) on the machine where you run `straion source repo connect`.
 
@@ -50,7 +50,7 @@ straion source repo connect --sample
 
 Your rules live on the `straion/rules/v1` branch, under a top-level `rules/` directory. Each collection is a folder with a `README.md` header and one Markdown file per rule:
 
-```plaintext
+```text
 rules/
   cpp-naming-conventions/
     README.md                        ← collection: name + description
@@ -63,7 +63,7 @@ rules/
 
 You can organize collections in plain folders by team or domain, for example `rules/security/payments/`, nested as deep as you like. A collection keeps its rules directly inside it.
 
-See [Rule file format](rule-file-format.md) for the full anatomy of a collection frontmatter header and a rule file, how to group collections in folders, and the handful of things to get right when editing them by hand.
+See [Rule file format](../reference/rule-file-format.md) for the full anatomy of a collection frontmatter header and a rule file, how to group collections in folders, and the handful of things to get right when editing them by hand.
 
 ## Step 2: Author rules through git
 
