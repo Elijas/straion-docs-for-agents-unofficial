@@ -3,7 +3,7 @@ title: "Connect a rule source"
 source: https://straion.com/docs/guides/connect-a-rule-source
 description: "Store your rules as code in your own git repository and keep them in sync with Straion."
 section: "Guides"
-order: 7
+order: 8
 prev: write-a-good-rule.md
 next: build-with-rules.md
 ---

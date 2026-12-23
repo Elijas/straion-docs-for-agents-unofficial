@@ -3,7 +3,7 @@ title: "Binding file format"
 source: https://straion.com/docs/reference/binding-file-format
 description: "The on-disk layout and file format for rule binding files in a central source."
 section: "Reference"
-order: 19
+order: 24
 prev: rule-file-format.md
 next: ../resources/troubleshooting.md
 ---

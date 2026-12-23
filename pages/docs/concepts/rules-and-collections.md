@@ -3,7 +3,7 @@ title: "Rules and collections"
 source: https://straion.com/docs/concepts/rules-and-collections
 description: "What rules are and how Straion uses them to keep AI coding agents aligned with your standards"
 section: "Concepts"
-order: 3
+order: 4
 prev: ../get-started/import-rules.md
 next: bindings.md
 ---

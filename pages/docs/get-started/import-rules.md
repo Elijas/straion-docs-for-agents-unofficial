@@ -1,158 +1,129 @@
 ---
 title: "Import AGENTS.md, CLAUDE.md and Grok Build rules"
 source: https://straion.com/docs/get-started/import-rules
-description: "How Straion turns your existing standards and repository instruction files into structured, validated rule collections"
+description: "Turn the instructions in your AGENTS.md, CLAUDE.md, .cursor/rules and CONTRIBUTING.md files into Straion rules that every coding agent gets."
 section: "Get started"
-order: 2
+order: 3
 prev: quickstart.md
 next: ../concepts/rules-and-collections.md
 ---
 
 # Import AGENTS.md, CLAUDE.md and Grok Build rules
 
-Importing rules is how you get your engineering standards into Straion. Straion reads your existing standards (security requirements, architecture patterns, coding guidelines) and the agent-instruction files, and turns them into structured **rule collections** that your code and specs can validate against. See [Core Concepts](../concepts/rules-and-collections.md) for what a rule is and how Straion uses it.
+Turn the instructions in your `AGENTS.md`, `CLAUDE.md`, `.cursor/rules` and `CONTRIBUTING.md` files into Straion rules that every coding agent gets.
 
-There are two ways to import:
+You run the import once per repository. Your coding agent reads the files, writes each instruction as a [rule](../concepts/rules-and-collections.md), and uploads the rules to Straion. Then you retire the files, and Straion becomes the single source of truth.
 
-- **From the web app**: paste text or upload a file.
-- **From the CLI**: connect your repository with `straion source repo connect`. If you only want to import rules, you can instead run `/straion-import-rules` inside the repository.
+## Prerequisites
 
-## Import from the web app
+- The Straion CLI, installed and logged in. See [Get started with Straion](quickstart.md).
+- Claude Code, Codex, Grok Build or GitHub Copilot on your computer.
+- A local clone of the repository, with a remote named `origin`. Straion links the imported rules to that remote.
+- git 2.42 or later, if you want to keep the rules in git.
 
-On your Straion **Rules** page, click **Add rules** and choose an import option:
+## What gets imported
 
-- **File**: import rules from a file you upload.
-- **Text**: extract rules from pasted or typed text.
+The agent looks for these files in the root folder of the repository:
 
-This is the quickest way to import a single document or one-off set of standards.
+| Source | What the agent reads |
+| --- | --- |
+| `AGENTS.md` | The file, and the local Markdown files it links to. `AGENT.md` works the same way. |
+| `CLAUDE.md` | The file, and the local Markdown files it links to or includes with `@path`. |
+| `.cursor/rules` | Every `.mdc` file directly in the folder. Also the older `.cursorrules` file. Grok Build, formerly Cursor, still uses this folder. |
+| `CONTRIBUTING.md` | The file. Also `STYLEGUIDE.md` and `CODESTYLE.md`. |
+| Other agents | `.github/copilot-instructions.md`, `.windsurfrules` and `.clinerules`. |
 
-## Import with the CLI
+The agent follows links up to two files deep. It imports instructions, such as “always validate input” or “never log tokens”. It skips text that only explains, such as a project overview. It doesn’t invent rules from your source code.
 
-Run Straion inside a repository and it lets your coding agent extract rules from the repository’s own instruction files. Want to keep those rules as code in git? [Connect the repository](../guides/connect-a-rule-source.md) instead.
+## 1. Start the import
 
-### Prerequisites
-
-- The [Straion CLI](quickstart.md#2-install-the-cli-and-log-in) installed and authenticated (`straion login`).
-- At least one coding agent configured with `straion setup`. This installs the Straion skills and hooks into Claude Code, Codex, GitHub Copilot, or Grok Build. See the [agent setup guide](../resources/troubleshooting.md#check-agent-setup) to verify your installation.
-- A **git repository with an `origin` remote**. Straion detects the repository from `git remote get-url origin` and links the imported rules to it, so the import must run from inside a cloned repo.
-- A **frontier model** selected in your agent (for example Claude Opus). We recommend running the import with the strongest model you have access to.
-
-### What happens step by step
-
-#### 1. Run Straion in your repository
-
-From the root of the repository you want to import, run:
+Go to the root folder of the repository and run:
 
 ```bash
 straion
 ```
 
-The Straion CLI will guide you through importing rules:
+If the repository has no rules yet, Straion asks how you want to import them. Pick where the rules live:
 
-```text
-This repository has no rules in your organization yet.
-Start importing rules from https://github.com/your-org/your-repo.git?
+- **Connect repository and import** (recommended): the rules live in your repository, on the `straion/rules/v1` branch. You change them through pull requests. See [Connect a rule source](../guides/connect-a-rule-source.md).
+- **Import without connecting**: the rules live in Straion, and you edit them in the Straion app. You can connect the repository later.
+
+## 2. Pick an agent
+
+If you have more than one coding agent, Straion asks which one runs the import. If the agent isn’t set up for Straion yet, Straion sets it up first.
+
+Use the strongest model you have, such as Claude Opus. A stronger model finds more of your rules and words them better.
+
+What happens next depends on the agent:
+
+- **Claude Code, Codex and the GitHub Copilot CLI** start on their own and run the import.
+- **Grok Build** doesn’t start on its own. The Straion CLI lists it under its former name, **Cursor**. Open the repository in Grok Build and type `/straion-import-rules` in the chat.
+- **GitHub Copilot in VS Code**, without the Copilot CLI, works the same way. Open the repository in VS Code and type `/straion-import-rules` in the chat.
+
+## 3. Confirm the files
+
+The agent lists the files it found. Some files mix instructions and explanations, such as a README with a “Conventions” section. The agent asks you which of those to include.
+
+## 4. Wait for the upload
+
+The agent groups the rules into collections by topic, such as “Testing” or “API design”. It writes every rule as one sentence that starts with `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` or `MAY`. For example, this line in an `AGENTS.md` file:
+
+```md
+- Always validate request bodies with zod. Don't use `any`.
 ```
 
-#### 2. Select an agent to run the import
-
-Straion asks which configured agent should perform the import:
+becomes two rules:
 
 ```text
-Select an agent to run the import:
-
-❯ ● Claude Code     (Already configured)
-  ○ GitHub Copilot  (Not configured)
-  ○ Codex           (Not configured)
-  ○ Grok Build      (Already configured)
+MUST validate request bodies with zod.
+MUST NOT use the `any` type.
 ```
 
-Each agent is marked **Already configured** or **Not configured** depending on whether `straion setup` has installed the Straion skills for it. Use the arrow keys (or `j`/`k`) to move and `Space` or `Enter` to select. Press `Esc` to dismiss the flow at any step.
+At the end, the agent shows the collections it created:
 
-Before you select, switch that agent to a frontier model. You get the best rules from the strongest model available to you.
+![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2b7070e162d5ad97606e51)
 
-Straion then launches the selected agent and runs the import skill for you:
+If your rules branch is protected, Straion can’t push to it. It pushes a branch that starts with `straion/rules/import-` instead. Open a pull request from that branch into `straion/rules/v1`. After the merge, run `straion source repo sync`, unless your CI already does.
 
-```text
-/straion-import-rules --skip-precheck
-```
+## 5. Review the rules
 
-The `--skip-precheck` flag is added automatically. The CLI already confirmed the repository has no rules in step 1, so the agent goes straight to discovering sources. Codex starts skills with `$` instead of `/`, so there the command is `$straion-import-rules --skip-precheck`. Grok Build has no CLI, so selecting it prints instructions to run `/straion-import-rules` from the Grok Build chat yourself instead of launching automatically.
+Open the **Rules** page in the Straion app and read through the new collections.
 
-#### 3. The agent discovers your rule sources
+![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
 
-The agent reads the instruction files your repository already keeps for coding agents. It does **not** invent rules from your source code. It looks in three places:
+Check two things:
 
-- **Seed files**: the agent-instruction files at the repository root: `CLAUDE.md`, `AGENTS.md`, and `AGENT.md`.
-- **Referenced files**: any local `.md` or `.mdc` file the seeds point to, followed up to two hops deep. References are followed through both Markdown links (`[text](path)`) and `@path` imports, and each file is read only once.
-- **Known rule locations**: common convention files probed at the repository root: `.cursor/rules/*.mdc`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `STYLEGUIDE.md`, and `CODESTYLE.md`.
+- **Is anything missing?** Compare the rules with your files.
+- **Is each rule as strict as you want?** `MUST` is mandatory. `SHOULD` is a recommendation.
 
-Each discovered file is then classified:
+![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
 
-- **Directive**: files that state conventions using words like *must*, *should*, *never*, *always*, or bulleted rules. These are **included**.
-- **Narrative**: overviews, architecture rationale, and “why” docs that don’t prescribe how to write code. These are **skipped**, even when they live in an included file.
-- **Ambiguous**: files that mix both (for example a README with a “Conventions” section). The agent lists these and asks you which to include.
+## 6. Retire the old files
 
-Repositories that already organize their standards into a `rules/` directory, partitioned by domain, are an ideal source. Each file maps cleanly to one collection.
+Your agents now get these rules from Straion. If the old files stay, the agent reads every instruction twice, and the two copies drift apart.
 
-#### 4. The agent extracts and structures rules
+1. Turn on [Automode](../guides/automode.md), so the agent looks up your rules in every session:
 
-The agent converts each source into one or more **collections**, grouped by domain (for example “Backend Controllers”, “Vue Components”, “Testing”). Within each collection, every rule becomes a single, self-contained directive that begins with a strength word, `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, or `MAY`, and carries at least one tag. Where the source shows example code, the agent captures compliant and violating examples alongside the rule.
+   ```bash
+   straion config automode true
+   ```
 
-#### 5. The agent uploads the collections
+   This setting applies only to your computer. Everyone who works in the repository turns it on for themselves, or an admin [sets it for the organization](../guides/automode.md#step-1-turn-it-on).
+2. Move text that isn’t a rule, such as a project overview, to your README.
+3. Delete the imported instruction files in a pull request. Keep `CONTRIBUTING.md` if people outside your team read it.
 
-The agent validates every collection and uploads it with the `straion import-rules` command. When it finishes, it prints a summary of what was created:
+## What you built
 
-![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2a396ac8af4c6ce5c059f5)
+- Your instructions are now rules, grouped into collections.
+- Claude Code, Codex, Grok Build and GitHub Copilot all get the same rules, and only the ones that apply to the task.
+- There is one place to change a rule.
 
-## Review your imported rules
+## Next steps
 
-Open the Straion **Rules** page to review what was imported.
+- [Build with rules](../guides/build-with-rules.md): give your agent a task and let it use the rules.
+- [Write a good rule](../guides/write-a-good-rule.md): improve the rules you imported.
+- [Bindings](../concepts/bindings.md): apply the rules to other repositories.
 
-![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2a396ac8af4c6ce5c059f5)
+If you need to import the same repository again, type `/straion-import-rules` in your agent (`$straion-import-rules` in Codex). The agent asks before it replaces the rules from the first import. Rules that aren’t in the files anymore are removed, including rules you added by hand.
 
-![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2a396ac8af4c6ce5c059f5)
-
-Imported rules are immediately available to the Straion workflows. They are matched against your specs, plans, and code whenever you [implement with rules](../guides/build-with-rules.md) or [validate code](../guides/check-compliance.md).
-
-## Migrating skills and `AGENTS.md` to Straion
-
-If your team already keeps its standards in `AGENTS.md` / `CLAUDE.md` files and in custom agent **skills**, the import flow is the fastest way to migrate them into Straion. You don’t need to rewrite anything. Run the import as described above and Straion turns what you already have into rule collections.
-
-**Why migrate?** Instruction files have real limits:
-
-- They only apply to the one agent that reads them, and only when that file happens to be loaded into context.
-- The whole file is dumped into the prompt, relevant or not, instead of being matched to the task at hand.
-- They drift per repository and per developer, with no shared source of truth.
-
-Once imported, the same directives become validated rule collections that work across Claude Code, Codex, GitHub Copilot, and Grok Build, are [matched semantically](../concepts/rules-and-collections.md) to each task, and are shared by your whole organization.
-
-**What gets migrated:**
-
-- **`AGENTS.md`, `CLAUDE.md`, `AGENT.md`**: their directives are extracted into collections such as *Project-Wide Conventions*. Narrative sections (project overviews, “why” explanations) are left behind, since only rules are migrated.
-- **Skill-authoring guidelines**: conventions for how you write your agent skills are captured as their own collection (for example *Agent Skills Authoring*).
-- **Referenced and tool-specific files**: anything the seeds link to, plus `.cursor/rules`, `.github/copilot-instructions.md`, and the other [known rule locations](#3-the-agent-discovers-your-rule-sources), so standards spread across several tools converge into one set.
-
-After migrating, you can slim these files down, since Straion now supplies the matched rules to every agent automatically.
-
-## Re-importing
-
-To avoid accidental duplicates, running `straion` only offers to import when the repository has **no** rules yet. Once rules exist, it skips the prompt.
-
-To refresh your rules after your standards change, invoke the import skill directly from your agent:
-
-```text
-/straion-import-rules
-```
-
-Without `--skip-precheck`, the skill first runs a precheck. If it finds existing collections for the repository, it asks whether to re-import:
-
-```text
-This repository already has N rule collection(s). Do you want me to re-import them? (y/n)
-```
-
-Confirming forwards a `--force` flag to `straion import-rules`, which re-runs the extraction and overwrites the existing collections.
-
-## Troubleshooting
-
-Having issues? Check the [troubleshooting guide](../resources/troubleshooting.md) or reach out to support via email at [support@straion.com](mailto:support@straion.com) or on [Discord](https://discord.gg/KjgK5EHP74).
+If the import fails, see [Troubleshooting](../resources/troubleshooting.md).

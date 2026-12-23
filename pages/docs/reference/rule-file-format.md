@@ -3,7 +3,7 @@ title: "Rule file format"
 source: https://straion.com/docs/reference/rule-file-format
 description: "The on-disk layout and file format for rules stored in a connected git repository."
 section: "Reference"
-order: 18
+order: 23
 prev: cli.md
 next: binding-file-format.md
 ---

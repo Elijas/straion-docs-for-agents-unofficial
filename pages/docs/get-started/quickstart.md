@@ -3,7 +3,8 @@ title: "Get started with Straion"
 source: https://straion.com/docs/get-started/quickstart
 description: "A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes."
 section: "Get started"
-order: 1
+order: 2
+prev: ../../docs.md
 next: import-rules.md
 ---
 

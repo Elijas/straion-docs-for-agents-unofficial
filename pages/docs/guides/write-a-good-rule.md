@@ -3,7 +3,7 @@ title: "Write a good rule"
 source: https://straion.com/docs/guides/write-a-good-rule
 description: "How to write clear, well-formed rules that AI coding agents can interpret correctly"
 section: "Guides"
-order: 6
+order: 7
 prev: ../concepts/audit-trail.md
 next: connect-a-rule-source.md
 ---

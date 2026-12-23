@@ -3,7 +3,7 @@ title: "Check compliance"
 source: https://straion.com/docs/guides/check-compliance
 description: "Check a spec, an implementation plan or a code change against your rules before you build or merge it."
 section: "Guides"
-order: 10
+order: 11
 prev: example-prompts.md
 next: automode.md
 ---

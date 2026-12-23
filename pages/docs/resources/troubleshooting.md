@@ -3,7 +3,7 @@ title: "Troubleshooting"
 source: https://straion.com/docs/resources/troubleshooting
 description: "Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors."
 section: "Resources"
-order: 20
+order: 25
 prev: ../reference/binding-file-format.md
 next: changelog.md
 ---
@@ -243,5 +243,3 @@ They’re deactivated, not deleted. Access is already revoked. The default membe
 ### Groups from my IdP aren’t showing up in Straion
 
 Straion doesn’t sync groups yet. Assigning a group in your IdP provisions its members as individual users. The members get access, but the group itself isn’t created in Straion.
-
-If you’re running into an issue, reach out to support via email at [support@straion.com](mailto:support@straion.com) or on [Discord](https://discord.gg/KjgK5EHP74) and we’ll help you get unblocked.
