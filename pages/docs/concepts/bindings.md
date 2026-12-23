@@ -3,7 +3,7 @@ title: "Bindings"
 source: https://straion.com/docs/concepts/bindings
 description: "Apply rule collections from one repository to other repositories, and review each change through a pull request."
 section: "Concepts"
-order: 4
+order: 5
 prev: rules-and-collections.md
 next: audit-trail.md
 ---

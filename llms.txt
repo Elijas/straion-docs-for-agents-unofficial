@@ -10,8 +10,9 @@
 Listed in reading order, grouped as on the site.
 
 ### Get started
+- [What is Straion?](https://straion.com/docs): Straion is the governance layer that helps your coding agents follow your team's rules and keeps a record of every verdict and approval.
 - [Get started with Straion](https://straion.com/docs/get-started/quickstart): A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes.
-- [Import AGENTS.md, CLAUDE.md and Grok Build rules](https://straion.com/docs/get-started/import-rules): How Straion turns your existing standards and repository instruction files into structured, validated rule collections
+- [Import AGENTS.md, CLAUDE.md and Grok Build rules](https://straion.com/docs/get-started/import-rules): Turn the instructions in your AGENTS.md, CLAUDE.md, .cursor/rules and CONTRIBUTING.md files into Straion rules that every coding agent gets.
 
 ### Concepts
 - [Rules and collections](https://straion.com/docs/concepts/rules-and-collections): What rules are and how Straion uses them to keep AI coding agents aligned with your standards
@@ -28,7 +29,11 @@ Listed in reading order, grouped as on the site.
 - [Read the audit report](https://straion.com/docs/guides/read-the-audit-report): Read the audit report for a session, choose the audit mode, and set up your coding agent for the audit trail.
 
 ### Agent integrations
+- [Enforce your rules in Claude Code](https://straion.com/docs/agent-integrations/claude-code-rules): Set up Straion in Claude Code so the agent gets the rules for each task and can't finish until it has checked its work against them.
 - [Use the live pane in Claude Code](https://straion.com/docs/agent-integrations/claude-code-live-pane): The straion-trail mod shows the audit trail in Claude Code while the agent works: what Straion corrected, what the agent fixed, and when Straion needs your approval.
+- [Enforce your rules in Codex](https://straion.com/docs/agent-integrations/codex): Set up Straion in Codex so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them.
+- [Enforce your rules in GitHub Copilot](https://straion.com/docs/agent-integrations/github-copilot): Set up Straion in GitHub Copilot so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them.
+- [Enforce your rules in Grok Build](https://straion.com/docs/agent-integrations/grok-build): Set up Straion in Grok Build, formerly Cursor, so the agent gets the rules for each task instead of everything in .cursor/rules, and checks its work against them.
 
 ### Administration
 - [Manage members and roles](https://straion.com/docs/administration/members-and-roles): How to invite team members to your Straion organization: add email addresses, manage pending invites, and assign member roles.
@@ -43,9 +48,6 @@ Listed in reading order, grouped as on the site.
 ### Resources
 - [Troubleshooting](https://straion.com/docs/resources/troubleshooting): Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors.
 - [CLI changelog](https://straion.com/docs/resources/changelog): Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026.
-
-### Not in the sidebar
-- [Straion documentation](https://straion.com/docs): Set up Straion, connect your coding agent, and make it follow your team's rules.
 
 ## Site
 - [Make them code your way.](https://straion.com/): Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Grok Build, and Copilot.

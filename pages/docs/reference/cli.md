@@ -3,7 +3,7 @@ title: "CLI reference"
 source: https://straion.com/docs/reference/cli
 description: "Reference for every Straion CLI command: login, logout, setup, and import-rules, with the options and flags each command accepts."
 section: "Reference"
-order: 17
+order: 22
 prev: ../administration/scim-provisioning.md
 next: rule-file-format.md
 ---
