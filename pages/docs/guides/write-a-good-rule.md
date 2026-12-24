@@ -1,52 +1,85 @@
 ---
 title: "Write a good rule"
 source: https://straion.com/docs/guides/write-a-good-rule
-description: "How to write clear, well-formed rules that AI coding agents can interpret correctly"
+description: "Turn AGENTS.md best practices into rules that coding agents can follow and check, one clear requirement at a time."
 section: "Guides"
-order: 7
+order: 9
 prev: ../concepts/audit-trail.md
-next: connect-a-rule-source.md
+next: organize-collections.md
 ---
 
 # Write a good rule
 
-The following are some best practices for writing great rules. Straion’s import functionality produces rules in this format automatically, so imported rules already follow them. When you edit rules by hand in a [connected repository](connect-a-rule-source.md), these are the habits that keep them clear and machine-readable.
+Turn AGENTS.md best practices into rules that coding agents can follow and check, one clear requirement at a time.
 
-## Start with an RFC 2119 keyword
+The advice for a good `AGENTS.md` file also holds for a good [rule](../concepts/rules-and-collections.md): be specific, keep it short, and show an example. A rule goes further. It stands on its own, so Straion can [match it to a task](../concepts/rule-matching.md), and the agent can record a verdict on it.
 
-Every rule statement begins with an RFC 2119 keyword, and that keyword is the **first word** of the statement, in uppercase. [Core Concepts](../concepts/rules-and-collections.md#how-a-rule-is-structured) explains what each keyword means and how Straion uses it. This page is about phrasing: lead with the keyword so both people and agents read the strength the same way.
+## Prerequisites
+
+- A [connected repository](../concepts/rule-sources.md), where the rule lives as a file.
+- A requirement your team agrees on. If reviewers still argue about it, settle that first.
+
+Do you already have an `AGENTS.md` or `CLAUDE.md` file? [Import it](../get-started/import-rules.md) first. The import writes rules in this format, and you improve them with the steps below.
+
+## 1. Start with a keyword
+
+Start the statement with an RFC 2119 keyword in uppercase. It says how strict the rule is:
+
+| Keyword | Use it when |
+| --- | --- |
+| `MUST`, `MUST NOT` | Breaking the rule is a defect, such as a security hole. |
+| `SHOULD`, `SHOULD NOT` | The rule is the default, and a good reason can justify an exception. |
+| `MAY` | You want to say that something is allowed. |
 
 - Good: `MUST reject requests without an Authorization header.`
-- Good: `SHOULD prefer composition over inheritance for shared behavior.`
-- Avoid: “It is important that requests are authenticated.” No keyword, no clear strength.
+- Bad: `It is important that requests are authenticated.` It has no keyword, so its strength is unclear.
 
-## Describe exactly one thing (atomicity)
+Don’t make every rule a `MUST`. When everything is mandatory, nobody can tell what matters most.
 
-A rule describes one action. If you find yourself writing “and”, it is usually two rules.
+## 2. Describe one requirement
+
+If a statement contains “and”, it is often two rules. Split it, so each rule gets its own verdict and its own fix.
 
 - Good: `MUST reject requests without an Authorization header.`
-- Bad: `MUST reject unauthenticated requests **and** log all errors to Datadog.`
+- Good: `MUST log every rejected request at warning level.`
+- Bad: `MUST reject unauthenticated requests and log all errors.`
 
-Splitting them keeps each rule independently matchable and independently fixable.
+## 3. Make it checkable
 
-## Be complete and precise (clarity)
-
-A rule includes a precise verb, the object it acts on, and any important conditions or scope. Use active voice and avoid vague verbs like “support”, “handle”, or “ensure”.
+Write the rule so that two people who read the same code agree on whether it is met. Name the action, the object and the limit. Avoid verbs such as “handle”, “support” and “ensure”.
 
 - Good: `MUST retry failed webhook deliveries up to 3 times with exponential backoff.`
-- Vague: `MUST handle webhook failures.`
-- Good: `MUST accept uploads up to 500 MB and process them within 60 seconds.`
-- Vague: `SHOULD support large files.`
+- Bad: `MUST handle webhook failures.`
+- Good: `MUST accept uploads up to 500 MB.`
+- Bad: `SHOULD support large files.`
 
-The more concrete the statement, the more reliably an agent can match its plan against it.
+## 4. Say when it applies
 
-## Show it with an example
+Put the condition in the same sentence. The agent reads the rule alone, without the rules around it.
 
-A rule can carry code examples that demonstrate it. Give a compliant example (and, where it helps, a violating one) so the agent has a concrete pattern to follow rather than a generic template.
+- Good: `MUST use a parameterized query when a SQL statement contains user input.`
+- Bad: `MUST use parameterized queries here.`
 
-Choose a snippet that illustrates the rule directly, and keep it short. Each example is a fenced code block that carries a language and a `kind=compliant` or `kind=violating` tag. The language is just for syntax highlighting, it doesn’t have to be one of the rule’s `languages`:
+Name what the rule governs, such as webhooks, SQL statements or React components. Straion compares these words with the task. A general rule such as `MUST write clean code` fits every task and helps with none.
+
+If a rule applies only to some programming languages, set `meta.languages`. Leave it out for a rule that applies to all of them.
+
+## 5. Show an example
+
+Add a short code sample that meets the rule, and one that breaks it. Both go below the statement in the rule file:
 
 ````md
+---
+$schema: https://straion.com/schemas/rule/v1.json
+meta:
+  tags: [naming, style]
+  languages: [cpp]
+provenance:
+  updatedBy: <jane@example.com>
+---
+
+MUST use UPPER_CASE for constant names.
+
 ## Examples
 
 ```cpp kind=compliant
@@ -54,8 +87,49 @@ constexpr int MAX_RETRIES = 3;
 ```
 
 ```cpp kind=violating
-int maxRetries = 3;
+constexpr int maxRetries = 3;
 ```
 ````
 
-See [Rule file format](../reference/rule-file-format.md) for the full anatomy of a rule file and how examples are structured.
+Each sample is a fenced code block with a language and either `kind=compliant` or `kind=violating`. Keep it to the few lines that show the point. For every field, see [Rule file format](../reference/rule-file-format.md).
+
+## 6. Leave out what isn’t a rule
+
+An `AGENTS.md` file often mixes instructions with background. Only requirements become rules:
+
+| Line in `AGENTS.md` | What to do with it |
+| --- | --- |
+| `Always validate request bodies with zod. Don't use any.` | Write two rules: `MUST validate request bodies with zod.` and `MUST NOT use the any type.` |
+| `Write good tests.` | Make it checkable: `MUST add a unit test for every new public function.` |
+| `Be careful with migrations.` | Name the risk: `MUST NOT drop a column in the same release that stops using it.` |
+| `This service handles billing.` | Move it to your README. It explains, but requires nothing. |
+| `Indent with two spaces.` | Leave it to your formatter. A tool checks it faster than an agent. |
+
+After the import, retire the old file, so there is one place to change a rule.
+
+## Verify
+
+1. Check the format:
+
+   ```bash
+   straion source repo validate
+   ```
+2. After the rule is merged and synced, describe a task that it covers and check that Straion returns it:
+
+   ```bash
+   straion find-rules --title "Add a webhook sender" --body "Send order events to customer webhooks and retry failed deliveries."
+   ```
+3. Describe a task that has nothing to do with the rule. The rule isn’t in the list.
+
+## Troubleshooting
+
+- **The rule never matches.** The statement is too general, or the task uses other words for the same thing. Name the technology or the component in the rule. Check that `meta.languages` fits the files.
+- **The rule matches tasks where it doesn’t apply.** Add the condition to the statement.
+- **The agent marks the rule as partial again and again.** The statement holds more than one requirement. Split it.
+- **People accept violations of the rule often.** It is stricter than your team works. Change `MUST` to `SHOULD`, or delete the rule.
+- **Nobody is allowed to accept a violation.** Set the rule’s `gate` field to `deny`. See [Rules that can’t be accepted](../concepts/audit-trail.md#rules-that-cant-be-accepted).
+
+## Next steps
+
+- [Organize rules in collections](organize-collections.md): group related rules.
+- [Connect a rule source](connect-a-rule-source.md): store your rules in git and review each change.

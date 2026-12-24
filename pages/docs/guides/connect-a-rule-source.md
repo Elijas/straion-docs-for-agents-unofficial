@@ -3,16 +3,18 @@ title: "Connect a rule source"
 source: https://straion.com/docs/guides/connect-a-rule-source
 description: "Store your rules as code in your own git repository and keep them in sync with Straion."
 section: "Guides"
-order: 8
-prev: write-a-good-rule.md
-next: build-with-rules.md
+order: 11
+prev: organize-collections.md
+next: apply-rules-to-other-repositories.md
 ---
 
 # Connect a rule source
 
-Connecting a repository lets you keep your rules **as code, in your own git repository**. You review them through your normal git workflow (pull requests, code review, branch protection) and Straion keeps a read-only copy in sync so your agents always match against the current rules.
+Store your rules as code in your own git repository and keep them in sync with Straion.
 
-This is a good fit when you want your rules to live alongside your code, be versioned in git, and be governed by the same review process as everything else in the repository.
+You review them through your normal git workflow (pull requests, code review, branch protection). Straion keeps a read-only copy in sync, so your agents always match against the current rules.
+
+A connected repository is the only place where rules live, so every rule is versioned and reviewed like code. See [Rule sources](../concepts/rule-sources.md).
 
 ## How it works
 
@@ -67,100 +69,36 @@ See [Rule file format](../reference/rule-file-format.md) for the full anatomy of
 
 ## Step 2: Author rules through git
 
-Because your rules are just files on a branch, you change them the same way you change code:
+Because your rules are files on a branch, you change them the same way you change code:
 
 1. Branch off `straion/rules/v1`.
 2. Add, edit, or remove rule files.
 3. Open a pull request and get it reviewed.
 4. Merge.
 
-You can validate your changes locally before opening a PR:
+Check your changes before you open a pull request:
 
 ```bash
-straion source repo sync --dry-run
+straion source repo validate
 ```
 
-`--dry-run` checks that every rule and collection is well-formed and prints the results **without uploading anything**. It exits with non-zero exit code if any file is invalid.
+It checks every rule and collection in your checkout, uncommitted edits included, and uploads nothing. It exits with a non-zero code if a file is invalid.
+
+Two commands check rules without uploading them:
+
+| Command | Use it | What it checks |
+| --- | --- | --- |
+| `straion source repo validate` | On your computer, before you push. | The files in your checkout, on any branch. |
+| `straion source repo sync --dry-run` | In CI, on each pull request. | The `straion/rules/v1` branch, the same one that a sync uploads. |
 
 ## Step 3: Sync on every change
 
-Add a sync step to your CI/CD pipeline so that whenever a change lands on the rules branch, Straion picks it up automatically.
+Add two jobs to your CI pipeline on the `straion/rules/v1` branch:
 
-Store your Access Token as a CI secret named `STRAION_API_KEY`. The CLI reads it automatically, so no interactive login is needed.
+- On each pull request, `straion source repo sync --dry-run` checks the changed rules before they merge.
+- After each merge, `straion source repo sync` sends the rules to Straion, so your agents get them.
 
-You can use the CLI and the sync command in any CI/CD pipeline. You can find example setups for different providers in the following section:
-
-### GitHub Actions
-
-Create `.github/workflows/straion-rules-sync.yml` on the `straion/rules/v1` branch:
-
-```yaml
-name: Sync rules to Straion
-
-# Run on every push (merge) to the rules branch.
-on:
-  push:
-    branches:
-      - straion/rules/v1
-
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - run: npm install -g @straion/cli
-      - name: Sync rules to Straion
-        run: straion source repo sync
-        env:
-          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
-```
-
-### Validate rules on pull requests
-
-Run a dry-run on every PR that targets the rules branch so invalid rules are caught in review, before they merge:
-
-```yaml
-name: Validate rules
-
-on:
-  pull_request:
-    branches:
-      - straion/rules/v1
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - run: npm install -g @straion/cli
-      - name: Validate rules
-        run: straion source repo sync --dry-run
-        env:
-          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
-```
-
-Mark this check as required in your branch protection settings to block merges when a rule is malformed.
-
-### Other CI providers
-
-The sync is a single CLI command, so it works in any CI system. For example, in GitLab CI:
-
-```yaml
-straion-rules-sync:
-  image: node:24
-  rules:
-    - if: $CI_COMMIT_BRANCH == "straion/rules/v1"
-  script:
-    - npm install -g @straion/cli
-    - straion source repo sync
-  # Set STRAION_API_KEY as a CI/CD variable in project settings (mark it masked so it stays hidden in logs).
-```
+[Run Straion in CI](run-in-ci.md) has complete pipelines for GitHub Actions and GitLab CI, and explains the access token they need.
 
 ## Governance
 
@@ -172,11 +110,27 @@ Because your rules live in your repository, you govern them with the tools you a
 
 Straion does not run a separate approval process. Whatever your repository accepts is what gets synced.
 
+## Verify
+
+1. Check the rules branch:
+
+   ```bash
+   straion source repo validate
+   ```
+
+   The output contains `✓ Valid` and counts your collections and rules.
+2. Open the **Rules** page in the Straion app. Your collections are in the list, and the page of each one says that its rules are managed in git.
+
+## Troubleshooting
+
+- **The first sync reports an error.** Your repository is still connected. Fix the files that the error names and run `straion source repo sync` again.
+- **`connect` can’t find a git user or email.** Set `user.name` and `user.email` in git, then run the command again.
+- **A merged change isn’t in Straion.** The sync didn’t run. See [Run Straion in CI](run-in-ci.md#troubleshooting).
+
 ## Good to know
 
 - **Re-running a sync is safe.** Syncing the same commit again does nothing. There’s no harm in running the sync again, or on a schedule, as a safety net that keeps the branch and Straion in step.
-- **A sync can’t accidentally wipe your rules.** If a sync would empty out or drastically shrink a rule set that wasn’t empty before, it is held back rather than applied, and the sync in your CI still succeeds. This protects you from a misconfigured branch deleting everything.
-- **The initial sync is separate from connecting.** If the first sync after `connect` reports an error, your repository is still connected. Fix the reported files and run `straion source repo sync` again.
+- **A sync makes Straion match the branch.** Rules and collections that you delete from the branch are also deleted from Straion. If the branch has no collections at all, the sync fails and deletes nothing. Require a review on the branch, so nobody deletes rules by accident.
 
 ## Command reference
 
@@ -185,6 +139,7 @@ Straion does not run a separate approval process. Whatever your repository accep
 | `straion source repo connect` | One-time setup: create and push the rules branch, move existing rules into it, register the source, run the first sync. |
 | `straion source repo connect --sample` | Same, but seed an empty repository with an example collection. |
 | `straion source repo sync` | Read the rules branch and upload the current rules to Straion. Run this in CI. |
-| `straion source repo sync --dry-run` | Validate the rules locally and print the results without uploading. Use it on pull requests. |
+| `straion source repo sync --dry-run` | Check the rules branch without uploading. Run this in CI on pull requests. |
+| `straion source repo validate` | Check the rules in your checkout without uploading. Use it before you open a pull request. |
 
-Both commands accept `--remote <name>` if you push to a remote other than `origin`.
+All commands accept `--remote <name>` if you push to a remote other than `origin`.

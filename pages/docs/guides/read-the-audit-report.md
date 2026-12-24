@@ -3,9 +3,9 @@ title: "Read the audit report"
 source: https://straion.com/docs/guides/read-the-audit-report
 description: "Read the audit report for a session, choose the audit mode, and set up your coding agent for the audit trail."
 section: "Guides"
-order: 13
+order: 17
 prev: automode.md
-next: ../agent-integrations/claude-code-rules.md
+next: run-in-ci.md
 ---
 
 # Read the audit report

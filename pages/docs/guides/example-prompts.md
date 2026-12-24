@@ -3,7 +3,7 @@ title: "Use example prompts"
 source: https://straion.com/docs/guides/example-prompts
 description: "Copy-paste prompts for common Straion workflows: build a feature end-to-end, plan an implementation, validate a spec, and validate code."
 section: "Guides"
-order: 10
+order: 14
 prev: build-with-rules.md
 next: check-compliance.md
 ---

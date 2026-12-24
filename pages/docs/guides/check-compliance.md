@@ -3,7 +3,7 @@ title: "Check compliance"
 source: https://straion.com/docs/guides/check-compliance
 description: "Check a spec, an implementation plan or a code change against your rules before you build or merge it."
 section: "Guides"
-order: 11
+order: 15
 prev: example-prompts.md
 next: automode.md
 ---
@@ -65,12 +65,7 @@ Run the same check again after your changes. The work is ready when every rule i
 
 ## How Straion picks the rules
 
-Straion uses [rule matching](../concepts/rules-and-collections.md) to select only the rules that apply to the work:
-
-- **Specs and implementation plans:** the technologies, components and patterns they mention. A step that touches authentication gets the authentication rules.
-- **Code changes:** the changed files, their paths, extensions and content. A change to the data access layer gets the data rules.
-
-Rules that do not relate to the work are left out of the report.
+The report covers only the rules that apply to the work. Straion picks them with [rule matching](../concepts/rule-matching.md), based on the text of a spec or plan, or on the changed files and what the change does. Other rules are left out of the report.
 
 ## Read the report
 

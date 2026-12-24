@@ -80,7 +80,7 @@ Bindings build on [rules in Git](straion-rules-now-live-in-git.md). If your rule
 3. Protect the rules branch and require a review.
 4. Add your first binding as `bindings/<name>.yaml` and open a pull request.
 
-The [rule bindings docs](../docs/concepts/bindings.md) walk you through each step and have more examples. The [binding file reference](../docs/reference/binding-file-format.md) lists every field.
+The [guide to applying rules to other repositories](../docs/guides/apply-rules-to-other-repositories.md) walks you through each step and has more examples. The [binding file reference](../docs/reference/binding-file-format.md) lists every field.
 
 Don’t need any of this? If your rules apply everywhere, or each repository only needs its own, you’re set. Bindings are for everything in between.
 
@@ -107,7 +107,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 

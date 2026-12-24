@@ -11,22 +11,27 @@ Listed in reading order, grouped as on the site.
 
 ### Get started
 - [What is Straion?](https://straion.com/docs): Straion is the governance layer that helps your coding agents follow your team's rules and keeps a record of every verdict and approval.
-- [Get started with Straion](https://straion.com/docs/get-started/quickstart): A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes.
+- [Get started with Straion](https://straion.com/docs/get-started/quickstart): Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes.
 - [Import AGENTS.md, CLAUDE.md and Grok Build rules](https://straion.com/docs/get-started/import-rules): Turn the instructions in your AGENTS.md, CLAUDE.md, .cursor/rules and CONTRIBUTING.md files into Straion rules that every coding agent gets.
 
 ### Concepts
-- [Rules and collections](https://straion.com/docs/concepts/rules-and-collections): What rules are and how Straion uses them to keep AI coding agents aligned with your standards
-- [Bindings](https://straion.com/docs/concepts/bindings): Apply rule collections from one repository to other repositories, and review each change through a pull request.
+- [Rules and collections](https://straion.com/docs/concepts/rules-and-collections): A rule is one requirement for your code, and a collection is a named group of related rules.
+- [Rule sources](https://straion.com/docs/concepts/rule-sources): A rule source is a connected git repository that holds your rules and sends them to Straion.
+- [Bindings](https://straion.com/docs/concepts/bindings): A binding is a YAML file that applies collections from a central source to other repositories.
+- [Rule matching](https://straion.com/docs/concepts/rule-matching): Rule matching is how Straion picks the rules that apply to a task, so the coding agent gets those rules and not your whole rule set.
 - [Audit trail](https://straion.com/docs/concepts/audit-trail): The audit trail records a decision on every rule that applies to a session, and who approved each violation that ships.
 
 ### Guides
-- [Write a good rule](https://straion.com/docs/guides/write-a-good-rule): How to write clear, well-formed rules that AI coding agents can interpret correctly
+- [Write a good rule](https://straion.com/docs/guides/write-a-good-rule): Turn AGENTS.md best practices into rules that coding agents can follow and check, one clear requirement at a time.
+- [Organize rules in collections](https://straion.com/docs/guides/organize-collections): Group your rules into collections by topic, so agents get the right rules and the right people review each change.
 - [Connect a rule source](https://straion.com/docs/guides/connect-a-rule-source): Store your rules as code in your own git repository and keep them in sync with Straion.
+- [Apply rules to other repositories](https://straion.com/docs/guides/apply-rules-to-other-repositories): Keep shared rules in one central source and use bindings to choose which repositories they apply to.
 - [Build with rules](https://straion.com/docs/guides/build-with-rules): Use the straion-implement workflow to have Straion select relevant rules, validate your plan, generate constrained code, and check the output before you commit.
 - [Use example prompts](https://straion.com/docs/guides/example-prompts): Copy-paste prompts for common Straion workflows: build a feature end-to-end, plan an implementation, validate a spec, and validate code.
 - [Check compliance](https://straion.com/docs/guides/check-compliance): Check a spec, an implementation plan or a code change against your rules before you build or merge it.
 - [Turn on Automode](https://straion.com/docs/guides/automode): Automode makes your agent look up your rules before it changes code, in every session. You turn it on once and keep working as usual.
 - [Read the audit report](https://straion.com/docs/guides/read-the-audit-report): Read the audit report for a session, choose the audit mode, and set up your coding agent for the audit trail.
+- [Run Straion in CI](https://straion.com/docs/guides/run-in-ci): Set up your CI pipeline to check rule changes in pull requests and sync the rules branch to Straion after each merge.
 
 ### Agent integrations
 - [Enforce your rules in Claude Code](https://straion.com/docs/agent-integrations/claude-code-rules): Set up Straion in Claude Code so the agent gets the rules for each task and can't finish until it has checked its work against them.
@@ -36,14 +41,16 @@ Listed in reading order, grouped as on the site.
 - [Enforce your rules in Grok Build](https://straion.com/docs/agent-integrations/grok-build): Set up Straion in Grok Build, formerly Cursor, so the agent gets the rules for each task instead of everything in .cursor/rules, and checks its work against them.
 
 ### Administration
+- [Set up your organization](https://straion.com/docs/administration/organization-setup): Set up your Straion organization so your team shares one set of rules and logs in with the right access.
 - [Manage members and roles](https://straion.com/docs/administration/members-and-roles): How to invite team members to your Straion organization: add email addresses, manage pending invites, and assign member roles.
 - [Set up SAML single sign-on](https://straion.com/docs/administration/saml-sso): Connect Straion to your identity provider with SAML SSO: step-by-step setup guides for Okta, Microsoft Entra ID, OneLogin, and any SAML 2.0 provider.
-- [Set up SCIM provisioning](https://straion.com/docs/administration/scim-provisioning): Automatically create, update, and deactivate Straion users from your identity provider with SCIM 2.0: setup guides for Okta, Microsoft Entra ID, OneLogin, and other providers.
+- [Set up SCIM provisioning](https://straion.com/docs/administration/scim-provisioning): Set up SCIM provisioning so your identity provider creates, updates and deactivates Straion members for you.
+- [Manage access tokens](https://straion.com/docs/administration/access-tokens): Create, store, rotate and delete the access tokens that connect the Straion CLI and your CI pipelines to Straion.
 
 ### Reference
 - [CLI reference](https://straion.com/docs/reference/cli): Reference for every Straion CLI command: login, logout, setup, and import-rules, with the options and flags each command accepts.
 - [Rule file format](https://straion.com/docs/reference/rule-file-format): The on-disk layout and file format for rules stored in a connected git repository.
-- [Binding file format](https://straion.com/docs/reference/binding-file-format): The on-disk layout and file format for rule binding files in a central source.
+- [Binding file format](https://straion.com/docs/reference/binding-file-format): Look up the on-disk layout and file format for rule binding files in a central source.
 
 ### Resources
 - [Troubleshooting](https://straion.com/docs/resources/troubleshooting): Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors.

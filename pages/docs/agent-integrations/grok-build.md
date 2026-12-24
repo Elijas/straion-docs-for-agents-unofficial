@@ -3,9 +3,9 @@ title: "Enforce your rules in Grok Build"
 source: https://straion.com/docs/agent-integrations/grok-build
 description: "Set up Straion in Grok Build, formerly Cursor, so the agent gets the rules for each task instead of everything in .cursor/rules, and checks its work against them."
 section: "Agent integrations"
-order: 18
+order: 23
 prev: github-copilot.md
-next: ../administration/members-and-roles.md
+next: ../administration/organization-setup.md
 ---
 
 # Enforce your rules in Grok Build

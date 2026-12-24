@@ -3,7 +3,7 @@ title: "Troubleshooting"
 source: https://straion.com/docs/resources/troubleshooting
 description: "Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors."
 section: "Resources"
-order: 25
+order: 32
 prev: ../reference/binding-file-format.md
 next: changelog.md
 ---
@@ -238,7 +238,7 @@ SCIM and SSO match users by **email address**. Make sure the email your IdP send
 
 ### Deprovisioned users still appear in User Management
 
-They’re deactivated, not deleted. Access is already revoked. The default member list hides them; enable the *show deactivated* toggle to see them.
+**User Management** shows deactivated members by default. After your identity provider finishes syncing, refresh the page and clear **Show deactivated members**. If the person still appears in the active list, check the provisioning logs in your identity provider for errors.
 
 ### Groups from my IdP aren’t showing up in Straion
 

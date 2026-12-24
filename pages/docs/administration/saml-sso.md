@@ -3,7 +3,7 @@ title: "Set up SAML single sign-on"
 source: https://straion.com/docs/administration/saml-sso
 description: "Connect Straion to your identity provider with SAML SSO: step-by-step setup guides for Okta, Microsoft Entra ID, OneLogin, and any SAML 2.0 provider."
 section: "Administration"
-order: 20
+order: 26
 prev: members-and-roles.md
 next: scim-provisioning.md
 ---
@@ -24,7 +24,7 @@ You must be an **organization admin** in Straion. Open **Identity & provisioning
 - **Single sign-on URL** (also called ACS URL, Reply URL, or Consumer URL)
 - **Audience URI** (also called SP Entity ID or Identifier)
 
-![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b2b7070e162d5ad97606e51)
+![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b2c03fb54a243b061b32009)
 
 Keep this page open. You’ll copy these two values into your IdP, and bring the IdP’s metadata back here.
 
@@ -34,11 +34,11 @@ Keep this page open. You’ll copy these two values into your IdP, and bring the
 
 In the Okta Admin Console, go to **Applications → Applications → Create App Integration**, choose **SAML 2.0**, and click **Next**.
 
-![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Give the app a name (e.g. “Straion”) on the General Settings step and continue.
 
-![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Hit the “Next” button to get to the “Configure SAML” page.
 
@@ -53,7 +53,7 @@ On the **Configure SAML** step, enter the values from your Identity & provisioni
 | Name ID format | **EmailAddress** |
 | Application username | **Email** |
 
-![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Leave the remaining defaults, finish the wizard, and mark it as an internal app on the Feedback step.
 
@@ -65,7 +65,7 @@ On the app’s **Sign On** tab, copy the **Metadata URL** from the *Metadata det
 
 Back on the Identity & provisioning page, paste the metadata URL into the **Metadata URL** field. Straion fetches the metadata and fills the **Metadata XML** field automatically.
 
-![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Click **Create SAML Connection**. The form switches to its connected state. Your SSO setup is live.
 
@@ -75,13 +75,13 @@ Click **Create SAML Connection**. The form switches to its connected state. Your
 
 In the [Entra admin center](https://entra.microsoft.com), go to **Entra ID → Enterprise applications → New application → Create your own application**. Name it (e.g. “Straion”), keep *“Integrate any other application you don’t find in the gallery (Non-gallery)”* selected, and click **Create**.
 
-![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 2. Choose SAML as the sign-on method
 
 In the new application, open **Single sign-on** in the left menu and pick the **SAML** tile.
 
-![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 3. Configure the SAML settings
 
@@ -94,7 +94,7 @@ In **Basic SAML Configuration**, click **Edit** and enter the values from your I
 
 Save. In **Attributes & Claims**, the defaults work when your team’s User Principal Names are their email addresses; if not, set the **Unique User Identifier (Name ID)** claim to `user.mail`.
 
-![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 4. Assign users and connect Straion
 
@@ -103,6 +103,8 @@ Save. In **Attributes & Claims**, the defaults work when your team’s User Prin
 3. In Straion, paste the metadata URL (or XML) on the Identity & provisioning page and click **Create SAML Connection**.
 
 ## OneLogin
+
+These steps set up sign-in with **SAML Custom Connector (Advanced)**. For [SCIM provisioning](scim-provisioning.md#onelogin), add a separate **SCIM Provisioner with SAML** application.
 
 1. In the OneLogin admin portal, go to **Applications → Add App** and search for **“SAML Custom Connector (Advanced)”**.
 2. On the **Configuration** tab, enter:
@@ -135,7 +137,7 @@ Once the connection exists, your team has three ways in:
 - **Direct link**: share `https://straion.app/auth/sso?subdomain=<your-subdomain>` with your team; the subdomain arrives prefilled.
 - **From the IdP dashboard**: users click the Straion tile in their IdP portal (e.g. the Okta End-User Dashboard) and land in Straion directly.
 
-![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 After authenticating with the IdP, users land in your Straion organization. No Straion password is involved.
 

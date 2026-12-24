@@ -18,7 +18,7 @@ Claude Code, Codex, Grok Build, or GitHub Copilot.
 
 Works with
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2b7070e162d5ad97606e51) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2b7070e162d5ad97606e51) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2b7070e162d5ad97606e51) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2b7070e162d5ad97606e51)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2c03fb54a243b061b32009) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2c03fb54a243b061b32009) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2c03fb54a243b061b32009) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2c03fb54a243b061b32009)
 
 straion governance check
 
