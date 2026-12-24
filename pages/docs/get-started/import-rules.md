@@ -12,14 +12,14 @@ next: ../concepts/rules-and-collections.md
 
 Turn the instructions in your `AGENTS.md`, `CLAUDE.md`, `.cursor/rules` and `CONTRIBUTING.md` files into Straion rules that every coding agent gets.
 
-You run the import once per repository. Your coding agent reads the files, writes each instruction as a [rule](../concepts/rules-and-collections.md), and uploads the rules to Straion. Then you retire the files, and Straion becomes the single source of truth.
+You run the import once per repository. Your coding agent reads the files, writes each instruction as a [rule](../concepts/rules-and-collections.md) on the rules branch of your repository, and syncs the rules to Straion. Then you retire the files, and Straion becomes the single source of truth.
 
 ## Prerequisites
 
 - The Straion CLI, installed and logged in. See [Get started with Straion](quickstart.md).
 - Claude Code, Codex, Grok Build or GitHub Copilot on your computer.
 - A local clone of the repository, with a remote named `origin`. Straion links the imported rules to that remote.
-- git 2.42 or later, if you want to keep the rules in git.
+- git 2.42 or later.
 
 ## What gets imported
 
@@ -43,10 +43,7 @@ Go to the root folder of the repository and run:
 straion
 ```
 
-If the repository has no rules yet, Straion asks how you want to import them. Pick where the rules live:
-
-- **Connect repository and import** (recommended): the rules live in your repository, on the `straion/rules/v1` branch. You change them through pull requests. See [Connect a rule source](../guides/connect-a-rule-source.md).
-- **Import without connecting**: the rules live in Straion, and you edit them in the Straion app. You can connect the repository later.
+If the repository has no rules yet, choose **Connect repository and import**. Your rules then live in your repository, on the `straion/rules/v1` branch, and you change them through pull requests. See [Connect a rule source](../guides/connect-a-rule-source.md).
 
 ## 2. Pick an agent
 
@@ -81,7 +78,7 @@ MUST NOT use the `any` type.
 
 At the end, the agent shows the collections it created:
 
-![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2b7070e162d5ad97606e51)
+![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2c03fb54a243b061b32009)
 
 If your rules branch is protected, Straion can’t push to it. It pushes a branch that starts with `straion/rules/import-` instead. Open a pull request from that branch into `straion/rules/v1`. After the merge, run `straion source repo sync`, unless your CI already does.
 
@@ -89,14 +86,14 @@ If your rules branch is protected, Straion can’t push to it. It pushes a branc
 
 Open the **Rules** page in the Straion app and read through the new collections.
 
-![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
+![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2c03fb54a243b061b32009)
 
 Check two things:
 
 - **Is anything missing?** Compare the rules with your files.
 - **Is each rule as strict as you want?** `MUST` is mandatory. `SHOULD` is a recommendation.
 
-![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
+![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2c03fb54a243b061b32009)
 
 ## 6. Retire the old files
 
@@ -122,7 +119,7 @@ Your agents now get these rules from Straion. If the old files stay, the agent r
 
 - [Build with rules](../guides/build-with-rules.md): give your agent a task and let it use the rules.
 - [Write a good rule](../guides/write-a-good-rule.md): improve the rules you imported.
-- [Bindings](../concepts/bindings.md): apply the rules to other repositories.
+- [Apply rules to other repositories](../guides/apply-rules-to-other-repositories.md): use the rules outside this repository.
 
 If you need to import the same repository again, type `/straion-import-rules` in your agent (`$straion-import-rules` in Codex). The agent asks before it replaces the rules from the first import. Rules that aren’t in the files anymore are removed, including rules you added by hand.
 

@@ -3,7 +3,7 @@ title: "Enforce your rules in Codex"
 source: https://straion.com/docs/agent-integrations/codex
 description: "Set up Straion in Codex so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them."
 section: "Agent integrations"
-order: 16
+order: 21
 prev: claude-code-live-pane.md
 next: github-copilot.md
 ---

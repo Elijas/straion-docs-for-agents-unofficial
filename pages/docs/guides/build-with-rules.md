@@ -3,8 +3,8 @@ title: "Build with rules"
 source: https://straion.com/docs/guides/build-with-rules
 description: "Use the straion-implement workflow to have Straion select relevant rules, validate your plan, generate constrained code, and check the output before you commit."
 section: "Guides"
-order: 9
-prev: connect-a-rule-source.md
+order: 13
+prev: apply-rules-to-other-repositories.md
 next: example-prompts.md
 ---
 

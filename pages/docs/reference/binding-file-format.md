@@ -1,16 +1,18 @@
 ---
 title: "Binding file format"
 source: https://straion.com/docs/reference/binding-file-format
-description: "The on-disk layout and file format for rule binding files in a central source."
+description: "Look up the on-disk layout and file format for rule binding files in a central source."
 section: "Reference"
-order: 24
+order: 31
 prev: rule-file-format.md
 next: ../resources/troubleshooting.md
 ---
 
 # Binding file format
 
-A central source keeps its bindings as YAML files next to its rules. This page is the reference for that layout and file format: what a binding file looks like, what each field accepts, and the things you need to get right when you edit one by hand. To learn what bindings do and how to set them up, see [Rule bindings](../concepts/bindings.md).
+Look up the on-disk layout and file format for rule binding files in a central source.
+
+A central source keeps its bindings as YAML files next to its rules. To learn what bindings do, see [Bindings](../concepts/bindings.md). To set them up, see [Apply rules to other repositories](../guides/apply-rules-to-other-repositories.md).
 
 ## Layout
 
@@ -94,7 +96,7 @@ The file gets a collection when one of these is true:
 | `own` | The repository itself, when it is not a central source. |
 | `direct` | A binding that lists the repository. |
 | `inherited` | A binding with `submodules: include` that lists a repository that contains this one as a submodule, at any depth. |
-| `all` | A binding with `repos: all`, a central collection that no binding lists, or a collection not from a repository. |
+| `all` | A binding with `repos: all`, or a central collection that no binding lists. |
 
 The levels only say why a collection applies. They don’t rank rules.
 

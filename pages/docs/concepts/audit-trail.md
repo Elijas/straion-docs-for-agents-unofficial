@@ -3,8 +3,8 @@ title: "Audit trail"
 source: https://straion.com/docs/concepts/audit-trail
 description: "The audit trail records a decision on every rule that applies to a session, and who approved each violation that ships."
 section: "Concepts"
-order: 6
-prev: bindings.md
+order: 8
+prev: rule-matching.md
 next: ../guides/write-a-good-rule.md
 ---
 
@@ -23,7 +23,7 @@ You end up with one record per session. It answers two questions:
 
 ## How a session becomes a report
 
-![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b2b7070e162d5ad97606e51)
+![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b2c03fb54a243b061b32009)
 
 1. **Find.** The agent asks Straion which rules apply to the task. Straion writes every rule it returns into the trail.
 2. **Work.** The agent writes the code. It can’t edit or delete the trail.
@@ -35,7 +35,7 @@ You end up with one record per session. It answers two questions:
 
 For each rule, the agent first judges the code as **compliant**, **partial**, or a **violation**. Partial compliance counts as a violation.
 
-![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b2b7070e162d5ad97606e51)
+![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b2c03fb54a243b061b32009)
 
 Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. The agent can hand the work back only when every rule is settled. That’s the whole mechanism.
 
@@ -99,7 +99,7 @@ MUST NOT write access tokens to logs.
 
 A rule without `gate` gets `ask`, which is everything described above. The only other value is `deny`. You set it on each rule. Collections don’t have a gate.
 
-To enforce a `deny` rule in every repository, bind its collection to `all`. See [Rule bindings](bindings.md#apply-collections-to-every-repository).
+To enforce a `deny` rule in every repository, bind its collection to `all`. See [Apply collections to every repository](../guides/apply-rules-to-other-repositories.md#apply-collections-to-every-repository).
 
 Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The turn stays open until the fix is in.
 

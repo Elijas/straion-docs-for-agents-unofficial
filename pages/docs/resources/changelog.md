@@ -3,7 +3,7 @@ title: "CLI changelog"
 source: https://straion.com/docs/resources/changelog
 description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026."
 section: "Resources"
-order: 26
+order: 33
 prev: troubleshooting.md
 ---
 

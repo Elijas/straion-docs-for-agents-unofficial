@@ -105,7 +105,7 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build. Your source code never leaves the developer's machine.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2b7070e162d5ad97606e51) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2b7070e162d5ad97606e51) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2b7070e162d5ad97606e51) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2b7070e162d5ad97606e51)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2c03fb54a243b061b32009) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2c03fb54a243b061b32009) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2c03fb54a243b061b32009) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2c03fb54a243b061b32009)
 
 Same prompt, two outcomes 
 

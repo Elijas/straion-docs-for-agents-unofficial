@@ -12,17 +12,22 @@ Documentation appears first, in the reading order published on the site.
 
 **Concepts**
 1. Rules and collections
-2. Bindings
-3. Audit trail
+2. Rule sources
+3. Bindings
+4. Rule matching
+5. Audit trail
 
 **Guides**
 1. Write a good rule
-2. Connect a rule source
-3. Build with rules
-4. Use example prompts
-5. Check compliance
-6. Turn on Automode
-7. Read the audit report
+2. Organize rules in collections
+3. Connect a rule source
+4. Apply rules to other repositories
+5. Build with rules
+6. Use example prompts
+7. Check compliance
+8. Turn on Automode
+9. Read the audit report
+10. Run Straion in CI
 
 **Agent integrations**
 1. Enforce your rules in Claude Code
@@ -32,9 +37,11 @@ Documentation appears first, in the reading order published on the site.
 5. Enforce your rules in Grok Build
 
 **Administration**
-1. Manage members and roles
-2. Set up SAML single sign-on
-3. Set up SCIM provisioning
+1. Set up your organization
+2. Manage members and roles
+3. Set up SAML single sign-on
+4. Set up SCIM provisioning
+5. Manage access tokens
 
 **Reference**
 1. CLI reference
@@ -69,7 +76,7 @@ Coding agents write code faster than your team can check it. Without Straion, tw
 
 ## How Straion helps prevent violations
 
-![Four boxes in a row. Your rules, in git or in the app, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DG8Roxta.png&w=2400&h=600&dpl=6b2b7070e162d5ad97606e51)
+![Four boxes in a row. Your rules, in your git repository, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DiQAVhep.png&w=2400&h=600&dpl=6b2c03fb54a243b061b32009)
 
 1. **Before the code: the right rules.** The agent describes the task, and Straion returns only the [rules](docs/concepts/rules-and-collections.md) that apply. The agent checks its implementation plan against them before it writes code.
 2. **After the code: a verdict for every rule.** The agent checks its changes and records whether they meet each rule. If it stops while a rule is open, Straion sends it back. If it stops again, Straion tells you which rules are open.
@@ -111,7 +118,7 @@ Pick the path that matches what you want to do.
 - [Use Straion with your coding agent Install the Straion CLI, connect your agent, and get the relevant rules while you code.  Quickstart](docs/get-started/quickstart.md)
 - [Write and manage rules Turn your team's conventions into rules, organize them in collections, and keep them in git.  Write a good rule](docs/guides/write-a-good-rule.md)
 - [Run your organization Invite members, and set up single sign-on and automatic user provisioning.  Members and roles](docs/administration/members-and-roles.md)
-- [Script and automate Straion Run the Straion CLI in your pipelines and look up every command and flag.  CLI reference](docs/reference/cli.md)
+- [Script and automate Straion Check and sync your rules in your pipelines with the Straion CLI.  Run Straion in CI](docs/guides/run-in-ci.md)
 
 Coding agents can read every page as Markdown. The index of all pages is at [/llms.txt](https://straion.com/llms.txt). The full text of the docs is at [/llms-full.txt](https://straion.com/llms-full.txt).
 
@@ -124,8 +131,9 @@ Source: https://straion.com/docs/get-started/quickstart
 
 # Get started with Straion
 
+Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes.
+
 Straion keeps your coding agents aligned with your engineering standards.
-To get set up, follow the steps below to create an account, install the CLI, and import your rules.
 
 ## Prerequisites
 
@@ -178,11 +186,11 @@ The CLI configures your agent during setup. See the [agent setup guide](../resou
 
 ## 3. Import rules
 
-Setup offers to import your existing standards: security requirements, architecture patterns or coding guidelines. You choose where those rules live.
+Setup offers to import your existing standards from files such as `AGENTS.md` and `CLAUDE.md`. Choose **Connect repository and import**.
 
-**Rules as code in git.** Connect a repository and your rules live on a branch in your own repo, reviewed through pull requests. Connected rules become read-only in the Straion app, because git is the source of truth. See the [Connect a repository](../guides/connect-a-rule-source.md) guide.
+Your rules then live as files on a branch in your own repository, and you review each change in a pull request. They are read-only in the Straion app, because git is the source of truth.
 
-**Rules in the Straion app.** Upload a file or paste text on your Rules page. Rules imported this way stay editable in the app. See the [Import rules](import-rules.md) guide for how the import flow works.
+See [Import AGENTS.md, CLAUDE.md and Grok Build rules](import-rules.md) for each step of the import, and [Connect a rule source](../guides/connect-a-rule-source.md) to start without existing files.
 
 ## 4. Start using Straion
 
@@ -205,14 +213,14 @@ Source: https://straion.com/docs/get-started/import-rules
 
 Turn the instructions in your `AGENTS.md`, `CLAUDE.md`, `.cursor/rules` and `CONTRIBUTING.md` files into Straion rules that every coding agent gets.
 
-You run the import once per repository. Your coding agent reads the files, writes each instruction as a [rule](../concepts/rules-and-collections.md), and uploads the rules to Straion. Then you retire the files, and Straion becomes the single source of truth.
+You run the import once per repository. Your coding agent reads the files, writes each instruction as a [rule](../concepts/rules-and-collections.md) on the rules branch of your repository, and syncs the rules to Straion. Then you retire the files, and Straion becomes the single source of truth.
 
 ## Prerequisites
 
 - The Straion CLI, installed and logged in. See [Get started with Straion](quickstart.md).
 - Claude Code, Codex, Grok Build or GitHub Copilot on your computer.
 - A local clone of the repository, with a remote named `origin`. Straion links the imported rules to that remote.
-- git 2.42 or later, if you want to keep the rules in git.
+- git 2.42 or later.
 
 ## What gets imported
 
@@ -236,10 +244,7 @@ Go to the root folder of the repository and run:
 straion
 ```
 
-If the repository has no rules yet, Straion asks how you want to import them. Pick where the rules live:
-
-- **Connect repository and import** (recommended): the rules live in your repository, on the `straion/rules/v1` branch. You change them through pull requests. See [Connect a rule source](../guides/connect-a-rule-source.md).
-- **Import without connecting**: the rules live in Straion, and you edit them in the Straion app. You can connect the repository later.
+If the repository has no rules yet, choose **Connect repository and import**. Your rules then live in your repository, on the `straion/rules/v1` branch, and you change them through pull requests. See [Connect a rule source](../guides/connect-a-rule-source.md).
 
 ## 2. Pick an agent
 
@@ -274,7 +279,7 @@ MUST NOT use the `any` type.
 
 At the end, the agent shows the collections it created:
 
-![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2b7070e162d5ad97606e51)
+![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b2c03fb54a243b061b32009)
 
 If your rules branch is protected, Straion can’t push to it. It pushes a branch that starts with `straion/rules/import-` instead. Open a pull request from that branch into `straion/rules/v1`. After the merge, run `straion source repo sync`, unless your CI already does.
 
@@ -282,14 +287,14 @@ If your rules branch is protected, Straion can’t push to it. It pushes a branc
 
 Open the **Rules** page in the Straion app and read through the new collections.
 
-![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
+![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b2c03fb54a243b061b32009)
 
 Check two things:
 
 - **Is anything missing?** Compare the rules with your files.
 - **Is each rule as strict as you want?** `MUST` is mandatory. `SHOULD` is a recommendation.
 
-![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2b7070e162d5ad97606e51)
+![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b2c03fb54a243b061b32009)
 
 ## 6. Retire the old files
 
@@ -315,7 +320,7 @@ Your agents now get these rules from Straion. If the old files stay, the agent r
 
 - [Build with rules](../guides/build-with-rules.md): give your agent a task and let it use the rules.
 - [Write a good rule](../guides/write-a-good-rule.md): improve the rules you imported.
-- [Bindings](../concepts/bindings.md): apply the rules to other repositories.
+- [Apply rules to other repositories](../guides/apply-rules-to-other-repositories.md): use the rules outside this repository.
 
 If you need to import the same repository again, type `/straion-import-rules` in your agent (`$straion-import-rules` in Codex). The agent asks before it replaces the rules from the first import. Rules that aren’t in the files anymore are removed, including rules you added by hand.
 
@@ -330,7 +335,7 @@ Source: https://straion.com/docs/concepts/rules-and-collections
 
 # Rules and collections
 
-Straion rules are built on three ideas: rules, collections, and rule sources.
+A rule is one requirement for your code, and a collection is a named group of related rules.
 
 ## Rules
 
@@ -338,7 +343,7 @@ Rules are the core input Straion uses to keep your AI coding agents aligned with
 
 ### What are rules?
 
-A rule is a single, well-formed requirement that expresses how your code should be written in a specific context. With Straion you can import rules from sources like architecture docs, security guidelines, or repo-local .md files.
+A rule is a single requirement that says how your code is written in a specific context. You can import rules from sources such as architecture docs, security guidelines or Markdown files in a repository.
 
 ### How a rule is structured
 
@@ -348,32 +353,83 @@ Every rule begins with a modal keyword that sets how strongly it is enforced, fo
 - **Recommended** rules start with `SHOULD` or `SHOULD NOT`. These are preferred, and a deviation is allowed with justification.
 - **Optional** rules start with `MAY`. These describe a truly optional choice: an item is genuinely allowed, and another team or vendor can leave it out without harming interoperability.
 
-Straion derives whether a rule is mandatory or recommended straight from this keyword, and uses it when reporting how a plan measures up. See [Best practices](../guides/write-a-good-rule.md) for how to phrase strong rules. Straion’s import functionality produces rules in this format automatically.
+Straion derives whether a rule is mandatory or recommended straight from this keyword, and uses it when reporting how a plan measures up. See [Write a good rule](../guides/write-a-good-rule.md) for how to phrase strong rules. Straion’s import functionality produces rules in this format automatically.
 
 ### How does Straion use rules?
 
-- It selects the relevant rules based on task context (team, project, tech stack, change type).
-- It matches those rules against the AI agent’s task or implementation plan before code is generated. See [Validate specs](../guides/check-compliance.md) and [Validate implementation plans](../guides/check-compliance.md).
-- It highlights any plan steps that violate or ignore the rules, so developers can fix them early. See [Validate implementation plans](../guides/check-compliance.md).
-- It validates generated code against rules. See [Validate code](../guides/check-compliance.md).
+- It selects the rules that apply to a task. See [Rule matching](rule-matching.md).
+- It checks the agent’s spec or implementation plan against those rules before code is written. The agent fixes the steps that break a rule. See [Check compliance](../guides/check-compliance.md).
+- It checks the finished code against the same rules and records a verdict for each one. See [Audit trail](audit-trail.md).
 
 ## Collections
 
 Rules are grouped into **collections**, a set of related rules that share a theme, such as “C++ Naming Conventions” or “API Security”. A collection has a name and a description, and it’s the unit you organize and govern rules by. When you store rules as code, a collection is a folder of rule files. See [Rule file format](../reference/rule-file-format.md) for the details.
 
-## Rule sources
+To decide which rules belong together, see [Organize rules in collections](../guides/organize-collections.md).
 
-### Connected git repositories
+## Related
 
-When you [connect a git repository](../guides/connect-a-rule-source.md), your rules live as code in that repository and your git history becomes the source of truth. Straion keeps a **read-only copy in sync**: whenever the rules branch changes, a sync step sends the current rules to Straion so your agents always match against what’s in git.
+- [Rule sources](rule-sources.md): where rules come from, and where you change them.
+- [Rule matching](rule-matching.md): how Straion picks the rules for a task.
+- [Bindings](bindings.md): apply collections to other repositories.
+- [Write a good rule](../guides/write-a-good-rule.md): phrase a rule that agents follow.
 
-Because git is authoritative, rules and collections from a connected repository can’t be edited or deleted inside the Straion app. You change them through your normal pull-request workflow, governed by your existing branch protection and [CODEOWNERS](https://docs.github.com/articles/about-code-owners). Rules imported from files or pasted text are unaffected and stay editable in the app.
 
-See [Connect a repository](../guides/connect-a-rule-source.md) to set this up, and [Rule file format](../reference/rule-file-format.md) for how rules look on disk.
+---
 
-### Rules from a file or pasted text
+# Rule sources
 
-When you upload a file or paste text to import rules, those rules live in Straion and stay editable in the app.
+Source: https://straion.com/docs/concepts/rule-sources
+
+# Rule sources
+
+A rule source is a connected git repository that holds your rules and sends them to Straion.
+
+Your [rules](rules-and-collections.md) are files in your own repository. You change them there, and your reviewers approve each change. An organization can have several rule sources, for example one per team.
+
+![Rules go from git to the agent. In your repository, you change rules in pull requests on the rules branch. A sync sends them to Straion, which keeps a read-only copy. Straion gives the coding agent the rules that match its task](https://straion.com/.netlify/images?url=_astro%2F01-from-git-to-agent.BXnq0jhL.png&w=2400&h=440&dpl=6b2c03fb54a243b061b32009)
+
+## The connected repository
+
+A connected repository is a git repository that you register with `straion source repo connect`. Your git history is the source of truth, and Straion keeps a read-only copy.
+
+| Question | Answer |
+| --- | --- |
+| Where do the rules live? | On a branch in your git repository. |
+| How do you change a rule? | With a pull request. You can’t edit or delete rules in the Straion app. |
+| Who reviews a change? | Your reviewers, through branch protection and `CODEOWNERS`. |
+| Where do you see the history? | In your git log. |
+| Which repositories do the rules apply to? | Only the connected repository. To apply them to others, use [bindings](bindings.md). |
+
+## The rules branch
+
+The rules branch is `straion/rules/v1`. It holds the rule files of a connected repository, separate from your code. It shares no history with your main branch, so you never merge one into the other.
+
+The branch has up to two folders:
+
+- `rules/`: one folder per collection, with one Markdown file per rule. See [Rule file format](../reference/rule-file-format.md).
+- `bindings/`: the bindings, if the repository applies its rules to other repositories. See [Binding file format](../reference/binding-file-format.md).
+
+A change reaches your agents in three steps:
+
+1. You merge a pull request into the rules branch.
+2. Your CI runs `straion source repo sync`, which sends the rules on the branch to Straion.
+3. The next time an agent looks up rules, it gets the new version.
+
+Each sync makes Straion match the branch. A rule that you delete from the branch is also deleted from Straion.
+
+The sync runs in your environment. It sends your rules and bindings, not your code. Straion doesn’t need access to your repository.
+
+## Existing instruction files
+
+Files such as `AGENTS.md` and `CLAUDE.md` aren’t rule sources. You [import them once](../get-started/import-rules.md). The import turns their instructions into rules on the rules branch, and then you retire the files.
+
+## Related
+
+- [Connect a rule source](../guides/connect-a-rule-source.md): register a repository and create the rules branch.
+- [Run Straion in CI](../guides/run-in-ci.md): sync the rules branch after each merge.
+- [Bindings](bindings.md): apply the rules of one repository to others.
+- [Rules and collections](rules-and-collections.md): what a rule is and how rules are grouped.
 
 
 ---
@@ -384,9 +440,13 @@ Source: https://straion.com/docs/concepts/bindings
 
 # Bindings
 
-By default, the rules of a [connected repository](../guides/connect-a-rule-source.md) apply only to that repository. Rule bindings let you apply them to other repositories too.
+A binding is a YAML file that applies collections from a central source to other repositories.
 
-A binding is a small YAML file in your rules repository. It says: these collections apply to these repositories.
+By default, the rules of a [connected repository](rule-sources.md) apply only to that repository. Bindings let you keep shared rules in one place and choose where they apply.
+
+![A central source holds three collections: secure-coding, payments-safety and embedded-c. Each has a binding. The first binding applies secure-coding to all repositories. The second applies payments-safety to the billing and ledger repositories. The third applies embedded-c to the firmware repository and its submodules](https://straion.com/.netlify/images?url=_astro%2F01-collections-to-repositories.C7ohzJqu.png&w=2400&h=800&dpl=6b2c03fb54a243b061b32009)
+
+This binding applies one [collection](rules-and-collections.md) to two repositories:
 
 ```yaml
 $schema: https://straion.com/schemas/rule-binding/v1.json
@@ -399,148 +459,132 @@ repos:
 submodules: exclude
 ```
 
-You change bindings through pull requests, like the rules themselves. A binding applies after its pull request is merged and the source is synced.
+## How bindings work
 
-## Examples
+- **They live in a central source.** A central source is a connected repository that an organization admin marks as central. Only a central source can have bindings.
+- **They are files next to the rules.** They sit in the `bindings/` folder on the rules branch.
+- **They change through pull requests.** A binding applies after its pull request is merged and the rules branch is synced.
+- **They work on whole repositories.** You can’t bind a collection to one folder.
 
-Each example is one file in the `bindings/` folder of your rules repository. To set up that repository the first time, see [Set up bindings](#set-up-bindings). For every field and check, see [Binding file reference](../reference/binding-file-format.md).
-
-### Apply collections to every repository
-
-Set `repos` to `all`.
-
-```yaml
-$schema: https://straion.com/schemas/rule-binding/v1.json
-description: Baseline rules that every repository in the organization must obey.
-collections:
-  - secure-coding
-  - logging
-repos: all
-submodules: exclude
-```
-
-**Result:** your agents follow `secure-coding` and `logging` in every repository.
-
-### Apply collections to a team’s repositories
-
-List each repository by its key, for example `github.com/acme/billing`. See [Repository keys](../reference/binding-file-format.md#repository-keys).
-
-```yaml
-$schema: https://straion.com/schemas/rule-binding/v1.json
-description: Payments safety rules for the services that move money.
-collections:
-  - idempotency
-  - payments-safety
-repos:
-  - github.com/acme/billing
-  - github.com/acme/ledger
-submodules: exclude
-```
-
-**Result:** your agents follow both collections in `billing` and `ledger`, and nowhere else. To add a repository later, add its key to the list.
-
-### Apply collections to a repository and its submodules
-
-Set `submodules` to `include`.
-
-```yaml
-$schema: https://straion.com/schemas/rule-binding/v1.json
-description: Embedded C rules for the firmware and all the libraries it vendors.
-collections:
-  - embedded-c
-repos:
-  - github.com/acme/firmware
-submodules: include
-```
-
-**Result:** your agents follow `embedded-c` in `firmware` and in every submodule of `firmware`, however deep.
-
-### Roll out a new collection step by step
-
-Start with one pilot repository:
-
-```yaml
-$schema: https://straion.com/schemas/rule-binding/v1.json
-description: New API design rules, tried first on the billing service.
-collections:
-  - api-design
-repos:
-  - github.com/acme/billing
-submodules: exclude
-```
-
-When the pilot goes well, add more repositories to `repos`. When the rules are ready for everyone, change `repos` to `all`. Each step is one pull request, so the team reviews each widening.
-
-**Result:** the rules reach more repositories only when a reviewer approves it.
-
-### Combine an organization baseline with team rules
-
-The platform team binds a baseline to `all`, as in [the first example](#apply-collections-to-every-repository). Each team has its own rules repository, for example `acme/payments-rules`, and binds its collections to its own repositories:
-
-```yaml
-$schema: https://straion.com/schemas/rule-binding/v1.json
-description: Payments team rules for the payments services.
-collections:
-  - payments-logging
-repos:
-  - github.com/acme/billing
-  - github.com/acme/ledger
-submodules: exclude
-```
-
-**Result:** in `billing`, your agents follow the payments rules and the baseline. Each team changes its own rules without waiting for the platform team.
-
-## Set up bindings
-
-You do this once for each rules repository. It is a normal connected repository that you mark as central.
-
-1. **Connect the rules repository.** Follow [Connect a repository](../guides/connect-a-rule-source.md). You can use a new repository or one that is already connected.
-2. **Mark it as central.** Run this command in a checkout of the repository. You must be an organization admin.
-
-   ```bash
-   straion source repo connect --central
-   ```
-
-   It adds no files. You add them in the next steps.
-3. **Check that CI syncs the rules branch.** Use the two workflows from [Connect a repository](../guides/connect-a-rule-source.md#step-3-sync-on-every-change): `straion source repo sync` after each merge, and `straion source repo sync --dry-run` on each pull request. They check and upload the bindings together with the rules, so bindings need no extra job. Mark the pull request check as required in your branch protection, so an invalid binding can’t be merged.
-4. **Protect the branch.** Require a review for `straion/rules/v1`, and do not push to it directly. To choose who must approve, add a `CODEOWNERS` file on the branch:
-
-   ```text
-   /bindings/ @acme/platform
-   /rules/ @acme/platform
-   /rules/payments-safety/ @acme/payments
-   ```
-
-   The last matching line wins. Here the payments team approves changes to the `payments-safety` collection, and the platform team approves all other changes. `CODEOWNERS` blocks a merge only when the branch protection has **Require review from Code Owners** turned on. On GitLab and Bitbucket, use their code owners feature and the matching approval rule.
-5. **Add your first binding.** Pick an [example](#examples), save it as `bindings/<name>.yaml` on a work branch, and open a pull request into `straion/rules/v1`.
-
-## Change a binding
-
-A change to a binding changes which rules your agents follow. Review it like code:
-
-1. Edit `bindings/*.yaml` on a work branch. Run `straion source repo validate` to check the files.
-2. Open a pull request against `straion/rules/v1`. Give the reason for the change in the description.
-3. CI validates the bindings. A reviewer approves.
-4. After the merge, CI runs `straion source repo sync`. The new bindings apply from that point.
-
-Common changes:
-
-- **Onboard a new repository.** Add its key to `repos` in each binding that it needs.
-- **Remove a collection from a repository.** Remove the collection from `collections`, or the repository from `repos`.
+A binding has two main parts. `collections` lists what to apply, and `repos` lists where. `repos` is either `all` or a list of repositories. With `submodules: include`, the collections also reach every submodule of those repositories.
 
 ## Which rules your agent follows
 
-When your agent works on a file, it follows the collections that apply to the repository of that file. Things that surprise people:
+When your agent works on a file, it follows the collections that apply to the repository of that file. The rest of [rule matching](rule-matching.md) happens after that.
 
 - **Own rules stay in their repository.** A submodule doesn’t get the rules of the repository around it. Use `submodules: include` to send rules down.
 - **A parent repository doesn’t get the rules of its submodules.**
-- **Bindings work on whole repositories.** You can’t bind a collection to one folder.
-- **Your agent gets no rules in the rules repository itself.** Editing rules and bindings isn’t checked against them.
+- **Your agent gets no rules in the central source itself.** Changes to rules and bindings aren’t checked against your rules.
 - **Without a remote, your agent gets only the rules for every repository.** This happens outside a git repository, or in a repository without a usable remote. Straion prints a warning.
 - **A fork is its own repository.** Straion uses the `origin` remote, which in a fork is usually your fork. Bindings for the upstream repository don’t reach it.
 - **Your agent still sees every collection name at the start of a session.** The rules it checks a file against are only the ones that apply.
 
 For the exact resolution, see [How a file gets its collections](../reference/binding-file-format.md#how-a-file-gets-its-collections).
+
+## Related
+
+- [Apply rules to other repositories](../guides/apply-rules-to-other-repositories.md): set up a central source and add your first binding.
+- [Binding file format](../reference/binding-file-format.md): every field and every check.
+- [Rule sources](rule-sources.md): where rules come from and which repositories they apply to by default.
+- [Rule matching](rule-matching.md): how Straion picks rules for a task.
+
+
+---
+
+# Rule matching
+
+Source: https://straion.com/docs/concepts/rule-matching
+
+# Rule matching
+
+Rule matching is how Straion picks the rules that apply to a task, so the coding agent gets those rules and not your whole rule set.
+
+An agent follows a short list of relevant [rules](rules-and-collections.md) better than a long file with every rule in it. Rule matching makes that list for each task.
+
+![Rule matching in four steps. First, the agent describes the task with a title, a description and the files. Then Straion filters by repository and keeps the collections that apply there. Next, it filters by language and drops rules for other languages. Last, it compares by meaning and keeps the rules that the task has to follow. The agent gets the matched rules](https://straion.com/.netlify/images?url=_astro%2F01-how-rules-are-matched.Ce9-JTDx.png&w=2400&h=620&dpl=6b2c03fb54a243b061b32009)
+
+## The agent describes the task
+
+The agent runs `straion find-rules` and describes the work. You don’t run this command yourself in daily work.
+
+```bash
+straion find-rules \
+  --title "Add a password reset endpoint" \
+  --body "Add POST /password-reset. It validates the email address, creates a token and sends an email." \
+  --files "src/auth/reset.controller.ts,src/auth/reset.service.ts" \
+  --tags "api,security" \
+  --keywords "password,token,email"
+```
+
+| Input | Required | How Straion uses it |
+| --- | --- | --- |
+| `--title` and `--body` | Yes | The task itself. Straion compares its meaning with your rules. |
+| `--summary` | No | The larger feature or plan that the task belongs to. |
+| `--files` | No | The files the task changes. They decide the repository and the programming languages. |
+| `--tags` | No | Topics such as `api`, `security` or `testing`. Rules with the same tags rank higher. |
+| `--keywords` | No | Technical terms to search for, such as `jwt`. |
+
+## Straion picks the rules
+
+Straion narrows down your rules in three steps:
+
+1. **Repository.** Each file belongs to a git repository. Straion keeps only the collections that apply to that repository. The [rule source](rule-sources.md) and your [bindings](bindings.md) decide which ones do. Without `--files`, the repository of the current folder counts.
+2. **Language.** Straion reads the languages from the file extensions. A rule that names only other languages in `meta.languages` is dropped. A rule that names no language always stays.
+3. **Meaning.** Straion compares the task with the statement of each rule, and with the name and description of its collection. Then a model decides for each candidate whether the task has to follow it.
+
+The language step only applies when the files show which language the task is about. Files such as Markdown, YAML, SQL or CSS don’t. If a task changes only such files, no rule is dropped because of its language.
+
+## The agent gets a short list
+
+The answer shows which repository was used, and the matched rules grouped by collection:
+
+```text
+Rules for:
+  src/auth/reset.controller.ts → github.com/acme/shop
+  src/auth/reset.service.ts → github.com/acme/shop
+
+Found 3 matching rule(s) across 2 collection(s):
+
+## API design
+- [3kQ9fX2a] MUST validate request bodies with zod.
+## Secure coding
+- [7mPq2LxR] MUST NOT write access tokens to logs. [blocking]
+- [b4TzW8nC] MUST expire password reset tokens after 30 minutes.
+```
+
+The code in brackets is the rule’s shortcode. The agent uses it to record a verdict in the [audit trail](audit-trail.md). `[blocking]` marks a rule with its `gate` field set to `deny`, so nobody can accept a violation of it.
+
+## When matching happens
+
+- **You start a skill.** `straion-implement` and `straion-check-compliance` match rules for the task, spec or change you give them.
+- **Automode is on.** At the start of each session, the agent gets the names of your collections. It then matches rules before it writes code. See [Turn on Automode](../guides/automode.md).
+
+The agent matches again for each separate task. A session that covers an API endpoint and a database migration gets rules for both.
+
+What the agent describes depends on the work:
+
+- **A spec or an implementation plan:** the technologies, components and patterns in the text.
+- **A code change:** what the change does, and the changed files.
+
+## What improves the match
+
+- **A capable model.** Your coding agent writes the task description that Straion matches against. A more capable model describes the task more precisely.
+- **Specific rules.** A rule that names what it governs matches the right tasks. See [Write a good rule](../guides/write-a-good-rule.md).
+- **Clear collections.** The name and description of a collection count in every match. See [Organize rules in collections](../guides/organize-collections.md).
+- **Correct languages.** Set `meta.languages` only on rules that apply to those languages alone.
+
+## Limits
+
+Matching is a judgment about meaning, so it isn’t exact. It can return a rule that doesn’t fit the change. In that case, the agent asks you to mark the rule as not applicable. It can also miss a rule when the task description is vague.
+
+To see which rules a task gets, [run a match yourself](../resources/troubleshooting.md#check-that-straion-finds-your-rules).
+
+## Related
+
+- [Check compliance](../guides/check-compliance.md): check a spec, a plan or a code change against the matched rules.
+- [Build with rules](../guides/build-with-rules.md): give the agent a task and let it match the rules.
+- [Bindings](bindings.md): decide which repositories a collection applies to.
+- [CLI reference](../reference/cli.md): every `straion` command and option.
 
 
 ---
@@ -564,7 +608,7 @@ You end up with one record per session. It answers two questions:
 
 ## How a session becomes a report
 
-![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b2b7070e162d5ad97606e51)
+![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b2c03fb54a243b061b32009)
 
 1. **Find.** The agent asks Straion which rules apply to the task. Straion writes every rule it returns into the trail.
 2. **Work.** The agent writes the code. It can’t edit or delete the trail.
@@ -576,7 +620,7 @@ You end up with one record per session. It answers two questions:
 
 For each rule, the agent first judges the code as **compliant**, **partial**, or a **violation**. Partial compliance counts as a violation.
 
-![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b2b7070e162d5ad97606e51)
+![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b2c03fb54a243b061b32009)
 
 Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. The agent can hand the work back only when every rule is settled. That’s the whole mechanism.
 
@@ -640,7 +684,7 @@ MUST NOT write access tokens to logs.
 
 A rule without `gate` gets `ask`, which is everything described above. The only other value is `deny`. You set it on each rule. Collections don’t have a gate.
 
-To enforce a `deny` rule in every repository, bind its collection to `all`. See [Rule bindings](bindings.md#apply-collections-to-every-repository).
+To enforce a `deny` rule in every repository, bind its collection to `all`. See [Apply collections to every repository](../guides/apply-rules-to-other-repositories.md#apply-collections-to-every-repository).
 
 Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The turn stays open until the fix is in.
 
@@ -689,43 +733,76 @@ Source: https://straion.com/docs/guides/write-a-good-rule
 
 # Write a good rule
 
-The following are some best practices for writing great rules. Straion’s import functionality produces rules in this format automatically, so imported rules already follow them. When you edit rules by hand in a [connected repository](connect-a-rule-source.md), these are the habits that keep them clear and machine-readable.
+Turn AGENTS.md best practices into rules that coding agents can follow and check, one clear requirement at a time.
 
-## Start with an RFC 2119 keyword
+The advice for a good `AGENTS.md` file also holds for a good [rule](../concepts/rules-and-collections.md): be specific, keep it short, and show an example. A rule goes further. It stands on its own, so Straion can [match it to a task](../concepts/rule-matching.md), and the agent can record a verdict on it.
 
-Every rule statement begins with an RFC 2119 keyword, and that keyword is the **first word** of the statement, in uppercase. [Core Concepts](../concepts/rules-and-collections.md#how-a-rule-is-structured) explains what each keyword means and how Straion uses it. This page is about phrasing: lead with the keyword so both people and agents read the strength the same way.
+## Prerequisites
+
+- A [connected repository](../concepts/rule-sources.md), where the rule lives as a file.
+- A requirement your team agrees on. If reviewers still argue about it, settle that first.
+
+Do you already have an `AGENTS.md` or `CLAUDE.md` file? [Import it](../get-started/import-rules.md) first. The import writes rules in this format, and you improve them with the steps below.
+
+## 1. Start with a keyword
+
+Start the statement with an RFC 2119 keyword in uppercase. It says how strict the rule is:
+
+| Keyword | Use it when |
+| --- | --- |
+| `MUST`, `MUST NOT` | Breaking the rule is a defect, such as a security hole. |
+| `SHOULD`, `SHOULD NOT` | The rule is the default, and a good reason can justify an exception. |
+| `MAY` | You want to say that something is allowed. |
 
 - Good: `MUST reject requests without an Authorization header.`
-- Good: `SHOULD prefer composition over inheritance for shared behavior.`
-- Avoid: “It is important that requests are authenticated.” No keyword, no clear strength.
+- Bad: `It is important that requests are authenticated.` It has no keyword, so its strength is unclear.
 
-## Describe exactly one thing (atomicity)
+Don’t make every rule a `MUST`. When everything is mandatory, nobody can tell what matters most.
 
-A rule describes one action. If you find yourself writing “and”, it is usually two rules.
+## 2. Describe one requirement
+
+If a statement contains “and”, it is often two rules. Split it, so each rule gets its own verdict and its own fix.
 
 - Good: `MUST reject requests without an Authorization header.`
-- Bad: `MUST reject unauthenticated requests **and** log all errors to Datadog.`
+- Good: `MUST log every rejected request at warning level.`
+- Bad: `MUST reject unauthenticated requests and log all errors.`
 
-Splitting them keeps each rule independently matchable and independently fixable.
+## 3. Make it checkable
 
-## Be complete and precise (clarity)
-
-A rule includes a precise verb, the object it acts on, and any important conditions or scope. Use active voice and avoid vague verbs like “support”, “handle”, or “ensure”.
+Write the rule so that two people who read the same code agree on whether it is met. Name the action, the object and the limit. Avoid verbs such as “handle”, “support” and “ensure”.
 
 - Good: `MUST retry failed webhook deliveries up to 3 times with exponential backoff.`
-- Vague: `MUST handle webhook failures.`
-- Good: `MUST accept uploads up to 500 MB and process them within 60 seconds.`
-- Vague: `SHOULD support large files.`
+- Bad: `MUST handle webhook failures.`
+- Good: `MUST accept uploads up to 500 MB.`
+- Bad: `SHOULD support large files.`
 
-The more concrete the statement, the more reliably an agent can match its plan against it.
+## 4. Say when it applies
 
-## Show it with an example
+Put the condition in the same sentence. The agent reads the rule alone, without the rules around it.
 
-A rule can carry code examples that demonstrate it. Give a compliant example (and, where it helps, a violating one) so the agent has a concrete pattern to follow rather than a generic template.
+- Good: `MUST use a parameterized query when a SQL statement contains user input.`
+- Bad: `MUST use parameterized queries here.`
 
-Choose a snippet that illustrates the rule directly, and keep it short. Each example is a fenced code block that carries a language and a `kind=compliant` or `kind=violating` tag. The language is just for syntax highlighting, it doesn’t have to be one of the rule’s `languages`:
+Name what the rule governs, such as webhooks, SQL statements or React components. Straion compares these words with the task. A general rule such as `MUST write clean code` fits every task and helps with none.
+
+If a rule applies only to some programming languages, set `meta.languages`. Leave it out for a rule that applies to all of them.
+
+## 5. Show an example
+
+Add a short code sample that meets the rule, and one that breaks it. Both go below the statement in the rule file:
 
 ````md
+---
+$schema: https://straion.com/schemas/rule/v1.json
+meta:
+  tags: [naming, style]
+  languages: [cpp]
+provenance:
+  updatedBy: <jane@example.com>
+---
+
+MUST use UPPER_CASE for constant names.
+
 ## Examples
 
 ```cpp kind=compliant
@@ -733,11 +810,192 @@ constexpr int MAX_RETRIES = 3;
 ```
 
 ```cpp kind=violating
-int maxRetries = 3;
+constexpr int maxRetries = 3;
 ```
 ````
 
-See [Rule file format](../reference/rule-file-format.md) for the full anatomy of a rule file and how examples are structured.
+Each sample is a fenced code block with a language and either `kind=compliant` or `kind=violating`. Keep it to the few lines that show the point. For every field, see [Rule file format](../reference/rule-file-format.md).
+
+## 6. Leave out what isn’t a rule
+
+An `AGENTS.md` file often mixes instructions with background. Only requirements become rules:
+
+| Line in `AGENTS.md` | What to do with it |
+| --- | --- |
+| `Always validate request bodies with zod. Don't use any.` | Write two rules: `MUST validate request bodies with zod.` and `MUST NOT use the any type.` |
+| `Write good tests.` | Make it checkable: `MUST add a unit test for every new public function.` |
+| `Be careful with migrations.` | Name the risk: `MUST NOT drop a column in the same release that stops using it.` |
+| `This service handles billing.` | Move it to your README. It explains, but requires nothing. |
+| `Indent with two spaces.` | Leave it to your formatter. A tool checks it faster than an agent. |
+
+After the import, retire the old file, so there is one place to change a rule.
+
+## Verify
+
+1. Check the format:
+
+   ```bash
+   straion source repo validate
+   ```
+2. After the rule is merged and synced, describe a task that it covers and check that Straion returns it:
+
+   ```bash
+   straion find-rules --title "Add a webhook sender" --body "Send order events to customer webhooks and retry failed deliveries."
+   ```
+3. Describe a task that has nothing to do with the rule. The rule isn’t in the list.
+
+## Troubleshooting
+
+- **The rule never matches.** The statement is too general, or the task uses other words for the same thing. Name the technology or the component in the rule. Check that `meta.languages` fits the files.
+- **The rule matches tasks where it doesn’t apply.** Add the condition to the statement.
+- **The agent marks the rule as partial again and again.** The statement holds more than one requirement. Split it.
+- **People accept violations of the rule often.** It is stricter than your team works. Change `MUST` to `SHOULD`, or delete the rule.
+- **Nobody is allowed to accept a violation.** Set the rule’s `gate` field to `deny`. See [Rules that can’t be accepted](../concepts/audit-trail.md#rules-that-cant-be-accepted).
+
+## Next steps
+
+- [Organize rules in collections](organize-collections.md): group related rules.
+- [Connect a rule source](connect-a-rule-source.md): store your rules in git and review each change.
+
+
+---
+
+# Organize rules in collections
+
+Source: https://straion.com/docs/guides/organize-collections
+
+# Organize rules in collections
+
+Group your rules into collections by topic, so agents get the right rules and the right people review each change.
+
+A [collection](../concepts/rules-and-collections.md) is a named group of related rules. Its name and description count when Straion [matches rules](../concepts/rule-matching.md) to a task. It is also the unit you assign to a reviewer or apply to other repositories.
+
+## Prerequisites
+
+- A connected repository. See [Connect a rule source](connect-a-rule-source.md).
+- The Straion CLI, installed and logged in. See [Get started with Straion](../get-started/quickstart.md).
+- Permission to open a pull request against the `straion/rules/v1` branch.
+
+## 1. Choose your collections
+
+Make one collection per topic. Good topics answer the question “what is this rule about?”:
+
+| Instead of | Use |
+| --- | --- |
+| `backend-rules` | `api-design`, `database-migrations`, `logging` |
+| `misc` | A topic for each rule, or no rule at all |
+| `team-payments` | `payments-safety`, `idempotency` |
+
+Split a collection when one of these is true:
+
+- **Different people approve its rules.** One reviewer per collection keeps ownership clear.
+- **Its rules apply to different repositories.** A [binding](../concepts/bindings.md) applies a whole collection, not single rules.
+- **You can’t describe it in one or two sentences.**
+
+## 2. Create the collection
+
+A collection is a folder under `rules/` with a `README.md` file.
+
+1. Create a work branch. Start from the rules branch, not from `main`. The two share no history.
+
+   ```bash
+   git fetch origin straion/rules/v1
+   git checkout -b add-logging-collection --no-track origin/straion/rules/v1
+   ```
+2. Create the file `rules/logging/README.md`:
+
+   ```md
+   ---
+   $schema: https://straion.com/schemas/rule-collection/v1.json
+   name: Logging
+   meta:
+     tags: [logging, observability]
+   provenance:
+     updatedBy: <jane@example.com>
+   ---
+
+   How services write logs: format, log levels, and data that must never be logged.
+   Applies to all backend services.
+   ```
+
+   Replace `jane@example.com` with your email address, and keep the angle brackets.
+3. Add at least one rule as a Markdown file in the same folder, for example `rules/logging/no-access-tokens.md`:
+
+   ```md
+   ---
+   $schema: https://straion.com/schemas/rule/v1.json
+   meta:
+     tags: [logging, security]
+   provenance:
+     updatedBy: <jane@example.com>
+   ---
+
+   MUST NOT write access tokens to logs.
+   ```
+
+Write the description for someone who has never seen the rules. Say what the collection covers and when it applies. For every field, see [Rule file format](../reference/rule-file-format.md).
+
+## 3. Group collections in folders
+
+When you have many collections, put them in plain folders by team or domain. You can nest folders to any depth:
+
+```text
+rules/
+  logging/
+    README.md
+    no-access-tokens.md
+  security/                  (grouping folder, no README.md)
+    authentication/
+      README.md
+      expire-reset-tokens.md
+    payments/
+      README.md
+      mask-card-numbers.md
+```
+
+A grouping folder holds only other folders. It has no rules of its own.
+
+## 4. Move rules between collections
+
+To move a rule, move its file into the folder of the other collection:
+
+```bash
+git mv rules/logging/expire-reset-tokens.md rules/security/authentication/
+```
+
+To change only the display name of a collection, edit `name` in its `README.md`. The rules keep their shortcodes.
+
+## 5. Assign reviewers
+
+Add a `.github/CODEOWNERS` file on the rules branch, so the right people approve each collection:
+
+```text
+/rules/ @acme/platform
+/rules/security/ @acme/security
+```
+
+The last matching line wins. Here the security team approves every collection under `rules/security/`, and the platform team approves the rest.
+
+On GitHub, this blocks a merge only when the branch protection for `straion/rules/v1` has **Require review from Code Owners** turned on. GitLab and Bitbucket have their own code owners feature.
+
+## Verify
+
+1. Check the files before you open a pull request:
+
+   ```bash
+   straion source repo validate
+   ```
+
+   The output contains `✓ Valid` and counts your collections and rules. If a file is wrong, the output names the file and the problem.
+2. Commit, push, and open a pull request against `straion/rules/v1`.
+3. After the merge and the sync, open the **Rules** page in the Straion app. The new collection is in the list.
+
+## Troubleshooting
+
+- **A rule file in a grouping folder is rejected.** Every rule belongs to a collection. Move the file into a collection folder, or add a `README.md` to the folder to make it a collection.
+- **A folder or file name is rejected.** Use lowercase letters, digits and `-`, and start with a letter or a digit.
+- **A binding reports an unknown collection.** The collection moved. Update the path in `collections`. It is the full path under `rules/`, for example `security/payments`.
+- **The new collection isn’t in the app.** The sync didn’t run. See [Run Straion in CI](run-in-ci.md).
 
 
 ---
@@ -748,9 +1006,11 @@ Source: https://straion.com/docs/guides/connect-a-rule-source
 
 # Connect a rule source
 
-Connecting a repository lets you keep your rules **as code, in your own git repository**. You review them through your normal git workflow (pull requests, code review, branch protection) and Straion keeps a read-only copy in sync so your agents always match against the current rules.
+Store your rules as code in your own git repository and keep them in sync with Straion.
 
-This is a good fit when you want your rules to live alongside your code, be versioned in git, and be governed by the same review process as everything else in the repository.
+You review them through your normal git workflow (pull requests, code review, branch protection). Straion keeps a read-only copy in sync, so your agents always match against the current rules.
+
+A connected repository is the only place where rules live, so every rule is versioned and reviewed like code. See [Rule sources](../concepts/rule-sources.md).
 
 ## How it works
 
@@ -805,100 +1065,36 @@ See [Rule file format](../reference/rule-file-format.md) for the full anatomy of
 
 ## Step 2: Author rules through git
 
-Because your rules are just files on a branch, you change them the same way you change code:
+Because your rules are files on a branch, you change them the same way you change code:
 
 1. Branch off `straion/rules/v1`.
 2. Add, edit, or remove rule files.
 3. Open a pull request and get it reviewed.
 4. Merge.
 
-You can validate your changes locally before opening a PR:
+Check your changes before you open a pull request:
 
 ```bash
-straion source repo sync --dry-run
+straion source repo validate
 ```
 
-`--dry-run` checks that every rule and collection is well-formed and prints the results **without uploading anything**. It exits with non-zero exit code if any file is invalid.
+It checks every rule and collection in your checkout, uncommitted edits included, and uploads nothing. It exits with a non-zero code if a file is invalid.
+
+Two commands check rules without uploading them:
+
+| Command | Use it | What it checks |
+| --- | --- | --- |
+| `straion source repo validate` | On your computer, before you push. | The files in your checkout, on any branch. |
+| `straion source repo sync --dry-run` | In CI, on each pull request. | The `straion/rules/v1` branch, the same one that a sync uploads. |
 
 ## Step 3: Sync on every change
 
-Add a sync step to your CI/CD pipeline so that whenever a change lands on the rules branch, Straion picks it up automatically.
+Add two jobs to your CI pipeline on the `straion/rules/v1` branch:
 
-Store your Access Token as a CI secret named `STRAION_API_KEY`. The CLI reads it automatically, so no interactive login is needed.
+- On each pull request, `straion source repo sync --dry-run` checks the changed rules before they merge.
+- After each merge, `straion source repo sync` sends the rules to Straion, so your agents get them.
 
-You can use the CLI and the sync command in any CI/CD pipeline. You can find example setups for different providers in the following section:
-
-### GitHub Actions
-
-Create `.github/workflows/straion-rules-sync.yml` on the `straion/rules/v1` branch:
-
-```yaml
-name: Sync rules to Straion
-
-# Run on every push (merge) to the rules branch.
-on:
-  push:
-    branches:
-      - straion/rules/v1
-
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - run: npm install -g @straion/cli
-      - name: Sync rules to Straion
-        run: straion source repo sync
-        env:
-          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
-```
-
-### Validate rules on pull requests
-
-Run a dry-run on every PR that targets the rules branch so invalid rules are caught in review, before they merge:
-
-```yaml
-name: Validate rules
-
-on:
-  pull_request:
-    branches:
-      - straion/rules/v1
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - run: npm install -g @straion/cli
-      - name: Validate rules
-        run: straion source repo sync --dry-run
-        env:
-          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
-```
-
-Mark this check as required in your branch protection settings to block merges when a rule is malformed.
-
-### Other CI providers
-
-The sync is a single CLI command, so it works in any CI system. For example, in GitLab CI:
-
-```yaml
-straion-rules-sync:
-  image: node:24
-  rules:
-    - if: $CI_COMMIT_BRANCH == "straion/rules/v1"
-  script:
-    - npm install -g @straion/cli
-    - straion source repo sync
-  # Set STRAION_API_KEY as a CI/CD variable in project settings (mark it masked so it stays hidden in logs).
-```
+[Run Straion in CI](run-in-ci.md) has complete pipelines for GitHub Actions and GitLab CI, and explains the access token they need.
 
 ## Governance
 
@@ -910,11 +1106,27 @@ Because your rules live in your repository, you govern them with the tools you a
 
 Straion does not run a separate approval process. Whatever your repository accepts is what gets synced.
 
+## Verify
+
+1. Check the rules branch:
+
+   ```bash
+   straion source repo validate
+   ```
+
+   The output contains `✓ Valid` and counts your collections and rules.
+2. Open the **Rules** page in the Straion app. Your collections are in the list, and the page of each one says that its rules are managed in git.
+
+## Troubleshooting
+
+- **The first sync reports an error.** Your repository is still connected. Fix the files that the error names and run `straion source repo sync` again.
+- **`connect` can’t find a git user or email.** Set `user.name` and `user.email` in git, then run the command again.
+- **A merged change isn’t in Straion.** The sync didn’t run. See [Run Straion in CI](run-in-ci.md#troubleshooting).
+
 ## Good to know
 
 - **Re-running a sync is safe.** Syncing the same commit again does nothing. There’s no harm in running the sync again, or on a schedule, as a safety net that keeps the branch and Straion in step.
-- **A sync can’t accidentally wipe your rules.** If a sync would empty out or drastically shrink a rule set that wasn’t empty before, it is held back rather than applied, and the sync in your CI still succeeds. This protects you from a misconfigured branch deleting everything.
-- **The initial sync is separate from connecting.** If the first sync after `connect` reports an error, your repository is still connected. Fix the reported files and run `straion source repo sync` again.
+- **A sync makes Straion match the branch.** Rules and collections that you delete from the branch are also deleted from Straion. If the branch has no collections at all, the sync fails and deletes nothing. Require a review on the branch, so nobody deletes rules by accident.
 
 ## Command reference
 
@@ -923,9 +1135,196 @@ Straion does not run a separate approval process. Whatever your repository accep
 | `straion source repo connect` | One-time setup: create and push the rules branch, move existing rules into it, register the source, run the first sync. |
 | `straion source repo connect --sample` | Same, but seed an empty repository with an example collection. |
 | `straion source repo sync` | Read the rules branch and upload the current rules to Straion. Run this in CI. |
-| `straion source repo sync --dry-run` | Validate the rules locally and print the results without uploading. Use it on pull requests. |
+| `straion source repo sync --dry-run` | Check the rules branch without uploading. Run this in CI on pull requests. |
+| `straion source repo validate` | Check the rules in your checkout without uploading. Use it before you open a pull request. |
 
-Both commands accept `--remote <name>` if you push to a remote other than `origin`.
+All commands accept `--remote <name>` if you push to a remote other than `origin`.
+
+
+---
+
+# Apply rules to other repositories
+
+Source: https://straion.com/docs/guides/apply-rules-to-other-repositories
+
+# Apply rules to other repositories
+
+Keep shared rules in one central source and use bindings to choose which repositories they apply to.
+
+A central source is a [connected repository](../concepts/rule-sources.md) that is marked as central. A [binding](../concepts/bindings.md) is a small YAML file that says: these collections apply to these repositories. You set up the central source once. After that, each change is one pull request.
+
+## Prerequisites
+
+- A connected repository for your shared rules. Use a separate repository, not one with product code, because agents get no rules inside a central source. See [Connect a rule source](connect-a-rule-source.md).
+- The organization admin role in Straion, to mark the repository as central.
+- The Straion CLI, installed and logged in with your own account. An organization access token can’t mark a repository as central.
+- A CI job that syncs the rules branch. See [Run Straion in CI](run-in-ci.md).
+
+## 1. Mark the repository as central
+
+Run this command in a clone of the repository:
+
+```bash
+straion source repo connect --central
+```
+
+The command adds no files. You add them in the next steps.
+
+## 2. Protect the rules branch
+
+A binding changes which rules agents follow, so review it like code. Require a review for `straion/rules/v1`, and don’t push to it directly.
+
+To choose who approves, add a `.github/CODEOWNERS` file on the rules branch:
+
+```text
+/bindings/ @acme/platform
+/rules/ @acme/platform
+/rules/payments-safety/ @acme/payments
+```
+
+The last matching line wins. Here the payments team approves changes to the `payments-safety` collection, and the platform team approves everything else.
+
+On GitHub, this blocks a merge only when the branch protection has **Require review from Code Owners** turned on. GitLab and Bitbucket have their own code owners feature.
+
+## 3. Find the repository keys
+
+A binding names each repository by its key: the URL without the scheme, the user and `.git`. Run this command in a repository to see its URL:
+
+```bash
+git remote get-url origin
+```
+
+Both `https://github.com/acme/billing.git` and `git@github.com:acme/billing.git` give the key `github.com/acme/billing`. See [Repository keys](../reference/binding-file-format.md#repository-keys) for other hosts.
+
+## 4. Add a binding
+
+1. Create a work branch. Start from the rules branch, not from `main`. The two share no history.
+
+   ```bash
+   git fetch origin straion/rules/v1
+   git checkout -b bind-payments-safety --no-track origin/straion/rules/v1
+   ```
+2. Save the binding as `bindings/payments-safety.yaml`:
+
+   ```yaml
+   $schema: https://straion.com/schemas/rule-binding/v1.json
+   description: Payments safety rules for the services that move money.
+   collections:
+     - payments-safety
+   repos:
+     - github.com/acme/billing
+     - github.com/acme/ledger
+   submodules: exclude
+   ```
+
+   `collections` lists folder paths under `rules/`, for example `security/payments`. It doesn’t take the display name.
+3. Check the files:
+
+   ```bash
+   straion source repo validate
+   ```
+4. Commit, push, and open a pull request against `straion/rules/v1`. Give the reason for the binding in the description.
+
+The binding applies after the pull request is merged and your CI has synced the rules branch.
+
+## Examples
+
+Each example is one file in `bindings/`. For every field, see [Binding file format](../reference/binding-file-format.md).
+
+### Apply collections to every repository
+
+Set `repos` to `all`:
+
+```yaml
+$schema: https://straion.com/schemas/rule-binding/v1.json
+description: Baseline rules that every repository in the organization must obey.
+collections:
+  - secure-coding
+  - logging
+repos: all
+submodules: exclude
+```
+
+**Result:** your agents follow `secure-coding` and `logging` in every repository.
+
+### Include submodules
+
+Set `submodules` to `include`:
+
+```yaml
+$schema: https://straion.com/schemas/rule-binding/v1.json
+description: Embedded C rules for the firmware and all the libraries it vendors.
+collections:
+  - embedded-c
+repos:
+  - github.com/acme/firmware
+submodules: include
+```
+
+**Result:** your agents follow `embedded-c` in `firmware` and in every submodule of `firmware`, at any depth.
+
+### Roll out a new collection step by step
+
+Start with one pilot repository:
+
+```yaml
+$schema: https://straion.com/schemas/rule-binding/v1.json
+description: New API design rules, tried first on the billing service.
+collections:
+  - api-design
+repos:
+  - github.com/acme/billing
+submodules: exclude
+```
+
+Add the collection and its binding in the same pull request, so the collection never applies everywhere by accident. When the pilot goes well, add more repositories to `repos`. When the rules are ready for everyone, change `repos` to `all`.
+
+**Result:** the rules reach more repositories only when a reviewer approves it.
+
+### Combine an organization baseline with team rules
+
+The platform team binds a baseline to `all`. Each team has its own central source, for example `acme/payments-rules`, and binds its collections to its own repositories:
+
+```yaml
+$schema: https://straion.com/schemas/rule-binding/v1.json
+description: Payments team rules for the payments services.
+collections:
+  - payments-logging
+repos:
+  - github.com/acme/billing
+  - github.com/acme/ledger
+submodules: exclude
+```
+
+**Result:** in `billing`, your agents follow the payments rules and the baseline. Each team changes its own rules without waiting for the platform team.
+
+## Change a binding later
+
+Every change is a pull request against `straion/rules/v1`:
+
+- **Add a repository.** Add its key to `repos` in each binding that it needs.
+- **Stop applying a collection to a repository.** Remove the repository from `repos`.
+- **Stop applying a collection anywhere.** Delete the collection folder too. If you delete only the binding, the collection applies to every repository.
+
+## Verify
+
+Run a rule match in one of the bound repositories. Describe a task that the collection covers:
+
+```bash
+straion find-rules --title "Add a refund endpoint" --body "Refund a payment in full. Retries must not refund twice." --files "src/refunds.ts"
+```
+
+The `Rules for:` lines show the repository key that Straion used. The matched rules below include rules from the collection.
+
+Run the same command in a repository that isn’t bound. The collection is not in the list.
+
+## Troubleshooting
+
+- **`validate` says that the source is not central.** An organization admin has to run `straion source repo connect --central`.
+- **A collection applies to repositories that no binding lists.** No binding lists the collection, so it applies everywhere. Add a binding for it.
+- **A collection doesn’t apply.** Compare the key in the `Rules for:` line with the key in `repos`. In a fork, `origin` is usually your fork, which has its own key.
+- **The binding is merged, but nothing changed.** The sync didn’t run or failed. Look at the last CI run on the rules branch. See [Run Straion in CI](run-in-ci.md#troubleshooting).
+- **Rules don’t reach a submodule.** A submodule is its own repository. Set `submodules` to `include`, or list the submodule’s repository in `repos`.
 
 
 ---
@@ -1136,12 +1535,7 @@ Run the same check again after your changes. The work is ready when every rule i
 
 ## How Straion picks the rules
 
-Straion uses [rule matching](../concepts/rules-and-collections.md) to select only the rules that apply to the work:
-
-- **Specs and implementation plans:** the technologies, components and patterns they mention. A step that touches authentication gets the authentication rules.
-- **Code changes:** the changed files, their paths, extensions and content. A change to the data access layer gets the data rules.
-
-Rules that do not relate to the work are left out of the report.
+The report covers only the rules that apply to the work. Straion picks them with [rule matching](../concepts/rule-matching.md), based on the text of a spec or plan, or on the changed files and what the change does. Other rules are left out of the report.
 
 ## Read the report
 
@@ -1178,7 +1572,7 @@ You don’t change how you work. You give the agent a task, and it looks up the 
 
 Most of the time, nothing. The agent looks up the rules on its own and gets on with the task.
 
-![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b2b7070e162d5ad97606e51)
+![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b2c03fb54a243b061b32009)
 
 Every so often, the agent changes code without looking anything up. Then it doesn’t hand the work back to you yet. Straion sends it back once to find the rules and check its change against them. You see this note:
 
@@ -1369,6 +1763,171 @@ The gate works in **Claude Code**, **Codex**, **Grok Build**, and **GitHub Copil
 
 ---
 
+# Run Straion in CI
+
+Source: https://straion.com/docs/guides/run-in-ci
+
+# Run Straion in CI
+
+Set up your CI pipeline to check rule changes in pull requests and sync the rules branch to Straion after each merge.
+
+You need two jobs. The first runs `straion source repo sync --dry-run` on each pull request and stops broken rule files. The second runs `straion source repo sync` after each merge, so your agents get the new rules.
+
+## Prerequisites
+
+- A connected repository with a `straion/rules/v1` branch. See [Connect a rule source](connect-a-rule-source.md).
+- The organization admin role in Straion, to create an organization access token.
+- Permission to add secrets to the CI system of the repository.
+- Node.js 22 or later on the CI runner. The examples use Node.js 24.
+
+## 1. Create an organization access token
+
+Use an organization access token for CI. It belongs to your organization, so the pipeline keeps working when a person leaves.
+
+1. In the Straion app, open [**Organization Access Tokens**](https://straion.app/organization/tokens).
+2. Select **Create New Token**.
+3. Enter a name that says where the token is used, such as `github-actions-rules-sync`, and choose an expiration.
+4. Create the token and copy it. The app shows it only once.
+
+## 2. Store the token as a secret
+
+Save the token as a CI secret with the name `STRAION_API_KEY`. In GitHub, go to the repository’s **Settings**, then **Secrets and variables**, then **Actions**. In GitLab, go to **Settings**, then **CI/CD**, then **Variables**, and mask the variable.
+
+The Straion CLI reads these environment variables, so no login step is needed:
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `STRAION_API_KEY` | Yes | The access token. |
+| `STRAION_ORG_ID` | Only for a personal access token | The ID or the subdomain of the organization. |
+
+An organization access token always acts on its own organization. If you set `STRAION_ORG_ID` too, the CLI ignores it and prints a warning.
+
+A personal access token works in every organization you belong to. Set `STRAION_ORG_ID` with it, or the CLI uses the default organization of the token.
+
+## 3. Add the pipeline
+
+Add the files on the `straion/rules/v1` branch, not on your main branch. The rules branch has its own files, so workflows on your main branch don’t run for it.
+
+### GitHub Actions
+
+Create `.github/workflows/straion-rules-validate.yml` to check each pull request:
+
+```yaml
+name: Validate rules
+
+on:
+  pull_request:
+    branches:
+      - straion/rules/v1
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g @straion/cli
+      - name: Validate rules
+        run: straion source repo sync --dry-run
+        env:
+          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
+```
+
+Create `.github/workflows/straion-rules-sync.yml` to sync after each merge:
+
+```yaml
+name: Sync rules to Straion
+
+on:
+  push:
+    branches:
+      - straion/rules/v1
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g @straion/cli
+      - name: Sync rules to Straion
+        run: straion source repo sync
+        env:
+          STRAION_API_KEY: ${{ secrets.STRAION_API_KEY }}
+```
+
+### GitLab CI
+
+Create `.gitlab-ci.yml` on the rules branch:
+
+```yaml
+straion-rules-validate:
+  image: node:24
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "straion/rules/v1"
+  script:
+    - npm install -g @straion/cli
+    - straion source repo sync --dry-run
+
+straion-rules-sync:
+  image: node:24
+  rules:
+    - if: $CI_COMMIT_BRANCH == "straion/rules/v1"
+  script:
+    - npm install -g @straion/cli
+    - straion source repo sync
+```
+
+### Other CI systems
+
+Run these commands in a clone of the repository, with `STRAION_API_KEY` set:
+
+| When | Command |
+| --- | --- |
+| On a pull request against `straion/rules/v1` | `straion source repo sync --dry-run` |
+| After a push to `straion/rules/v1` | `straion source repo sync` |
+
+Both commands exit with a non-zero code when a file is invalid. They need Node.js, git and a remote named `origin`. For a remote with another name, add `--remote <name>`.
+
+## 4. Require the check
+
+In the branch protection of `straion/rules/v1`, mark the validate job as a required check. Then nobody can merge a broken rule file.
+
+## Rotate the token
+
+On **Organization Access Tokens**, select **rotate** next to the token. The old token stops working immediately, and the new one is valid for 30 days. Update the CI secret right away.
+
+For a longer lifetime, create a new token with the expiration you want, update the secret, and then delete the old token.
+
+## Verify
+
+1. Open a pull request against `straion/rules/v1` that breaks a rule on purpose. For example, remove the `MUST` from a statement. The validate job fails and names the file.
+2. Fix the rule. The job passes, and its log contains `✓ Valid`.
+3. Merge the pull request. The log of the sync job contains `✓ Synced` and the number of changed collections.
+4. Open the **Rules** page in the Straion app. The collection shows the new rule.
+
+## Troubleshooting
+
+- **`No credentials for the straion cli found`.** The job has no `STRAION_API_KEY`. GitHub doesn’t pass secrets to workflows for pull requests from forks. In GitLab, a protected variable reaches only protected branches, so merge request jobs don’t get it.
+- **`STRAION_ORG_ID` did not match any of your organizations.** The personal access token has no access to that organization. The message lists the ones you can use.
+- **The workflow doesn’t run.** The file is on your main branch. Move it to `straion/rules/v1`.
+- **The sync is rejected because the commit is older.** Someone re-ran the job of an earlier commit. Straion already has a newer version, so you don’t need to do anything.
+- **`No rule collections found`.** The `rules/` folder is empty, or no folder in it has a `README.md` with a Straion `$schema`. See [Rule file format](../reference/rule-file-format.md).
+- **The sync worked, but agents don’t get the rules in another repository.** Rules apply only to their own repository by default. See [Apply rules to other repositories](apply-rules-to-other-repositories.md).
+
+
+---
+
 # Enforce your rules in Claude Code
 
 Source: https://straion.com/docs/agent-integrations/claude-code-rules
@@ -1451,7 +2010,7 @@ Claude Code only
 
 # Use the live pane in Claude Code
 
-![The Claude Code desktop app. On the right, the Straion pane says Straion kept everything on track, with 4 rules checked, followed by an expanded list of four compliant rules](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&w=2000&h=1249&dpl=6b2b7070e162d5ad97606e51)
+![The Claude Code desktop app. On the right, the Straion pane says Straion kept everything on track, with 4 rules checked, followed by an expanded list of four compliant rules](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&w=2000&h=1249&dpl=6b2c03fb54a243b061b32009)
 
 The [audit report](../guides/read-the-audit-report.md#reading-the-report) tells you what happened once a session is over. The live pane shows the same trail while the agent works. It’s a Claude Code mod called `straion-trail`, a side pane next to the conversation that lists what Straion corrected the agent on, whether the agent fixed it, and when Straion is waiting for you.
 
@@ -1480,7 +2039,7 @@ Mods are a Claude Code feature, so the pane works only there, in the terminal an
 
 Until the agent asks Straion for rules, the pane reads “Straion is watching”.
 
-![A Claude Code terminal session. The /straion-trail command prints that the Straion pane opened. Below it, a bordered pane reads: Straion is watching. Corrections show up here](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&w=2938&h=287&dpl=6b2b7070e162d5ad97606e51)
+![A Claude Code terminal session. The /straion-trail command prints that the Straion pane opened. Below it, a bordered pane reads: Straion is watching. Corrections show up here](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&w=2938&h=287&dpl=6b2c03fb54a243b061b32009)
 
 ## What the pane shows
 
@@ -1760,6 +2319,91 @@ For other problems, see [Troubleshooting](../resources/troubleshooting.md).
 
 ---
 
+# Set up your organization
+
+Source: https://straion.com/docs/administration/organization-setup
+
+# Set up your organization
+
+Set up your Straion organization so your team shares one set of rules and logs in with the right access.
+
+An organization holds your members, your [rules](../concepts/rules-and-collections.md) and your subscription. One person creates it and invites the others.
+
+## Prerequisites
+
+- A work email address, or a Google account.
+- A git repository for your rules, and permission to push a new branch to it.
+- For single sign-on: the enterprise plan and admin access to your identity provider.
+
+## 1. Create the organization
+
+1. Sign up at [straion.app](https://straion.app/auth/signup).
+2. Enter an **Organization name** and click **Create and sign up**. Use the name of your company or team. Your team sees it in the invite.
+3. If you signed up with a password, click the link in the confirmation email. You can’t invite anyone before that.
+
+You are now the first admin of the organization. The 14-day free trial starts, and you don’t need a credit card.
+
+## 2. Connect your rules
+
+Do this before you invite your team, so that their agents get rules from the first day.
+
+- You have files such as `AGENTS.md` or `CLAUDE.md`: [import them](../get-started/import-rules.md).
+- You start without files: [connect a rule source](../guides/connect-a-rule-source.md).
+
+Both ways put your rules on a branch in your own git repository.
+
+## 3. Invite your team
+
+1. Click your organization name in the top-left corner and open **User Management**.
+2. Click **Invite Users**, enter the email addresses and click **Invite**.
+3. New members join as **Editor**. To change that, choose their **Role** under **Organization Members** after they have joined.
+
+| Role | Can do |
+| --- | --- |
+| **Editor** | Use the rules with a coding agent, and import, connect and sync rules. |
+| **Admin** | Everything an editor can do. Also manage members, single sign-on, organization access tokens and billing. |
+
+Give at least two people the **Admin** role. Then you keep access when one of them is away.
+
+See [Manage members and roles](members-and-roles.md) for pending invites and deactivated members.
+
+## 4. Connect your identity provider
+
+This step is optional and needs the enterprise plan. Both settings are on the **Identity & provisioning** page.
+
+1. [Set up SAML single sign-on](saml-sso.md), so members log in with their company account.
+2. [Set up SCIM provisioning](scim-provisioning.md), so your identity provider adds and deactivates members for you.
+
+## 5. Sync your rules from CI
+
+Create an organization access token and add it to your CI system. Your pipeline then sends each merged rule change to Straion.
+
+See [Run Straion in CI](../guides/run-in-ci.md) for the pipeline, and [Manage access tokens](access-tokens.md) for the token.
+
+## 6. Choose a plan
+
+Open **Billing** from the organization menu and choose a plan before the trial ends. The page shows the end date. See [Pricing](../../pricing.md) for what each plan includes.
+
+## Verify
+
+1. Open **User Management**. Each person you invited is listed under **Organization Members** with the right role.
+2. Open the **Rules** page. It shows your collections.
+3. Ask one member to [install the Straion CLI](../get-started/quickstart.md) and [run a test match](../resources/troubleshooting.md#check-that-straion-finds-your-rules). The output lists rules from your collections.
+
+## Troubleshooting
+
+- **The organization menu doesn’t show User Management.** You are an editor. Ask an admin to change your role.
+- **You can’t invite users.** Confirm your email address first. **User Management** shows a message until you do. Check your spam folder for the email.
+- **An invite expired.** An invite is valid for 14 days. Click **Resend Invite** in **User Management**.
+- **A team member signed up separately and created their own organization.** Send a new invite so they can join with their existing account.
+  1. Open **User Management** and check **Organization Invites**. If an invite from before they signed up is still listed, click **Delete** and confirm. **Resend Invite** still sends them to the signup page.
+  2. Click **Invite Users**, enter the email address they signed up with and click **Invite**.
+  3. Ask them to click **Accept invite** in the new email.
+- **`straion find-rules` says your organization does not have access to this feature.** Your trial or plan doesn’t include it. See [Troubleshooting](../resources/troubleshooting.md#straion-find-rules-says-your-organization-does-not-have-access-to-this-feature).
+
+
+---
+
 # Manage members and roles
 
 Source: https://straion.com/docs/administration/members-and-roles
@@ -1774,13 +2418,13 @@ This page covers inviting people manually. Straion also supports automatic provi
 
 From any page, click the **Invite Users** entry in the bottom-left navigation.
 
-![The Rules page with the Invite Users navigation highlighted in the bottom-left sidebar](https://straion.com/.netlify/images?url=_astro%2F01-getting-started.nzrNzJDY.jpg&w=3248&h=2112&dpl=6b2b7070e162d5ad97606e51)
+![The Rules page with the Invite Users navigation highlighted in the bottom-left sidebar](https://straion.com/.netlify/images?url=_astro%2F01-getting-started.nzrNzJDY.jpg&w=3248&h=2112&dpl=6b2c03fb54a243b061b32009)
 
 ## 2. Add email addresses
 
 In the **Invite people** dialog, enter the email addresses of the people you want to invite. You can add several at once by separating them with commas, then click **Invite**.
 
-![The 'Invite people to demo' dialog with two comma-separated email addresses entered](https://straion.com/.netlify/images?url=_astro%2F02-invite-dialog.WIgNDhwQ.jpg&w=3824&h=2474&dpl=6b2b7070e162d5ad97606e51)
+![The 'Invite people to demo' dialog with two comma-separated email addresses entered](https://straion.com/.netlify/images?url=_astro%2F02-invite-dialog.WIgNDhwQ.jpg&w=3824&h=2474&dpl=6b2c03fb54a243b061b32009)
 
 ## 3. Manage organization invites
 
@@ -1790,7 +2434,7 @@ Invited users appear under **Organization Invites** with a **Pending** status. E
 - **Copy invite link**: copy a direct link to your clipboard and share it with the invitee yourself.
 - **Delete**: cancel a pending invite.
 
-![The User Management page showing pending organization invites with Copy Invite Link and Resend Invite actions highlighted](https://straion.com/.netlify/images?url=_astro%2F03-pending-invites.Cc7HLmPl.jpg&w=3824&h=2474&dpl=6b2b7070e162d5ad97606e51)
+![The User Management page showing pending organization invites with Copy Invite Link and Resend Invite actions highlighted](https://straion.com/.netlify/images?url=_astro%2F03-pending-invites.Cc7HLmPl.jpg&w=3824&h=2474&dpl=6b2c03fb54a243b061b32009)
 
 ## Members and roles
 
@@ -1819,7 +2463,7 @@ You must be an **organization admin** in Straion. Open **Identity & provisioning
 - **Single sign-on URL** (also called ACS URL, Reply URL, or Consumer URL)
 - **Audience URI** (also called SP Entity ID or Identifier)
 
-![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b2b7070e162d5ad97606e51)
+![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b2c03fb54a243b061b32009)
 
 Keep this page open. You’ll copy these two values into your IdP, and bring the IdP’s metadata back here.
 
@@ -1829,11 +2473,11 @@ Keep this page open. You’ll copy these two values into your IdP, and bring the
 
 In the Okta Admin Console, go to **Applications → Applications → Create App Integration**, choose **SAML 2.0**, and click **Next**.
 
-![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Give the app a name (e.g. “Straion”) on the General Settings step and continue.
 
-![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Hit the “Next” button to get to the “Configure SAML” page.
 
@@ -1848,7 +2492,7 @@ On the **Configure SAML** step, enter the values from your Identity & provisioni
 | Name ID format | **EmailAddress** |
 | Application username | **Email** |
 
-![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Leave the remaining defaults, finish the wizard, and mark it as an internal app on the Feedback step.
 
@@ -1860,7 +2504,7 @@ On the app’s **Sign On** tab, copy the **Metadata URL** from the *Metadata det
 
 Back on the Identity & provisioning page, paste the metadata URL into the **Metadata URL** field. Straion fetches the metadata and fills the **Metadata XML** field automatically.
 
-![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 Click **Create SAML Connection**. The form switches to its connected state. Your SSO setup is live.
 
@@ -1870,13 +2514,13 @@ Click **Create SAML Connection**. The form switches to its connected state. Your
 
 In the [Entra admin center](https://entra.microsoft.com), go to **Entra ID → Enterprise applications → New application → Create your own application**. Name it (e.g. “Straion”), keep *“Integrate any other application you don’t find in the gallery (Non-gallery)”* selected, and click **Create**.
 
-![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 2. Choose SAML as the sign-on method
 
 In the new application, open **Single sign-on** in the left menu and pick the **SAML** tile.
 
-![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 3. Configure the SAML settings
 
@@ -1889,7 +2533,7 @@ In **Basic SAML Configuration**, click **Edit** and enter the values from your I
 
 Save. In **Attributes & Claims**, the defaults work when your team’s User Principal Names are their email addresses; if not, set the **Unique User Identifier (Name ID)** claim to `user.mail`.
 
-![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 ### 4. Assign users and connect Straion
 
@@ -1898,6 +2542,8 @@ Save. In **Attributes & Claims**, the defaults work when your team’s User Prin
 3. In Straion, paste the metadata URL (or XML) on the Identity & provisioning page and click **Create SAML Connection**.
 
 ## OneLogin
+
+These steps set up sign-in with **SAML Custom Connector (Advanced)**. For [SCIM provisioning](scim-provisioning.md#onelogin), add a separate **SCIM Provisioner with SAML** application.
 
 1. In the OneLogin admin portal, go to **Applications → Add App** and search for **“SAML Custom Connector (Advanced)”**.
 2. On the **Configuration** tab, enter:
@@ -1930,7 +2576,7 @@ Once the connection exists, your team has three ways in:
 - **Direct link**: share `https://straion.app/auth/sso?subdomain=<your-subdomain>` with your team; the subdomain arrives prefilled.
 - **From the IdP dashboard**: users click the Straion tile in their IdP portal (e.g. the Okta End-User Dashboard) and land in Straion directly.
 
-![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
 After authenticating with the IdP, users land in your Straion organization. No Straion password is involved.
 
@@ -1951,93 +2597,265 @@ Source: https://straion.com/docs/administration/scim-provisioning
 
 # Set up SCIM provisioning
 
-Straion supports automatic user provisioning through **SCIM 2.0**, letting your identity provider (IdP) manage Straion accounts for you instead of [inviting people manually](members-and-roles.md):
+Set up SCIM provisioning so your identity provider creates, updates and deactivates Straion members for you.
 
-- **Assign** someone to the Straion app in your IdP → their Straion account is created and added to your organization.
-- **Update** their profile in the IdP → their name and email stay in sync.
-- **Unassign or deactivate** them → they immediately lose access to your organization.
-- **Re-assign** them later → their account is reactivated.
+System for Cross-domain Identity Management (SCIM) is a standard that identity providers (IdPs) use to manage accounts in other apps. Straion supports SCIM 2.0. It works with Okta, Microsoft Entra ID, OneLogin, JumpCloud and any other SCIM 2.0 provider.
 
-SCIM pairs naturally with [SAML SSO](saml-sso.md): SCIM creates and deactivates the accounts, SSO logs them in. Set up SSO first. SCIM plugs into the same IdP application.
+SCIM manages the accounts. [SAML single sign-on (SSO)](saml-sso.md) logs people in.
 
-> **Billing note:** provisioning changes your member count; your seat count adjusts automatically.
+## Prerequisites
+
+- The enterprise plan. On other plans, the SCIM form is read-only.
+- The **Admin** role in your Straion organization.
+- Admin access to your IdP.
+- A Straion application in your IdP that supports SCIM. You can reuse the application you created for [SAML single sign-on](saml-sso.md) if it supports provisioning. For OneLogin, [check the connector](#onelogin) first.
 
 ## 1. Create the SCIM connection in Straion
 
-You must be an **organization admin**. Open **Identity & provisioning** from the organization menu and scroll to **SCIM provisioning**. Give the connection a name, pick your provider, **Okta**, **Entra ID**, **OneLogin**, **JumpCloud**, or **Generic SCIM v2.0** for any other SCIM 2.0-compliant IdP, and click **Create SCIM Connection**.
+1. Click your organization name in the top-left corner and open **Identity & provisioning**.
+2. Scroll to **SCIM provisioning**.
+3. Enter a **Name**, for example “Okta”.
+4. Under **SCIM Connection Type**, select your provider. If it is not in the list, select **Generic SCIM v2.0**.
 
-![The SCIM provisioning form with the connection type dropdown open, listing Entra ID, OneLogin, Okta, JumpCloud, and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+   ![The SCIM provisioning form with the connection type list open, showing Entra ID, OneLogin, Okta, JumpCloud and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
+5. Click **Create SCIM Connection**. Straion shows the two values your IdP needs:
 
-The connection reveals the two values your IdP needs:
+   - **SCIM Endpoint**: the URL your IdP sends its requests to.
+   - **SCIM Secret**: the bearer token that authenticates those requests. Treat it like a password.
 
-- **SCIM Endpoint**: the base URL your IdP pushes provisioning requests to
-- **SCIM Secret**: the bearer token that authenticates those requests. Treat it like a password; use the copy button to grab it.
+   ![The SCIM connection with the SCIM Endpoint, the hidden SCIM Secret and their copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b2c03fb54a243b061b32009)
 
-![The created SCIM connection showing the SCIM endpoint URL and the masked SCIM secret with reveal and copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b2b7070e162d5ad97606e51)
+Keep this page open. You copy both values into your IdP in the next step.
 
-> Deleting the connection invalidates the secret immediately. To rotate it, delete the connection, create a new one, and update your IdP with the new values.
+## 2. Connect your identity provider
 
-## 2. Configure your identity provider
+Follow the steps for your provider: [Okta](#okta), [Microsoft Entra ID](#microsoft-entra-id), [OneLogin](#onelogin), or [JumpCloud and other providers](#jumpcloud-and-other-scim-20-providers).
 
 ### Okta
 
-On the Straion SAML app you created for [SSO](saml-sso.md):
+1. Open your Straion application in the Okta Admin Console.
+2. On the **General** tab, click **Edit** in **App Settings**. Turn on **SCIM provisioning** and save. A **Provisioning** tab appears.
+3. On the **Provisioning** tab, click **Edit** under **SCIM Connection** and enter these values:
 
-1. On the **General** tab, click **Edit** in *App Settings*, enable **SCIM provisioning**, and save. A **Provisioning** tab appears.
-2. On the **Provisioning** tab, click **Edit** under *SCIM Connection* and enter:
-   - **SCIM connector base URL**: the **SCIM Endpoint** from Straion
-   - **Unique identifier field for users**: `userName`
-   - **Supported provisioning actions**: enable *Push New Users* and *Push Profile Updates*; leave *Push Groups* off (groups aren’t synced)
-   - **Authentication Mode**: **HTTP Header**, with the **SCIM Secret** as the Bearer token
-3. Click **Test Connector Configuration** to verify, then save.
-4. Under **Provisioning → To App**, enable **Create Users**, **Update User Attributes**, and **Deactivate Users**.
-5. Assign users (or groups) on the **Assignments** tab. Okta provisions them into Straion right away.
+   | Okta field | Value |
+   | --- | --- |
+   | SCIM connector base URL | Your **SCIM Endpoint** from Straion |
+   | Unique identifier field for users | `userName` |
+   | Supported provisioning actions | **Push New Users** and **Push Profile Updates** |
+   | Authentication Mode | **HTTP Header** |
+   | Authorization (Bearer) | Your **SCIM Secret** from Straion |
+4. Click **Test Connector Configuration**. When the test passes, save.
+5. Under **Provisioning**, open **To App**. Turn on **Create Users**, **Update User Attributes** and **Deactivate Users**, then save.
+6. Open **Assignments**. Okta marks people assigned before you enabled provisioning with a warning. Click **Provision Users** to send those accounts to Straion.
+7. Assign any additional people or groups. Okta provisions new assignments automatically.
 
-### Microsoft Entra ID (Azure AD)
+### Microsoft Entra ID
 
-In your Straion enterprise application:
+Microsoft Entra ID was called Azure AD before.
 
-1. Open **Provisioning** and set the mode to **Automatic**.
-2. Under *Admin Credentials*, enter:
-   - **Tenant URL**: the **SCIM Endpoint** from Straion
-   - **Secret Token**: the **SCIM Secret** from Straion
-3. Click **Test Connection**, save, and click **Start provisioning**.
-4. Assign users under **Users and groups**.
+1. Open your Straion enterprise application in the [Entra admin center](https://entra.microsoft.com).
+2. Open **Provisioning** and set the mode to **Automatic**.
+3. Under **Admin Credentials**, enter these values:
 
-> Entra ID provisions on a cycle (roughly every 40 minutes), so a new assignment can take up to one cycle to appear. Use **Provision on demand** to push a single user immediately.
+   | Entra field | Value |
+   | --- | --- |
+   | Tenant URL | Your **SCIM Endpoint** from Straion |
+   | Secret Token | Your **SCIM Secret** from Straion |
+4. Click **Test Connection**. When the test passes, save.
+5. Under **Users and groups**, assign people or groups.
+6. Click **Start provisioning**.
+
+Entra ID syncs about every 40 minutes. To add one person right away, use **Provision on demand**.
 
 ### OneLogin
 
-In your Straion app:
+If you use **SAML Custom Connector (Advanced)** for sign-in, keep it. It has no SCIM settings, so you need a separate application for provisioning.
 
-1. On the **Configuration** tab, enter the **SCIM Base URL** (the SCIM Endpoint from Straion) and the **SCIM Bearer Token** (the SCIM Secret), then click **Enable** on the API connection.
-2. On the **Provisioning** tab, check **Enable provisioning** and choose which actions require admin approval (or none for fully automatic sync).
-3. Assign users to the app. OneLogin creates them in Straion.
+1. In the OneLogin admin portal, open **Applications** and select your **SCIM Provisioner with SAML** application for Straion. If you don’t have one, click **Add App**, search for **SCIM Provisioner with SAML** and add it.
+2. On the **Configuration** tab, enter these values:
+
+   | OneLogin field | Value |
+   | --- | --- |
+   | SCIM Base URL | Your **SCIM Endpoint** from Straion |
+   | SCIM Bearer Token | Your **SCIM Secret** from Straion |
+3. Click **Save**, then **Enable** to turn on the API connection.
+4. On the **Provisioning** tab, turn on **Enable provisioning**. Select the actions that need admin approval. For a fully automatic sync, select none.
+5. Assign people to the provisioning application. If you use separate applications, make sure each person also has access to the sign-in application.
 
 ### JumpCloud and other SCIM 2.0 providers
 
-Create the connection with the **JumpCloud v2.0** or **Generic SCIM v2.0** type and configure your IdP’s SCIM integration with:
+1. Open the SCIM settings of your Straion application in your IdP.
+2. Enter these values. The field names differ between providers.
 
-- **Base / Tenant URL**: the **SCIM Endpoint** from Straion
-- **Authentication**: HTTP header Bearer token, using the **SCIM Secret**
-- **Unique identifier**: the user’s email address (`userName`)
+   | Setting | Value |
+   | --- | --- |
+   | Base URL or tenant URL | Your **SCIM Endpoint** from Straion |
+   | Authentication | HTTP header with a bearer token |
+   | Bearer token | Your **SCIM Secret** from Straion |
+   | Unique identifier | `userName`, set to the person’s email address |
+3. Test the connection if your provider offers a test, then save.
+4. Assign people to the application.
 
-## What gets synced
+## Verify
 
-| IdP action | Effect in Straion |
+1. Assign a test account without admin access to the provisioning application in your IdP. Wait for the sync to finish.
+2. In Straion, click your organization name and open **User Management**. Clear **Show deactivated members** to see only active members.
+3. Find the test account under **Organization Members**. Check that **Provisioned by SCIM** marks it as a SCIM member.
+4. Unassign the test account in your IdP and wait for the next sync.
+5. Refresh **User Management**. With **Show deactivated members** cleared, confirm that the account is gone. Select the checkbox again to see the deactivated account.
+
+## What SCIM syncs
+
+| Change in your IdP | Result in Straion |
 | --- | --- |
-| Assign user to the app | Account created (name + email) and added to your organization |
-| Update user profile | Name and email updated |
-| Unassign / deactivate user | Member deactivated, access removed immediately |
-| Re-assign user | Member reactivated |
+| Assign a person | Straion creates their account and adds them to your organization. An existing member with the same email address becomes a SCIM member. |
+| Change their name | Straion updates the name. |
+| Unassign or deactivate them | Straion deactivates the member. They lose access to your organization. |
+| Assign them again | Straion reactivates the member. |
 
-Provisioned members appear in [**User Management**](members-and-roles.md) with the **Provisioned by SCIM** flag. Deactivated members are hidden from the default list. Use the *show deactivated* toggle to see them.
+- **Seats**: your seat count follows the number of active members. SCIM changes it automatically.
+- **Groups**: Straion does not sync groups. If you assign a group, its people become individual members.
+- **Email addresses**: Straion finds members by email address. Changing an address while the person is still assigned can leave both accounts active. Follow the [steps to change an email address](#change-an-email-address).
+- **Manual changes**: you can’t change the role of a SCIM member or deactivate them in the Straion app. Deactivate them in your IdP.
 
-Straion doesn’t sync groups yet. Assigning a group in your IdP provisions its members as individual users. See [groups aren’t showing up](../resources/troubleshooting.md#groups-from-my-idp-arent-showing-up-in-straion).
+## Change an email address
+
+1. Unassign the person from the provisioning application in your IdP. Wait for the sync to finish.
+2. Refresh **User Management** in Straion and clear **Show deactivated members**. Confirm that the old address no longer appears before you continue.
+3. Change the email address in your IdP and assign the person again.
+4. After the next sync, refresh the active member list. Check that only the new address appears and verify the member’s role.
+
+## Replace the SCIM secret
+
+Deleting the connection removes the links between your IdP and existing Straion members. Members keep their access. Before you start, make sure you have a test account without admin access that the current connection has already provisioned.
+
+1. On **Identity & provisioning**, click **Delete SCIM Connection**. The old secret stops working immediately.
+2. [Create a new connection](#1-create-the-scim-connection-in-straion).
+3. Copy the new **SCIM Endpoint** and the new **SCIM Secret** into your IdP. Both values change.
+4. In your IdP, reprovision all existing assignments against the new connection. Check the provisioning logs for failures.
+5. [Verify deactivation](#verify) with the test account from the old connection. Start at step 2. A successful connection test alone doesn’t confirm that your IdP can deactivate existing members.
 
 ## Troubleshooting
 
-Failed connection tests, users that don’t appear, and deprovisioning questions are covered in [SCIM provisioning troubleshooting](../resources/troubleshooting.md#scim-provisioning).
+- **The connection test fails with `401 Unauthorized`.** The secret does not match. Copy the **SCIM Secret** again with the copy button. See [The IdP’s connection test fails with 401 Unauthorized](../resources/troubleshooting.md#the-idps-connection-test-fails-with-401-unauthorized).
+- **Your IdP reports `User already exists`.** The person was already provisioned through this connection. See [“User already exists” when assigning someone](../resources/troubleshooting.md#user-already-exists-when-assigning-someone).
+- **A SCIM member can’t log in with SSO.** The email address from SCIM and the one from SAML are different. See [A provisioned user can’t log in with SSO](../resources/troubleshooting.md#a-provisioned-user-cant-log-in-with-sso).
+- **You can’t find Identity & provisioning.** Only members with the **Admin** role see it. Ask an admin of your organization.
+- **You can’t edit the SCIM form.** Your organization is not on the enterprise plan.
+
+For other problems, see [SCIM provisioning troubleshooting](../resources/troubleshooting.md#scim-provisioning).
+
+
+---
+
+# Manage access tokens
+
+Source: https://straion.com/docs/administration/access-tokens
+
+# Manage access tokens
+
+Create, store, rotate and delete the access tokens that connect the Straion CLI and your CI pipelines to Straion.
+
+## Prerequisites
+
+- A member account in a Straion organization.
+- For organization access tokens: the **Admin** role.
+
+## Choose the type of token
+
+Use a personal access token on your own computer. Use an organization access token in CI.
+
+|  | Personal access token | Organization access token |
+| --- | --- | --- |
+| Belongs to | One member | The organization |
+| Use it for | The Straion CLI on your computer | CI pipelines and other automation |
+| Works in | Every organization you belong to | Only the organization that created it |
+| Who can create it | Every member | Admins |
+| Starts with | `st_user_` | `st_org_` |
+
+An organization access token doesn’t depend on one person. Your pipeline keeps working when that person leaves.
+
+## Create a token
+
+1. Open the page for your type of token:
+   - Personal: open the user menu in the sidebar and select **Personal Access Token**, or go to [Personal Access Tokens](https://straion.app/settings/user-tokens).
+   - Organization: click your organization name in the top-left corner and select **Organization Access Tokens**, or go to [Organization Access Tokens](https://straion.app/organization/tokens).
+2. Click **Create New Token**.
+3. Enter a **Name** that says where you use the token, such as `work-laptop` or `github-actions-rules-sync`.
+4. Choose an **Expiration**: 7, 30, 60 or 90 days, or a custom date. The default is **No expiration**. Set a date, so that a forgotten token stops working.
+5. Click **Generate token** and copy the token. The app shows it only once, because Straion stores only a hash of it.
+
+Create one token for each place you use it. Then you can delete one without breaking the others.
+
+## Store the token
+
+### On your computer
+
+Run the login command and paste your personal access token when the CLI asks for it:
+
+```bash
+straion login
+```
+
+The CLI saves the token in `~/.straion/credentials.json`. The file is not encrypted, but only your user account can read it. Don’t copy it to other machines and don’t commit it.
+
+To remove the token from your computer, run `straion logout`. This doesn’t delete the token in Straion.
+
+### In CI
+
+Save the organization access token as a secret with the name `STRAION_API_KEY`. The CLI reads it from the environment, so you don’t need a login step. See [Run Straion in CI](../guides/run-in-ci.md).
+
+Never put a token in a file in your repository, such as a workflow file.
+
+## Rotate a token
+
+Rotating replaces the token with a new one under the same name. There are two ways to do it.
+
+### Replace it immediately
+
+Use this when a token leaked.
+
+1. Click **rotate** next to the token.
+2. Copy the new token and update it everywhere you use it.
+
+### Replace it without an interruption
+
+Use this for planned changes, or when the new token must be valid for longer than 30 days.
+
+1. Create a second token with the expiration you want.
+2. Update the CI secret, or run `straion login` again on your computer.
+3. Check that the new token works. See [Verify](#verify).
+4. Delete the old token.
+
+## Delete a token
+
+Click **Delete** next to the token and confirm. Everything that uses the token loses access immediately. You can’t undo this.
+
+Delete a token when you no longer use it. The **Last used at** column shows which tokens are still in use.
+
+When an admin leaves your organization, rotate the organization access tokens that they had access to. These tokens belong to the organization, so they keep working after the person is gone.
+
+## Verify
+
+- **On your computer:** [run a test match](../resources/troubleshooting.md#check-that-straion-finds-your-rules). The command returns rules and no login error.
+- **In CI:** run the sync job with the new token. Check that the job succeeds and the log shows `✓ Synced` or `✓ Already up to date`. The second message means Straion already has that commit.
+- **In the Straion app:** reload the token page. Hover over the date under **Last used at** to check that the time matches your test. Rotating a token keeps its previous usage timestamp until you use the new token.
+
+## Troubleshooting
+
+- **You don’t see Organization Access Tokens in the menu.** Only admins see it. Ask an admin to create the token or to change your role.
+- **The CLI worked before and now rejects the token.** The token expired, or someone rotated or deleted it. Check **Valid until** on the token page. Create a new token and run `straion login` again.
+- **`No credentials for the straion cli found`.** You are not logged in, or the CI job doesn’t get `STRAION_API_KEY`. Run `straion login`, or check the secret in your CI system.
+- **The CLI uses the wrong organization.**
+  - With a personal access token, run `straion switch` on your computer. In CI, set `STRAION_ORG_ID` to the organization’s ID or subdomain.
+  - An organization access token works only in the organization that issued it. The CLI ignores `STRAION_ORG_ID` for these tokens. Replace the `STRAION_API_KEY` secret with a token from the intended organization.
+- **You lost the token.** Straion can’t show it again. Create a new token and delete the old one.
+
+## Related
+
+- [Run Straion in CI](../guides/run-in-ci.md): validate and sync your rules in a pipeline.
+- [Manage members and roles](members-and-roles.md): make a member an admin.
+- [CLI reference](../reference/cli.md): every `straion` command and option.
 
 
 ---
@@ -2261,7 +3079,7 @@ rules/
 
 The `README.md` is what makes a folder a collection: its frontmatter declares the Straion `$schema` shown in the next section.
 
-A central source can also have a `bindings/` folder next to `rules/`. See [Rule bindings](../concepts/bindings.md) and the [Binding file reference](binding-file-format.md).
+A central source can also have a `bindings/` folder next to `rules/`. See [Bindings](../concepts/bindings.md) and [Binding file format](binding-file-format.md).
 
 ### Group collections in folders
 
@@ -2373,7 +3191,7 @@ Every rule file and every collection `README.md` needs a `provenance` block. The
 
 ## Things to get right
 
-- **The rule statement is the text before the `## Examples` heading.** Start it with `MUST`, `MUST NOT`, or `SHOULD`. See [Best practices](../guides/write-a-good-rule.md) for how to phrase strong rules.
+- **The rule statement is the text before the `## Examples` heading.** Start it with `MUST`, `MUST NOT`, or `SHOULD`. See [Write a good rule](../guides/write-a-good-rule.md) for how to phrase strong rules.
 - **Examples use fenced code blocks** tagged `kind=compliant` or `kind=violating`.
 - **Tags and languages** in `meta` help Straion match the rule to the right work. Keep them accurate.
 
@@ -2391,10 +3209,10 @@ Older files can still have an `id` in their frontmatter. Straion ignores it, and
 To check that your files are well-formed before opening a pull request, run:
 
 ```bash
-straion source repo sync --dry-run
+straion source repo validate
 ```
 
-It exits with a non-zero exit code and lists the violating files if anything is invalid, and uploads nothing. See [Connect a repository](../guides/connect-a-rule-source.md#step-3-sync-on-every-change) for how to run the same check automatically on every pull request.
+It exits with a non-zero exit code and lists the violating files if anything is invalid, and uploads nothing. See [Run Straion in CI](../guides/run-in-ci.md) for how to run the same check automatically on every pull request.
 
 
 ---
@@ -2405,7 +3223,9 @@ Source: https://straion.com/docs/reference/binding-file-format
 
 # Binding file format
 
-A central source keeps its bindings as YAML files next to its rules. This page is the reference for that layout and file format: what a binding file looks like, what each field accepts, and the things you need to get right when you edit one by hand. To learn what bindings do and how to set them up, see [Rule bindings](../concepts/bindings.md).
+Look up the on-disk layout and file format for rule binding files in a central source.
+
+A central source keeps its bindings as YAML files next to its rules. To learn what bindings do, see [Bindings](../concepts/bindings.md). To set them up, see [Apply rules to other repositories](../guides/apply-rules-to-other-repositories.md).
 
 ## Layout
 
@@ -2489,7 +3309,7 @@ The file gets a collection when one of these is true:
 | `own` | The repository itself, when it is not a central source. |
 | `direct` | A binding that lists the repository. |
 | `inherited` | A binding with `submodules: include` that lists a repository that contains this one as a submodule, at any depth. |
-| `all` | A binding with `repos: all`, a central collection that no binding lists, or a collection not from a repository. |
+| `all` | A binding with `repos: all`, or a central collection that no binding lists. |
 
 The levels only say why a collection applies. They don’t rank rules.
 
@@ -2781,7 +3601,7 @@ SCIM and SSO match users by **email address**. Make sure the email your IdP send
 
 ### Deprovisioned users still appear in User Management
 
-They’re deactivated, not deleted. Access is already revoked. The default member list hides them; enable the *show deactivated* toggle to see them.
+**User Management** shows deactivated members by default. After your identity provider finishes syncing, refresh the page and clear **Show deactivated members**. If the person still appears in the active list, check the provisioning logs in your identity provider for errors.
 
 ### Groups from my IdP aren’t showing up in Straion
 
@@ -3288,7 +4108,7 @@ and when. Your next audit gets an answer instead of a shrug.
 
 [Read how to catch violations before review](blog/rule-violations-code-review.md)
 
-   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b2b7070e162d5ad97606e51)
+   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -3437,7 +4257,7 @@ Catch mistakes before they cost tokens. Validate your AI's proposed approach aga
 
 Claude Code, Codex, GitHub Copilot & Grok Build ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2b7070e162d5ad97606e51) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2b7070e162d5ad97606e51) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2b7070e162d5ad97606e51) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2b7070e162d5ad97606e51)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2c03fb54a243b061b32009) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2c03fb54a243b061b32009) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2c03fb54a243b061b32009) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2c03fb54a243b061b32009)
 
 ### Rules Live in Your Git
 
@@ -3477,7 +4297,7 @@ Partners
 
 ## Shaping the future with our pilot partners
 
-[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b2b7070e162d5ad97606e51)](https://www.dynatrace.com/)
+[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b2c03fb54a243b061b32009)](https://www.dynatrace.com/)
 
 Ready to join?
 
@@ -3492,9 +4312,9 @@ Funding
 
 ## Supported & funded by
 
-[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2b7070e162d5ad97606e51)](https://marathon.vc/)
+[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2c03fb54a243b061b32009)](https://marathon.vc/)
 
-[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b2b7070e162d5ad97606e51)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b2b7070e162d5ad97606e51) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b2b7070e162d5ad97606e51)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b2b7070e162d5ad97606e51)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b2b7070e162d5ad97606e51)](https://daytona.io/startups?utm_source=straion.com)
+[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b2c03fb54a243b061b32009)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b2c03fb54a243b061b32009) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b2c03fb54a243b061b32009)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b2c03fb54a243b061b32009)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b2c03fb54a243b061b32009)](https://daytona.io/startups?utm_source=straion.com)
 
 ---
 
@@ -3505,7 +4325,7 @@ Funding
 
 Source: https://straion.com/about-us
 
-![A rural Austrian landscape with a town center and a well](https://straion.com/.netlify/images?url=_astro%2Fbackground-about-us.indCduUw.png&fm=png&w=1920&h=815&q=50&dpl=6b2b7070e162d5ad97606e51)    ![Stray wearing a dirndl](https://straion.com/.netlify/images?url=_astro%2Fstray-dirndl.DV3bECHy.png&fm=png&w=400&h=400&dpl=6b2b7070e162d5ad97606e51)    ![Stray wearing a Lederhosen](https://straion.com/.netlify/images?url=_astro%2Fstray-lederhosn.DofZh220.png&fm=png&w=400&h=400&dpl=6b2b7070e162d5ad97606e51)
+![A rural Austrian landscape with a town center and a well](https://straion.com/.netlify/images?url=_astro%2Fbackground-about-us.indCduUw.png&fm=png&w=1920&h=815&q=50&dpl=6b2c03fb54a243b061b32009)    ![Stray wearing a dirndl](https://straion.com/.netlify/images?url=_astro%2Fstray-dirndl.DV3bECHy.png&fm=png&w=400&h=400&dpl=6b2c03fb54a243b061b32009)    ![Stray wearing a Lederhosen](https://straion.com/.netlify/images?url=_astro%2Fstray-lederhosn.DofZh220.png&fm=png&w=400&h=400&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -3547,19 +4367,19 @@ platforms.
 Our backgrounds span Elastic, Dynatrace, Netlify, and other companies where we learned what
 it takes to build tools that engineering teams actually love using.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Lukas Holzer CEO
 
 Previously at Netlify, where he designed and operated the build system handling millions of deploys. Built AI-powered diagnostics to help customers understand and fix failed builds faster. Deep experience in infrastructure, developer tools, and platform engineering.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Katrin Freihofner CPO
 
 Previously at Elastic and Dynatrace. Led the development of AI-driven observability workflows and managed international teams at Elastic. Sharp eye for user experience with a passion for turning complex ideas into clean, intuitive interfaces.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Fabian Friedl CTO
 
@@ -3596,11 +4416,11 @@ November 18, 2026
 
 Straion now works with Codex. Your rules, Automode, and the audit trail work the same as in Claude Code, Grok Build, and GitHub Copilot. Run straion setup and pick Codex.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl
 
-![Straion Now Supports Codex](https://straion.com/.netlify/images?url=_astro%2F2026-11-18-header-codex-support.Btj3Qg2e.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/straion-now-supports-codex.md)
+![Straion Now Supports Codex](https://straion.com/.netlify/images?url=_astro%2F2026-11-18-header-codex-support.Btj3Qg2e.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/straion-now-supports-codex.md)
 
 ---
 
@@ -3616,11 +4436,11 @@ November 25, 2026
 
 Straion already gets your rules to every agent in your organization. Rule bindings let you decide, as code, which repositories each rule reaches. Every change goes through a pull request.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl
 
-![Control Where Your Rules Land](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/straion-rule-bindings.md)
+![Control Where Your Rules Land](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/straion-rule-bindings.md)
 
 [AI Coding Agents
 
@@ -3630,11 +4450,11 @@ October 12, 2026
 
 straion-trail is a Claude Code mod that shows what Straion corrected while the agent works, and tells you when it waits for your approval.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl
 
-![See the Straion Audit Trail Live in Claude Code](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-header-audit-trail-claude-code.DjPppWja.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/audit-trail-in-claude-code.md)
+![See the Straion Audit Trail Live in Claude Code](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-header-audit-trail-claude-code.DjPppWja.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/audit-trail-in-claude-code.md)
 
 [AI Coding Agents
 
@@ -3644,13 +4464,13 @@ October 12, 2026
 
 With Automode, your coding agent looks up your Straion rules in every session, without anyone calling a skill. If it skips that step, Straion sends it back.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Lukas Holzer, Fabian Friedl
 
-![Automode: Straion Now Runs in Every Session](https://straion.com/.netlify/images?url=_astro%2F2026-10-05-header-automode.CMf2FbaV.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/straion-automode.md)
+![Automode: Straion Now Runs in Every Session](https://straion.com/.netlify/images?url=_astro%2F2026-10-05-header-automode.CMf2FbaV.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/straion-automode.md)
 
 [AI Coding Agents
 
@@ -3660,13 +4480,13 @@ August 12, 2026
 
 Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl, Katrin Freihofner
 
-![You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/.netlify/images?url=_astro%2F2026-08-12-header-rule-violations-code-review.YRbfDmTa.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/rule-violations-code-review.md)
+![You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/.netlify/images?url=_astro%2F2026-08-12-header-rule-violations-code-review.YRbfDmTa.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/rule-violations-code-review.md)
 
 [AI Coding Agents
 
@@ -3676,11 +4496,11 @@ July 30, 2026
 
 Straion rules can now be managed in Git: versioning, pull request reviews, and full history. Available on the enterprise plan and in the free trial.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl
 
-![Straion Rules Now Live in Git](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/straion-rules-now-live-in-git.md)
+![Straion Rules Now Live in Git](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/straion-rules-now-live-in-git.md)
 
 [AI Coding Agents
 
@@ -3690,11 +4510,11 @@ June 2, 2026
 
 A developer filed GitHub issue #14467 on claude-code describing exactly the problem Straion solves. We built it. Here is the full story.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Katrin Freihofner
 
-![Developers Asked Anthropic to Build This. We Did.](https://straion.com/.netlify/images?url=_astro%2F2026-05-27-header-developers-asked-anthropic.OHX96VgI.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/developers-asked-anthropic-to-build-this.md)
+![Developers Asked Anthropic to Build This. We Did.](https://straion.com/.netlify/images?url=_astro%2F2026-05-27-header-developers-asked-anthropic.OHX96VgI.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/developers-asked-anthropic-to-build-this.md)
 
 [AI Coding Agents
 
@@ -3704,11 +4524,11 @@ May 19, 2026
 
 Building your own AI coding governance layer sounds like a config project. It isn't. Here is what it actually takes, and when buying is the smarter call.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Katrin Freihofner
 
-![The Real Cost of Building AI Coding Governance](https://straion.com/.netlify/images?url=_astro%2F2026-05-19-header-build-vs-buy.BqAErlN0.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/build-vs-buy-ai-coding-governance.md)
+![The Real Cost of Building AI Coding Governance](https://straion.com/.netlify/images?url=_astro%2F2026-05-19-header-build-vs-buy.BqAErlN0.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/build-vs-buy-ai-coding-governance.md)
 
 [AI Coding Agents
 
@@ -3718,11 +4538,11 @@ March 26, 2026
 
 When Claude Code runs with Straion, rule adherence climbs into the 90%+ range. See how the automated context layer keeps AI code on your standards.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Katrin Freihofner
 
-![90% Rule Adherence](https://straion.com/.netlify/images?url=_astro%2F2026-03-24-header-benchmark.CM2ydGw3.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/90-percent-rule-adherence-straion-coding-agents.md)
+![90% Rule Adherence](https://straion.com/.netlify/images?url=_astro%2F2026-03-24-header-benchmark.CM2ydGw3.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/90-percent-rule-adherence-straion-coding-agents.md)
 
 [AI Coding Agents
 
@@ -3733,11 +4553,11 @@ Updated May 21, 2026
 
 Sourcegraph data from 1,281 agent runs confirms the research: more context degrades AI coding performance. Why less context wins, and what it means for tools.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Lukas Holzer
 
-![1M Tokens Won't Save Your Engineering Standards](https://straion.com/.netlify/images?url=_astro%2F2026-03-17-header-context-window.DCFHTSaQ.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/1m-tokens-wont-save-your-engineering-standards.md)
+![1M Tokens Won't Save Your Engineering Standards](https://straion.com/.netlify/images?url=_astro%2F2026-03-17-header-context-window.DCFHTSaQ.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/1m-tokens-wont-save-your-engineering-standards.md)
 
 [AI Coding Agents
 
@@ -3747,11 +4567,11 @@ March 3, 2026
 
 ETH Zurich research: LLM-generated AGENTS.md and CLAUDE.md files cut resolve rates and raise cost. The fix is delivering only the rules that matter, per task.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Fabian Friedl
 
-![Your AGENTS.md is costing more than you think](https://straion.com/.netlify/images?url=_astro%2Fsection-off-track.ClNnPII9.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/delete-your-claude-md-science-says-so.md)
+![Your AGENTS.md is costing more than you think](https://straion.com/.netlify/images?url=_astro%2Fsection-off-track.ClNnPII9.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/delete-your-claude-md-science-says-so.md)
 
 [News & Announcements
 
@@ -3761,15 +4581,15 @@ February 24, 2026
 
 Straion announces its €1.1M seed round led by Marathon VC and outlines why autonomous engineering needs a rules layer to prevent AI coding drift.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009)
 
  Lukas Holzer, Katrin Freihofner, Fabian Friedl
 
-![We raised €1.1M to fix AI coding drift](https://straion.com/.netlify/images?url=_astro%2F2026-02-24-header-seed-round-announcement.j5RTFg-V.jpg&fm=jpg&w=1920&h=815&dpl=6b2b7070e162d5ad97606e51)](blog/we-raised-1-1m-to-fix-ai-coding-drift.md)
+![We raised €1.1M to fix AI coding drift](https://straion.com/.netlify/images?url=_astro%2F2026-02-24-header-seed-round-announcement.j5RTFg-V.jpg&fm=jpg&w=1920&h=815&dpl=6b2c03fb54a243b061b32009)](blog/we-raised-1-1m-to-fix-ai-coding-drift.md)
 
 ## Get started in under 5 minutes, stay on track as you scale
 
@@ -4134,7 +4954,7 @@ Sourcegraph. (2026). *CodeScaleBench: Testing coding agents on large codebases a
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Lukas Holzer
 
@@ -4321,7 +5141,7 @@ If you want to explore Straion in your organization, reach out via [Discord](htt
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Katrin Freihofner
 
@@ -4374,7 +5194,7 @@ straion config audit.mode trail
 
 Now run `/straion-trail` in Claude Code. A pane titled “Straion” opens. As long as nothing has happened it shows “Straion is watching”.
 
-   ![A Claude Code terminal session. The /straion-trail command prints 'Straion pane opened.' and below it a bordered pane reads 'Straion is watching' and 'Corrections show up here'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&fm=png&w=2938&h=287&dpl=6b2b7070e162d5ad97606e51)  
+   ![A Claude Code terminal session. The /straion-trail command prints 'Straion pane opened.' and below it a bordered pane reads 'Straion is watching' and 'Corrections show up here'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&fm=png&w=2938&h=287&dpl=6b2c03fb54a243b061b32009)  
 
 The empty pane in the terminal, before Straion has caught anything.
 
@@ -4382,7 +5202,7 @@ The empty pane in the terminal, before Straion has caught anything.
 
 One of the sessions we ran it on: Claude Code upgrading cppcheck in opendbc and fixing the MISRA 10.3 findings, which are integers that get assigned to bools. Straion found 4 rules for the task, and the pane shows “Straion kept everything on track” and “4 rules checked”.
 
-   ![The Claude Code desktop app in light mode. The agent summarizes a cppcheck upgrade and MISRA fix in opendbc. On the right, the Straion pane shows the Straion signet, 'Straion kept everything on track' and '4 rules checked', followed by an expanded list of four compliant rules, among them 'MUST NOT use magic values in code'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&fm=png&w=2000&h=1249&dpl=6b2b7070e162d5ad97606e51)  
+   ![The Claude Code desktop app in light mode. The agent summarizes a cppcheck upgrade and MISRA fix in opendbc. On the right, the Straion pane shows the Straion signet, 'Straion kept everything on track' and '4 rules checked', followed by an expanded list of four compliant rules, among them 'MUST NOT use magic values in code'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&fm=png&w=2000&h=1249&dpl=6b2c03fb54a243b061b32009)  
 
 A session in opendbc. We expanded the compliant rules for the screenshot. Normally they are folded away.
 
@@ -4440,7 +5260,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -4559,7 +5379,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Katrin Freihofner
 
@@ -4678,7 +5498,7 @@ Gloaguen, T., Mündler, N., Müller, M., Raychev, V., & Vechev, M. (2026). *Eval
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -4802,7 +5622,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Katrin Freihofner
 
@@ -4939,11 +5759,11 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Katrin Freihofner
 
@@ -5093,11 +5913,11 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Lukas Holzer
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -5190,7 +6010,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -5279,7 +6099,7 @@ Bindings build on [rules in Git](straion-rules-now-live-in-git.md). If your rule
 3. Protect the rules branch and require a review.
 4. Add your first binding as `bindings/<name>.yaml` and open a pull request.
 
-The [rule bindings docs](../docs/concepts/bindings.md) walk you through each step and have more examples. The [binding file reference](../docs/reference/binding-file-format.md) lists every field.
+The [guide to applying rules to other repositories](../docs/guides/apply-rules-to-other-repositories.md) walks you through each step and has more examples. The [binding file reference](../docs/reference/binding-file-format.md) lists every field.
 
 Don’t need any of this? If your rules apply everywhere, or each repository only needs its own, you’re set. Bindings are for everything in between.
 
@@ -5306,7 +6126,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -5345,7 +6165,7 @@ Today we’re closing that gap. Straion rules can now be fully managed in Git, i
 
 You write, review, and ship rules the same way you write, review, and ship code. It meets your engineers where they already are, in the workflow they use every day.
 
-   ![A Git repository browser showing a dedicated straion/rules/v1 branch with a rules folder containing rule collections and a CI config file.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-rule-repo-overview.q-R5wwF0.png&fm=png&w=3025&h=1659&dpl=6b2b7070e162d5ad97606e51)  
+   ![A Git repository browser showing a dedicated straion/rules/v1 branch with a rules folder containing rule collections and a CI config file.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-rule-repo-overview.q-R5wwF0.png&fm=png&w=3025&h=1659&dpl=6b2c03fb54a243b061b32009)  
 
 Rules live on a dedicated branch as plain files. Each folder is a collection, grouping rules, versioned and reviewed like any other part of your repo.
 
@@ -5371,7 +6191,7 @@ You get your git workflows, versioning and permissions without losing the thing 
 
 **Auto-sync.** Your latest commit syncs to Straion automatically through GitHub Actions, GitLab CI, or your existing CI pipeline. There’s no manual publish step, no “did someone push the update?”. Merge your rule updates and it’s enforced on every new run.
 
-   ![A CI pipeline run that passed, showing a single straion-rules-sync job triggered by a commit that adds a new rule.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-ci-sync-pipeline.1FK491qZ.png&fm=png&w=3023&h=1657&dpl=6b2b7070e162d5ad97606e51)  
+   ![A CI pipeline run that passed, showing a single straion-rules-sync job triggered by a commit that adds a new rule.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-ci-sync-pipeline.1FK491qZ.png&fm=png&w=3023&h=1657&dpl=6b2c03fb54a243b061b32009)  
 
 Every commit triggers a straion-rules-sync job in your existing CI. Merge a rule change, and it reaches every developer's agent automatically.
 
@@ -5424,7 +6244,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -5466,7 +6286,7 @@ Because organizational context is missing.
 
 Today, we’re announcing that **Straion raised a €1.1M seed round led by [Marathon Venture Capital](https://marathon.vc/)** to solve this problem.
 
-![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2b7070e162d5ad97606e51)
+![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b2c03fb54a243b061b32009)
 
 ## The problem we’re building for
 
@@ -5534,15 +6354,15 @@ If you lead an engineering team and want to stop AI drift before review, we’d 
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Lukas Holzer
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Katrin Freihofner
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 Written by Fabian Friedl
 
@@ -5555,7 +6375,7 @@ Written by Fabian Friedl
 
 Source: https://straion.com/career
 
-![A guild hall with a large board and wanted job signs](https://straion.com/.netlify/images?url=_astro%2Fhero-career.BAcofhAk.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2b7070e162d5ad97606e51)
+![A guild hall with a large board and wanted job signs](https://straion.com/.netlify/images?url=_astro%2Fhero-career.BAcofhAk.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -5564,7 +6384,7 @@ Source: https://straion.com/career
 We're supercharging software development in an AI-driven world. Join our team dedicated to
 transforming how teams design, implement and ship software.
 
-  ![A squirrel (stray) coding on a computer](https://straion.com/.netlify/images?url=_astro%2Fstray-coding.D42U85qQ.png&fm=png&w=400&h=400&q=50&dpl=6b2b7070e162d5ad97606e51)
+  ![A squirrel (stray) coding on a computer](https://straion.com/.netlify/images?url=_astro%2Fstray-coding.D42U85qQ.png&fm=png&w=400&h=400&q=50&dpl=6b2c03fb54a243b061b32009)
 
 The team 
 
@@ -5578,19 +6398,19 @@ You can be part of our journey to reshape the future of software development.
 
 ### Meet The Founder Team
 
-![Lukas](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Lukas](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Lukas
 
 Lukas is a builder at heart, with a hacker's mindset and a deep love for clean, scalable code
 
-![Katrin](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Katrin](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Katrin
 
 Katrin brings a sharp eye for user experience and a passion for product management to the team, honed through her work at tech powerhouses Dynatrace and Elastic
 
-![Fabian](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2b7070e162d5ad97606e51) 
+![Fabian](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b2c03fb54a243b061b32009) 
 
 ### Fabian
 
@@ -5620,7 +6440,7 @@ underrepresented group in tech.
 
 Source: https://straion.com/faqs
 
-![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2b7070e162d5ad97606e51)
+![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -5939,7 +6759,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 Source: https://straion.com/press
 
-![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2b7070e162d5ad97606e51)
+![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -5955,7 +6775,7 @@ range of sizes.
 For interview opportunities or to schedule a product demonstration, please contact
 [team@straion.com](mailto:team@straion.com).
 
-[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b2b7070e162d5ad97606e51) 
+[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b2c03fb54a243b061b32009) 
 
 From left to right: Fabian Friedl, Lukas Holzer, Katrin Freihofner
 
@@ -6124,7 +6944,7 @@ Lukas Holzer
 
 Source: https://straion.com/pricing
 
-![Pixel-art racetrack landscape](https://straion.com/.netlify/images?url=_astro%2Flandscape-background.i5mei75N.png&fm=png&w=1920&h=815&q=50&dpl=6b2b7070e162d5ad97606e51)    ![Stray the squirrel jumping through a trail of coins](https://straion.com/.netlify/images?url=_astro%2Fstray-jumping-coins.C6g75xZp.png&fm=png&w=900&h=382&dpl=6b2b7070e162d5ad97606e51)
+![Pixel-art racetrack landscape](https://straion.com/.netlify/images?url=_astro%2Flandscape-background.i5mei75N.png&fm=png&w=1920&h=815&q=50&dpl=6b2c03fb54a243b061b32009)    ![Stray the squirrel jumping through a trail of coins](https://straion.com/.netlify/images?url=_astro%2Fstray-jumping-coins.C6g75xZp.png&fm=png&w=900&h=382&dpl=6b2c03fb54a243b061b32009)
 
 ---
 
@@ -6219,7 +7039,7 @@ Claude Code, Codex, Grok Build, or GitHub Copilot.
 
 Works with
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2b7070e162d5ad97606e51) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2b7070e162d5ad97606e51) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2b7070e162d5ad97606e51) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2b7070e162d5ad97606e51)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2c03fb54a243b061b32009) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2c03fb54a243b061b32009) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2c03fb54a243b061b32009) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2c03fb54a243b061b32009)
 
 straion governance check
 
@@ -6738,7 +7558,7 @@ No credit card required.
 
 Source: https://straion.com/product/feedback-on-requirements
 
-![An image of a female in a business context.](https://straion.com/.netlify/images?url=_astro%2Fwoman-2.CYrnn16P.png&fm=png&w=433&h=600&dpl=6b2b7070e162d5ad97606e51) 
+![An image of a female in a business context.](https://straion.com/.netlify/images?url=_astro%2Fwoman-2.CYrnn16P.png&fm=png&w=433&h=600&dpl=6b2c03fb54a243b061b32009) 
 
 # Transform vague ideas into actionable requirements
 
@@ -7787,7 +8607,7 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build. Your source code never leaves the developer's machine.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2b7070e162d5ad97606e51) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2b7070e162d5ad97606e51) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2b7070e162d5ad97606e51) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2b7070e162d5ad97606e51)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b2c03fb54a243b061b32009) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b2c03fb54a243b061b32009) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b2c03fb54a243b061b32009) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b2c03fb54a243b061b32009)
 
 Same prompt, two outcomes 
 

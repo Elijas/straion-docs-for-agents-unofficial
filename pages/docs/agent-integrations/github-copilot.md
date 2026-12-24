@@ -3,7 +3,7 @@ title: "Enforce your rules in GitHub Copilot"
 source: https://straion.com/docs/agent-integrations/github-copilot
 description: "Set up Straion in GitHub Copilot so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them."
 section: "Agent integrations"
-order: 17
+order: 22
 prev: codex.md
 next: grok-build.md
 ---

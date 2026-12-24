@@ -3,7 +3,7 @@ title: "Rule file format"
 source: https://straion.com/docs/reference/rule-file-format
 description: "The on-disk layout and file format for rules stored in a connected git repository."
 section: "Reference"
-order: 23
+order: 30
 prev: cli.md
 next: binding-file-format.md
 ---
@@ -31,7 +31,7 @@ rules/
 
 The `README.md` is what makes a folder a collection: its frontmatter declares the Straion `$schema` shown in the next section.
 
-A central source can also have a `bindings/` folder next to `rules/`. See [Rule bindings](../concepts/bindings.md) and the [Binding file reference](binding-file-format.md).
+A central source can also have a `bindings/` folder next to `rules/`. See [Bindings](../concepts/bindings.md) and [Binding file format](binding-file-format.md).
 
 ### Group collections in folders
 
@@ -143,7 +143,7 @@ Every rule file and every collection `README.md` needs a `provenance` block. The
 
 ## Things to get right
 
-- **The rule statement is the text before the `## Examples` heading.** Start it with `MUST`, `MUST NOT`, or `SHOULD`. See [Best practices](../guides/write-a-good-rule.md) for how to phrase strong rules.
+- **The rule statement is the text before the `## Examples` heading.** Start it with `MUST`, `MUST NOT`, or `SHOULD`. See [Write a good rule](../guides/write-a-good-rule.md) for how to phrase strong rules.
 - **Examples use fenced code blocks** tagged `kind=compliant` or `kind=violating`.
 - **Tags and languages** in `meta` help Straion match the rule to the right work. Keep them accurate.
 
@@ -161,7 +161,7 @@ Older files can still have an `id` in their frontmatter. Straion ignores it, and
 To check that your files are well-formed before opening a pull request, run:
 
 ```bash
-straion source repo sync --dry-run
+straion source repo validate
 ```
 
-It exits with a non-zero exit code and lists the violating files if anything is invalid, and uploads nothing. See [Connect a repository](../guides/connect-a-rule-source.md#step-3-sync-on-every-change) for how to run the same check automatically on every pull request.
+It exits with a non-zero exit code and lists the violating files if anything is invalid, and uploads nothing. See [Run Straion in CI](../guides/run-in-ci.md) for how to run the same check automatically on every pull request.

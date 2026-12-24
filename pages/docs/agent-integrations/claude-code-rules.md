@@ -3,8 +3,8 @@ title: "Enforce your rules in Claude Code"
 source: https://straion.com/docs/agent-integrations/claude-code-rules
 description: "Set up Straion in Claude Code so the agent gets the rules for each task and can't finish until it has checked its work against them."
 section: "Agent integrations"
-order: 14
-prev: ../guides/read-the-audit-report.md
+order: 19
+prev: ../guides/run-in-ci.md
 next: claude-code-live-pane.md
 ---
 

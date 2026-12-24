@@ -1,7 +1,7 @@
 ---
 title: "Get started with Straion"
 source: https://straion.com/docs/get-started/quickstart
-description: "A step by step guide to set up Straion: import your rules, install the CLI, and connect your first AI coding agent in under five minutes."
+description: "Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes."
 section: "Get started"
 order: 2
 prev: ../../docs.md
@@ -10,8 +10,9 @@ next: import-rules.md
 
 # Get started with Straion
 
+Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes.
+
 Straion keeps your coding agents aligned with your engineering standards.
-To get set up, follow the steps below to create an account, install the CLI, and import your rules.
 
 ## Prerequisites
 
@@ -64,11 +65,11 @@ The CLI configures your agent during setup. See the [agent setup guide](../resou
 
 ## 3. Import rules
 
-Setup offers to import your existing standards: security requirements, architecture patterns or coding guidelines. You choose where those rules live.
+Setup offers to import your existing standards from files such as `AGENTS.md` and `CLAUDE.md`. Choose **Connect repository and import**.
 
-**Rules as code in git.** Connect a repository and your rules live on a branch in your own repo, reviewed through pull requests. Connected rules become read-only in the Straion app, because git is the source of truth. See the [Connect a repository](../guides/connect-a-rule-source.md) guide.
+Your rules then live as files on a branch in your own repository, and you review each change in a pull request. They are read-only in the Straion app, because git is the source of truth.
 
-**Rules in the Straion app.** Upload a file or paste text on your Rules page. Rules imported this way stay editable in the app. See the [Import rules](import-rules.md) guide for how the import flow works.
+See [Import AGENTS.md, CLAUDE.md and Grok Build rules](import-rules.md) for each step of the import, and [Connect a rule source](../guides/connect-a-rule-source.md) to start without existing files.
 
 ## 4. Start using Straion
 
