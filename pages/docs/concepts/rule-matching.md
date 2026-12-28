@@ -14,7 +14,7 @@ Rule matching is how Straion picks the rules that apply to a task, so the coding
 
 An agent follows a short list of relevant [rules](rules-and-collections.md) better than a long file with every rule in it. Rule matching makes that list for each task.
 
-![Rule matching in four steps. First, the agent describes the task with a title, a description and the files. Then Straion filters by repository and keeps the collections that apply there. Next, it filters by language and drops rules for other languages. Last, it compares by meaning and keeps the rules that the task has to follow. The agent gets the matched rules](https://straion.com/.netlify/images?url=_astro%2F01-how-rules-are-matched.Ce9-JTDx.png&w=2400&h=620&dpl=6b2c03fb54a243b061b32009)
+![Rule matching in four steps. First, the agent describes the task with a title, a description and the files. Then Straion filters by repository and keeps the collections that apply there. Next, it filters by language and drops rules for other languages. Last, it compares by meaning and keeps the rules that the task has to follow. The agent gets the matched rules](https://straion.com/.netlify/images?url=_astro%2F01-how-rules-are-matched.Ce9-JTDx.png&w=2400&h=620&dpl=6b32613360281ffb4661481d)
 
 ## The agent describes the task
 
