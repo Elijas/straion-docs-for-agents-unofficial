@@ -19,8 +19,8 @@ Audit trail
 
 ## You shouldn't be finding violations in code review.
 
-Your agent can't finish its turn while a rule is unresolved. It fixes the violation, or a
-named reviewer approves the deviation.
+If the agent stops with a rule open, Straion sends it back. The agent fixes the violation,
+or a developer approves the exception.
 
 Waiting for approval
  src/net/frame_pool.c:118
@@ -103,9 +103,9 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 ### The agents your developers already use
 
-Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build. Your source code never leaves the developer's machine.
+Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build, so nobody has to switch tools. Install the CLI and add the skill. The CLI runs locally and doesn't send your code files to Straion.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b32613360281ffb4661481d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b32613360281ffb4661481d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b32613360281ffb4661481d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b32613360281ffb4661481d)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b339f0975c248ab4b8e5c6d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b339f0975c248ab4b8e5c6d)
 
 Same prompt, two outcomes 
 
@@ -219,14 +219,14 @@ the ones that do arrive with a decision record attached.
 
 Getting started 
 
-## Up and running in 10 minutes
+## Up and running in 5 minutes
 
 No change to your build, your analyzer or your review process. Straion sits between the
 developer and the agent, and nowhere else.
 
 1. ### Install the CLI
 
-   One global install, then connect it to the agent your team already uses: Claude Code, Codex, GitHub Copilot or Grok Build. Your source code stays on the developer machine.
+   Your team keeps the agent it already uses: Claude Code, Codex, GitHub Copilot or Grok Build. Install the CLI globally, then connect it. The CLI doesn't send your code files to Straion.
 2. ### Start from the rule pack
 
    Load the MISRA-aligned pack for C:2012 and C++:2023, then add your project standard, your deviation permits and your architecture rules on top. Every statement is editable.
@@ -235,7 +235,7 @@ developer and the agent, and nowhere else.
    Straion selects the relevant rules from the task and hands them to the agent before it plans. Not the whole standard. The part that matters for this change.
 4. ### Deviations get resolved or recorded
 
-   The agent cannot close the task with an open violation. It fixes the code, or a named reviewer approves a deviation and the reason goes on the record.
+   If the agent stops with a rule open, Straion sends it back. The agent fixes the code, or a developer approves the deviation, and the audit trail records why.
 
 Objections
 
@@ -249,7 +249,7 @@ Keep them. They are your gate and Straion is not trying to be one. Static analys
 
 ### "We cannot let an AI agent near safety-critical code."
 
-That is the reason Straion exists. Today the agent works from whatever context it happens to have and nobody can reconstruct why it made a call. With Straion the applicable rules are in front of it before it plans, it cannot silently deviate, and every exception has a named approver and a timestamp. That is what makes agent-written code reviewable and defensible.
+You can show how each applicable rule was handled. The agent gets the rules before it plans, and the audit trail records a verdict for each one and who approved each exception. The agent grades its own work, so your analyzer and your code review stay in place.
 
 ### "Is Straion certified or qualified?"
 
@@ -268,9 +268,9 @@ Trust
 Suppliers in automotive, defense and medical devices get asked where the data goes before
 anyone gets asked what the tool does. Here is the short version.
 
-## Your code never leaves the machine
+## Straion doesn't receive your code files
 
-Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and file contents are never sent. Straion sees paths, tags and the task description your agent wrote.
+The CLI runs locally and reads files and Git information there. It never adds file contents to a request, and Straion never clones your repository. Straion receives the agent's task description and tags, the programming languages, the repository URL and the branch name. The agent may quote a few lines of code in the task description.
 
 ## EU hosted, EU based models
 
@@ -286,7 +286,7 @@ Your rules, your task context and your usage are never used to train models. Not
 
 [Read the full security page](../security.md)
 
-## Set it up in under 5 minutes
+## Set it up in 5 minutes
 
 Your MISRA rule pack and your internal coding standards in every developer's agent before it
 writes a line of code.

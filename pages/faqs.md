@@ -4,7 +4,7 @@ source: https://straion.com/faqs
 description: "Answers to the most common questions about Straion, setup, security, and AI coding guidance."
 ---
 
-![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)
+![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -50,7 +50,7 @@ Straion validates the agent's plan against your rules before any code is written
 
   Does Straion help reduce token costs?  
 
-Yes. Because rule files load all of your rules into context on every task, token spend climbs as agent usage scales. Straion selects only the rules relevant to each task, so less irrelevant context is loaded and you pay for fewer wasted tokens.
+Not necessarily. Straion loads only the rules that are relevant to each task, so less irrelevant context is loaded than with rule files that load everything. How many tokens you use also depends on the task. In our own benchmark, total token usage was higher with Straion. You get two things for the extra tokens. First, the agent followed the guidelines more closely: from 5% with a CLAUDE.md to 90% with Straion on one codebase, and from 75% to 85% on the other. Second, on the Enterprise plan and in the free trial, you get an audit trail for each session. It shows which rules applied, what the agent decided on each one, and which rules are still undecided.
 
   How long does setup take?  
 
@@ -112,13 +112,13 @@ Yes. Straion stores your rules as plain files on a dedicated branch in your own 
 
 Yes. Straion is designed for teams with strict requirements, including SSO/SAML, organization-scoped access, and managing rules, permissions, and versioning in your own Git system such as GitHub, GitLab, or Bitbucket.
 
-  Does Straion read or store our source code?  
+  Does Straion transfer or store our source code?  
 
-No. Straion never reads your repository, never clones it, and never stores your code files. The CLI runs locally on the developer machine and syncs rules, not code. What travels to Straion is the task context your agent describes: a title, a task description, a summary, file paths, tags, and keywords. That context is used to select the matching rules and is then returned to the agent.
+Straion doesn't transfer or store your code files, and it never clones your repository. The CLI runs on the developer's machine. It reads files and Git information there, but it doesn't send file contents to Straion. Straion receives the agent's description of the task: a title, a task description, a summary, tags and keywords. The agent may quote a few lines of code in it. The CLI adds the programming languages it works out from your file paths, the repository URL and the branch name. It doesn't send the paths themselves. Straion uses this information to select the matching rules and returns them to the agent.
 
   Can the task context sent by the CLI contain code snippets?  
 
-It can. Your AI agent writes the task description, so if it quotes a few lines of code in the description, those lines are part of the request. Straion never opens your files to add code itself, and full files are never transmitted. If you want to see exactly what leaves the machine, run the CLI with verbose output and inspect the arguments of every find-rules call.
+It can. The agent writes the task description, so if it quotes a few lines of code there, those lines are part of the request. The CLI never adds code from your files.
 
   Do you train models on our data?  
 

@@ -1,7 +1,7 @@
 ---
 title: "You Shouldn't Be Finding Rule Violations in Code Review"
 source: https://straion.com/blog/rule-violations-code-review
-description: "Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve."
+description: "Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve."
 ---
 
 [← Back to blog](../blog.md "Back to blog")
@@ -14,9 +14,9 @@ AI Coding Agents  Engineering Leadership  Claude Code  Straion  Product
 
 ## TLDR;
 
-Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 
-Your agent knows your rules. It just doesn’t have to follow them. Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+Your agent knows your rules. It just doesn’t have to follow them. Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 
 ## You can’t tell whether the agent followed your rules
 
@@ -30,9 +30,9 @@ Maybe that’s true. You have no way to tell, so you check. This is how a senior
 
 An agent that breaks a rule today produces, at most, a line of text. The turn ends, the diff is ready, and the violation is now yours to catch.
 
-With Straion, the agent can’t finish its turn while a rule is unresolved. Every rule Straion matched needs a decision, and there are exactly three: **fix** it, **accept** the violation, or say the rule is **not applicable** here. Fix is silent, the agent gets on with it, and can’t stop until the fix lands. The other two are yours.
+With Straion, an agent that stops while a rule is still open is sent back with the list of open rules. Every rule Straion matched needs a decision, and there are exactly three: **fix** it, **accept** the violation, or say the rule is **not applicable** here. Fix is silent, the agent gets on with it, and the rule stays open until the fix lands. The other two are yours.
 
-This changes what you review. By the time a PR reaches you, its rule violations have already been fixed or accepted, so you can spend the review on design and intent.
+This changes what you review. By the time a PR reaches you, the audit trail shows which violations were fixed or accepted and which rules are still undecided, so you can spend the review on design and intent.
 
 ## Nothing ships broken unless you approve it
 
@@ -71,13 +71,11 @@ The agent still judges whether a rule was met. If it evaluates a rule and calls 
 
 What you get is narrower, and more useful than a vague claim of correctness:
 
-> **Every rule that applied got a decision, and every violation that shipped was accepted by a person.**
+> **Every rule that Straion returned is in the trail, with its decision or marked as undecided. For every exception, the trail shows whether a person was asked.**
 
-## Early access
+## Get started
 
-We’re opening this to a small number of teams before it goes public. You’re a good fit if you already have written coding standards, and have struggled with pointing out the same violations week by week.
-
-## Request early access
+The audit trail is part of the Enterprise plan and can be tested as part of a free trial. The docs explain [how the audit trail works](../docs/concepts/audit-trail.md) and [how to read the audit report](../docs/guides/read-the-audit-report.md).
 
 ---
 
@@ -91,7 +89,7 @@ One deliberate exception: if you accept a violation and the agent later rewrites
 
 ### Can I get out of it when I’m in a hurry?
 
-Yes, and that’s a requirement rather than a gap. Accepting a violation with a reason resolves any rule, and you can always just interrupt the agent. The agent can’t end a turn with rules left open; you always can, and the trail records that the session ended that way. You’re never blocked.
+Yes, and that’s a requirement rather than a gap. Accepting a violation with a reason resolves any rule, and you can always just interrupt the agent. If the agent stops with rules left open, Straion sends it back. You can end the turn yourself at any time, and the trail records that the session ended that way. You’re never blocked.
 
 ### Which coding agents does this work with?
 
@@ -128,11 +126,11 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 

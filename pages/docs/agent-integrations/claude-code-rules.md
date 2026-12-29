@@ -1,7 +1,7 @@
 ---
 title: "Enforce your rules in Claude Code"
 source: https://straion.com/docs/agent-integrations/claude-code-rules
-description: "Set up Straion in Claude Code so the agent gets the rules for each task and can't finish until it has checked its work against them."
+description: "Set up Straion in Claude Code so the agent gets the rules for each task, and Straion sends it back if it stops while a rule is still open."
 section: "Agent integrations"
 order: 19
 prev: ../guides/run-in-ci.md
@@ -10,7 +10,7 @@ next: claude-code-live-pane.md
 
 # Enforce your rules in Claude Code
 
-Set up Straion in Claude Code so the agent gets the rules for each task and can’t finish until it has checked its work against them.
+Set up Straion in Claude Code so the agent gets the rules for each task, and Straion sends it back if it stops while a rule is still open.
 
 Claude Code reads `CLAUDE.md`, `AGENTS.md` and the files in `.claude/rules/` as context. It can still miss or ignore an instruction in them. Straion gives Claude Code only the [rules](../concepts/rules-and-collections.md) that apply to the task, and asks for a verdict on each one.
 
@@ -60,7 +60,7 @@ Claude Code reads `CLAUDE.md`, `AGENTS.md` and the files in `.claude/rules/` as 
 | Part | What it does |
 | --- | --- |
 | Skills | `/straion-implement` builds a feature with your rules. `/straion-check-compliance` checks a spec, a plan or code. `/straion-import-rules` imports your instruction files. `/straion-config` changes Straion settings. |
-| Hooks | Run when a session starts, around file edits and shell commands, and at the end of a turn. By default, they hold the turn while a rule has no verdict. |
+| Hooks | Run when a session starts, around file edits and shell commands, and at the end of a turn. By default, they send the agent back if it stops while a rule has no verdict. |
 | MCP server | The Model Context Protocol (MCP) server that Claude Code uses to record verdicts in the [audit trail](../concepts/audit-trail.md). |
 | Live pane | Shows the audit trail next to the conversation while Claude Code works. Needs Claude Code 2.1.287 or later. See [Use the live pane in Claude Code](claude-code-live-pane.md). |
 

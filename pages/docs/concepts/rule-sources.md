@@ -14,7 +14,7 @@ A rule source is a connected git repository that holds your rules and sends them
 
 Your [rules](rules-and-collections.md) are files in your own repository. You change them there, and your reviewers approve each change. An organization can have several rule sources, for example one per team.
 
-![Rules go from git to the agent. In your repository, you change rules in pull requests on the rules branch. A sync sends them to Straion, which keeps a read-only copy. Straion gives the coding agent the rules that match its task](https://straion.com/.netlify/images?url=_astro%2F01-from-git-to-agent.BXnq0jhL.png&w=2400&h=440&dpl=6b32613360281ffb4661481d)
+![Rules go from git to the agent. In your repository, you change rules in pull requests on the rules branch. A sync sends them to Straion, which keeps a read-only copy. Straion gives the coding agent the rules that match its task](https://straion.com/.netlify/images?url=_astro%2F01-from-git-to-agent.BXnq0jhL.png&w=2400&h=440&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## The connected repository
 

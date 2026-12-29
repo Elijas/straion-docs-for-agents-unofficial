@@ -59,7 +59,7 @@ The AI generates code using the matched rules and any sample code they contain a
 
 ### 5. Audit trail
 
-While the agent works, Straion records a verdict on every matched rule in the audit trail. The agent cannot finish until each rule is settled, and a violation that ships needs your approval. You read one audit report for the session before you commit. See [Audit trail](../concepts/audit-trail.md) for how it works and [Read the audit report](read-the-audit-report.md) for the steps.
+While the agent works, Straion records a verdict on every matched rule in the audit trail. If the agent stops while a rule is still open, Straion sends it back with the list of open rules. A violation that ships needs your approval. You read one audit report for the session before you commit. See [Audit trail](../concepts/audit-trail.md) for how it works and [Read the audit report](read-the-audit-report.md) for the steps.
 
 ## Example prompts
 
