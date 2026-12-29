@@ -76,7 +76,7 @@ Coding agents write code faster than your team can check it. Without Straion, tw
 
 ## How Straion helps prevent violations
 
-![Four boxes in a row. Your rules, in your git repository, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DiQAVhep.png&w=2400&h=600&dpl=6b32613360281ffb4661481d)
+![Four boxes in a row. Your rules, in your git repository, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DiQAVhep.png&w=2400&h=600&dpl=6b339f0975c248ab4b8e5c6d)
 
 1. **Before the code: the right rules.** The agent describes the task, and Straion returns only the [rules](docs/concepts/rules-and-collections.md) that apply. The agent checks its implementation plan against them before it writes code.
 2. **After the code: a verdict for every rule.** The agent checks its changes and records whether they meet each rule. If it stops while a rule is open, Straion sends it back. If it stops again, Straion tells you which rules are open.
@@ -279,7 +279,7 @@ MUST NOT use the `any` type.
 
 At the end, the agent shows the collections it created:
 
-![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b32613360281ffb4661481d)
+![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b339f0975c248ab4b8e5c6d)
 
 If your rules branch is protected, Straion can’t push to it. It pushes a branch that starts with `straion/rules/import-` instead. Open a pull request from that branch into `straion/rules/v1`. After the merge, run `straion source repo sync`, unless your CI already does.
 
@@ -287,14 +287,14 @@ If your rules branch is protected, Straion can’t push to it. It pushes a branc
 
 Open the **Rules** page in the Straion app and read through the new collections.
 
-![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b32613360281ffb4661481d)
+![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b339f0975c248ab4b8e5c6d)
 
 Check two things:
 
 - **Is anything missing?** Compare the rules with your files.
 - **Is each rule as strict as you want?** `MUST` is mandatory. `SHOULD` is a recommendation.
 
-![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b32613360281ffb4661481d)
+![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## 6. Retire the old files
 
@@ -387,7 +387,7 @@ A rule source is a connected git repository that holds your rules and sends them
 
 Your [rules](rules-and-collections.md) are files in your own repository. You change them there, and your reviewers approve each change. An organization can have several rule sources, for example one per team.
 
-![Rules go from git to the agent. In your repository, you change rules in pull requests on the rules branch. A sync sends them to Straion, which keeps a read-only copy. Straion gives the coding agent the rules that match its task](https://straion.com/.netlify/images?url=_astro%2F01-from-git-to-agent.BXnq0jhL.png&w=2400&h=440&dpl=6b32613360281ffb4661481d)
+![Rules go from git to the agent. In your repository, you change rules in pull requests on the rules branch. A sync sends them to Straion, which keeps a read-only copy. Straion gives the coding agent the rules that match its task](https://straion.com/.netlify/images?url=_astro%2F01-from-git-to-agent.BXnq0jhL.png&w=2400&h=440&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## The connected repository
 
@@ -444,7 +444,7 @@ A binding is a YAML file that applies collections from a central source to other
 
 By default, the rules of a [connected repository](rule-sources.md) apply only to that repository. Bindings let you keep shared rules in one place and choose where they apply.
 
-![A central source holds three collections: secure-coding, payments-safety and embedded-c. Each has a binding. The first binding applies secure-coding to all repositories. The second applies payments-safety to the billing and ledger repositories. The third applies embedded-c to the firmware repository and its submodules](https://straion.com/.netlify/images?url=_astro%2F01-collections-to-repositories.C7ohzJqu.png&w=2400&h=800&dpl=6b32613360281ffb4661481d)
+![A central source holds three collections: secure-coding, payments-safety and embedded-c. Each has a binding. The first binding applies secure-coding to all repositories. The second applies payments-safety to the billing and ledger repositories. The third applies embedded-c to the firmware repository and its submodules](https://straion.com/.netlify/images?url=_astro%2F01-collections-to-repositories.C7ohzJqu.png&w=2400&h=800&dpl=6b339f0975c248ab4b8e5c6d)
 
 This binding applies one [collection](rules-and-collections.md) to two repositories:
 
@@ -501,7 +501,7 @@ Rule matching is how Straion picks the rules that apply to a task, so the coding
 
 An agent follows a short list of relevant [rules](rules-and-collections.md) better than a long file with every rule in it. Rule matching makes that list for each task.
 
-![Rule matching in four steps. First, the agent describes the task with a title, a description and the files. Then Straion filters by repository and keeps the collections that apply there. Next, it filters by language and drops rules for other languages. Last, it compares by meaning and keeps the rules that the task has to follow. The agent gets the matched rules](https://straion.com/.netlify/images?url=_astro%2F01-how-rules-are-matched.Ce9-JTDx.png&w=2400&h=620&dpl=6b32613360281ffb4661481d)
+![Rule matching in four steps. First, the agent describes the task with a title, a description and the files. Then Straion filters by repository and keeps the collections that apply there. Next, it filters by language and drops rules for other languages. Last, it compares by meaning and keeps the rules that the task has to follow. The agent gets the matched rules](https://straion.com/.netlify/images?url=_astro%2F01-how-rules-are-matched.Ce9-JTDx.png&w=2400&h=620&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## The agent describes the task
 
@@ -599,7 +599,7 @@ The audit trail is the record of which rules applied in a session and the decisi
 
 Your agent gets your rules from Straion. The audit trail shows whether it followed them and who approved any exceptions.
 
-For every task, Straion hands the agent the rules that apply. The agent has to record a decision on each rule before it can finish. If it wants to ship code that breaks a rule, it has to ask you first, and Straion records it if you approve.
+For every task, Straion hands the agent the rules that apply. If the agent stops before it has recorded a decision on each rule, Straion sends it back. If it wants to ship code that breaks a rule, it has to ask you first, and Straion records it if you approve.
 
 You end up with one record per session. It answers two questions:
 
@@ -608,21 +608,21 @@ You end up with one record per session. It answers two questions:
 
 ## How a session becomes a report
 
-![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b32613360281ffb4661481d)
+![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block catches unresolved rules. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b339f0975c248ab4b8e5c6d)
 
 1. **Find.** The agent asks Straion which rules apply to the task. Straion writes every rule it returns into the trail.
 2. **Work.** The agent writes the code. It can’t edit or delete the trail.
 3. **Record.** For each rule, the agent records whether the code meets it, and what happens if it doesn’t.
-4. **Block.** While any rule is still open, the agent can’t end its turn. Straion sends it back with the list of open rules.
+4. **Block.** If the agent stops while a rule is still open, Straion sends it back with the list of open rules. If it stops again without settling them, the turn ends and Straion shows you which rules are undecided.
 5. **Report.** You read one report for the whole session.
 
 ## What the agent decides
 
 For each rule, the agent first judges the code as **compliant**, **partial**, or a **violation**. Partial compliance counts as a violation.
 
-![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b32613360281ffb4661481d)
+![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b339f0975c248ab4b8e5c6d)
 
-Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. The agent can hand the work back only when every rule is settled. That’s the whole mechanism.
+Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. If the agent stops while a rule is not settled, Straion sends it back once. If it stops again, the turn ends and the rule stays undecided.
 
 When the code breaks a rule, the agent picks one of three decisions:
 
@@ -632,7 +632,7 @@ When the code breaks a rule, the agent picks one of three decisions:
 | **accept** | Ship the violation on purpose. | Yes |
 | **not applicable** | The rule does not apply to this code. | Yes |
 
-Nobody is asked about a fix. The agent can’t finish until the fix is in. Accepting a violation or calling a rule not applicable is a judgment call about your codebase, so the agent has to ask you.
+Nobody is asked about a fix. The rule stays open until the fix is in. Accepting a violation or calling a rule not applicable is a judgment call about your codebase, so the agent has to ask you.
 
 That table covers most rules. A rule marked `gate: deny` can’t be accepted at all. See [Rules that can’t be accepted](#rules-that-cant-be-accepted).
 
@@ -686,19 +686,19 @@ A rule without `gate` gets `ask`, which is everything described above. The only 
 
 To enforce a `deny` rule in every repository, bind its collection to `all`. See [Apply collections to every repository](../guides/apply-rules-to-other-repositories.md#apply-collections-to-every-repository).
 
-Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The turn stays open until the fix is in.
+Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The rule stays open until the fix is in.
 
 | Decision | `ask` rule | `deny` rule |
 | --- | --- | --- |
 | **fix** | No question | No question |
 | **accept** | You approve | Not possible |
-| **not applicable** | You approve | You approve, then a second person approves before the build passes |
+| **not applicable** | You approve | You approve |
 
-Not applicable stays available because rule search sometimes gets it wrong. It can hand the agent a logging rule for a task that never touches a log. With nothing to fix and nothing it’s allowed to accept, the agent would be stuck, and the turn would never end. So Straion asks you, with the same prompt as any other decision.
+Not applicable stays available because rule search sometimes gets it wrong. It can hand the agent a logging rule for a task that never touches a log. With nothing to fix and nothing it’s allowed to accept, the agent could never settle the rule. So Straion asks you, with the same prompt as any other decision.
 
 What you’re approving is different, though. On an `ask` rule you can say “yes, this breaks the rule, ship it anyway.” On a `deny` rule you can’t. The only thing you can approve is “there’s no violation here, this rule doesn’t fit this change.” That’s a claim about the code, and the trail records that you made it.
 
-One person’s word isn’t enough for that claim. A not-applicable decision on a `deny` rule fails the build until a second person approves it. Calling a real violation not applicable is the only way left to get it through, and it takes two people.
+Your approval settles the rule, so check the claim before you approve. If you call a real violation not applicable, it ships. You are responsible for the decision. The audit trail records what was decided, why and when, and whether a person was asked.
 
 ## When code changes after a decision
 
@@ -715,7 +715,7 @@ The agent grades its own work. When it says a rule is met, nothing else checks t
 
 So the trail doesn’t promise your code is correct. In `gate` mode, it promises something that you can rely on:
 
-> Every rule that applied got a decision, and every violation that shipped was accepted by a person.
+> Every rule that Straion returned is in the trail, with its decision or marked as undecided. For every exception, the trail shows whether a person was asked.
 
 ## Related
 
@@ -1384,7 +1384,7 @@ The AI generates code using the matched rules and any sample code they contain a
 
 ### 5. Audit trail
 
-While the agent works, Straion records a verdict on every matched rule in the audit trail. The agent cannot finish until each rule is settled, and a violation that ships needs your approval. You read one audit report for the session before you commit. See [Audit trail](../concepts/audit-trail.md) for how it works and [Read the audit report](read-the-audit-report.md) for the steps.
+While the agent works, Straion records a verdict on every matched rule in the audit trail. If the agent stops while a rule is still open, Straion sends it back with the list of open rules. A violation that ships needs your approval. You read one audit report for the session before you commit. See [Audit trail](../concepts/audit-trail.md) for how it works and [Read the audit report](read-the-audit-report.md) for the steps.
 
 ## Example prompts
 
@@ -1572,7 +1572,7 @@ You don’t change how you work. You give the agent a task, and it looks up the 
 
 Most of the time, nothing. The agent looks up the rules on its own and gets on with the task.
 
-![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b32613360281ffb4661481d)
+![A loop between the agent and Straion. The agent works: it finds rules and writes code. When it tries to end the turn, Straion checks the turn. If files changed but no rules were looked up, Straion sends the agent back to work. If the agent looked up the rules, or no files changed, the turn ends](https://straion.com/.netlify/images?url=_astro%2F01-automode-loop.DUUXEiI_.png&w=2400&h=1056&dpl=6b339f0975c248ab4b8e5c6d)
 
 Every so often, the agent changes code without looking anything up. Then it doesn’t hand the work back to you yet. Straion sends it back once to find the rules and check its change against them. You see this note:
 
@@ -1750,7 +1750,7 @@ The `audit.mode` setting has three values:
 
 To set it for everyone in your organization, set the `STRAION_AUDIT_MODE` environment variable, for example in your coding agent’s managed settings, which developers can’t edit. The variable overrides the config file.
 
-Be careful with `trail`. It sounds like the same record without the interruptions, but you’ll get far fewer decisions. Agents record decisions because Straion won’t let them finish until they do. In `trail` nothing holds the turn, so agents mostly skip it, and many rules end the session without one. The decisions that do get recorded were never shown to a person, including accepted violations. The report’s Mode line says asking was off on this machine, so nobody mistakes that for a lapse.
+Be careful with `trail`. It sounds like the same record without the interruptions, but you’ll get far fewer decisions. Agents record decisions because Straion sends them back if they stop while a rule is still open. In `trail` nothing holds the turn, so agents mostly skip it, and many rules end the session without one. The decisions that do get recorded were never shown to a person, including accepted violations. The report’s Mode line says asking was off on this machine, so nobody mistakes that for a lapse.
 
 ## In CI and unattended runs
 
@@ -1934,7 +1934,7 @@ Source: https://straion.com/docs/agent-integrations/claude-code-rules
 
 # Enforce your rules in Claude Code
 
-Set up Straion in Claude Code so the agent gets the rules for each task and can’t finish until it has checked its work against them.
+Set up Straion in Claude Code so the agent gets the rules for each task, and Straion sends it back if it stops while a rule is still open.
 
 Claude Code reads `CLAUDE.md`, `AGENTS.md` and the files in `.claude/rules/` as context. It can still miss or ignore an instruction in them. Straion gives Claude Code only the [rules](../concepts/rules-and-collections.md) that apply to the task, and asks for a verdict on each one.
 
@@ -1984,7 +1984,7 @@ Claude Code reads `CLAUDE.md`, `AGENTS.md` and the files in `.claude/rules/` as 
 | Part | What it does |
 | --- | --- |
 | Skills | `/straion-implement` builds a feature with your rules. `/straion-check-compliance` checks a spec, a plan or code. `/straion-import-rules` imports your instruction files. `/straion-config` changes Straion settings. |
-| Hooks | Run when a session starts, around file edits and shell commands, and at the end of a turn. By default, they hold the turn while a rule has no verdict. |
+| Hooks | Run when a session starts, around file edits and shell commands, and at the end of a turn. By default, they send the agent back if it stops while a rule has no verdict. |
 | MCP server | The Model Context Protocol (MCP) server that Claude Code uses to record verdicts in the [audit trail](../concepts/audit-trail.md). |
 | Live pane | Shows the audit trail next to the conversation while Claude Code works. Needs Claude Code 2.1.287 or later. See [Use the live pane in Claude Code](claude-code-live-pane.md). |
 
@@ -2010,7 +2010,7 @@ Claude Code only
 
 # Use the live pane in Claude Code
 
-![The Claude Code desktop app. On the right, the Straion pane says Straion kept everything on track, with 4 rules checked, followed by an expanded list of four compliant rules](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&w=2000&h=1249&dpl=6b32613360281ffb4661481d)
+![The Claude Code desktop app. On the right, the Straion pane says Straion kept everything on track, with 4 rules checked, followed by an expanded list of four compliant rules](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&w=2000&h=1249&dpl=6b339f0975c248ab4b8e5c6d)
 
 The [audit report](../guides/read-the-audit-report.md#reading-the-report) tells you what happened once a session is over. The live pane shows the same trail while the agent works. It’s a Claude Code mod called `straion-trail`, a side pane next to the conversation that lists what Straion corrected the agent on, whether the agent fixed it, and when Straion is waiting for you.
 
@@ -2039,7 +2039,7 @@ Mods are a Claude Code feature, so the pane works only there, in the terminal an
 
 Until the agent asks Straion for rules, the pane reads “Straion is watching”.
 
-![A Claude Code terminal session. The /straion-trail command prints that the Straion pane opened. Below it, a bordered pane reads: Straion is watching. Corrections show up here](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&w=2938&h=287&dpl=6b32613360281ffb4661481d)
+![A Claude Code terminal session. The /straion-trail command prints that the Straion pane opened. Below it, a bordered pane reads: Straion is watching. Corrections show up here](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&w=2938&h=287&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## What the pane shows
 
@@ -2418,13 +2418,13 @@ This page covers inviting people manually. Straion also supports automatic provi
 
 From any page, click the **Invite Users** entry in the bottom-left navigation.
 
-![The Rules page with the Invite Users navigation highlighted in the bottom-left sidebar](https://straion.com/.netlify/images?url=_astro%2F01-getting-started.nzrNzJDY.jpg&w=3248&h=2112&dpl=6b32613360281ffb4661481d)
+![The Rules page with the Invite Users navigation highlighted in the bottom-left sidebar](https://straion.com/.netlify/images?url=_astro%2F01-getting-started.nzrNzJDY.jpg&w=3248&h=2112&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## 2. Add email addresses
 
 In the **Invite people** dialog, enter the email addresses of the people you want to invite. You can add several at once by separating them with commas, then click **Invite**.
 
-![The 'Invite people to demo' dialog with two comma-separated email addresses entered](https://straion.com/.netlify/images?url=_astro%2F02-invite-dialog.WIgNDhwQ.jpg&w=3824&h=2474&dpl=6b32613360281ffb4661481d)
+![The 'Invite people to demo' dialog with two comma-separated email addresses entered](https://straion.com/.netlify/images?url=_astro%2F02-invite-dialog.WIgNDhwQ.jpg&w=3824&h=2474&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## 3. Manage organization invites
 
@@ -2434,7 +2434,7 @@ Invited users appear under **Organization Invites** with a **Pending** status. E
 - **Copy invite link**: copy a direct link to your clipboard and share it with the invitee yourself.
 - **Delete**: cancel a pending invite.
 
-![The User Management page showing pending organization invites with Copy Invite Link and Resend Invite actions highlighted](https://straion.com/.netlify/images?url=_astro%2F03-pending-invites.Cc7HLmPl.jpg&w=3824&h=2474&dpl=6b32613360281ffb4661481d)
+![The User Management page showing pending organization invites with Copy Invite Link and Resend Invite actions highlighted](https://straion.com/.netlify/images?url=_astro%2F03-pending-invites.Cc7HLmPl.jpg&w=3824&h=2474&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## Members and roles
 
@@ -2463,7 +2463,7 @@ You must be an **organization admin** in Straion. Open **Identity & provisioning
 - **Single sign-on URL** (also called ACS URL, Reply URL, or Consumer URL)
 - **Audience URI** (also called SP Entity ID or Identifier)
 
-![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b32613360281ffb4661481d)
+![The Identity & provisioning page showing the Single sign-on URL and Audience URI copy fields and the empty SAML connection form](https://straion.com/.netlify/images?url=_astro%2F02-identity-page.Iyxtyg1V.jpg&w=3740&h=2452&dpl=6b339f0975c248ab4b8e5c6d)
 
 Keep this page open. You’ll copy these two values into your IdP, and bring the IdP’s metadata back here.
 
@@ -2473,11 +2473,11 @@ Keep this page open. You’ll copy these two values into your IdP, and bring the
 
 In the Okta Admin Console, go to **Applications → Applications → Create App Integration**, choose **SAML 2.0**, and click **Next**.
 
-![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Okta's Create a new app integration dialog with the SAML 2.0 sign-in method selected](https://straion.com/.netlify/images?url=_astro%2F05-okta-create-app.BGo6uNkU.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 Give the app a name (e.g. “Straion”) on the General Settings step and continue.
 
-![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Okta's Create SAML Integration wizard with the first step General Settings](https://straion.com/.netlify/images?url=_astro%2Fokta-fill-application-name.BRyrD9Zp.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 Hit the “Next” button to get to the “Configure SAML” page.
 
@@ -2492,7 +2492,7 @@ On the **Configure SAML** step, enter the values from your Identity & provisioni
 | Name ID format | **EmailAddress** |
 | Application username | **Email** |
 
-![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Okta's Configure SAML step with the Straion sign-on URL, audience URI, EmailAddress name ID format, and Email application username filled in](https://straion.com/.netlify/images?url=_astro%2F06-okta-configure-saml.BQRAOdjI.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 Leave the remaining defaults, finish the wizard, and mark it as an internal app on the Feedback step.
 
@@ -2504,7 +2504,7 @@ On the app’s **Sign On** tab, copy the **Metadata URL** from the *Metadata det
 
 Back on the Identity & provisioning page, paste the metadata URL into the **Metadata URL** field. Straion fetches the metadata and fills the **Metadata XML** field automatically.
 
-![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![The Straion SAML form with the Okta metadata URL entered and the metadata XML fetched automatically](https://straion.com/.netlify/images?url=_astro%2F03-metadata-filled.BGihVkFu.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 Click **Create SAML Connection**. The form switches to its connected state. Your SSO setup is live.
 
@@ -2514,13 +2514,13 @@ Click **Create SAML Connection**. The form switches to its connected state. Your
 
 In the [Entra admin center](https://entra.microsoft.com), go to **Entra ID → Enterprise applications → New application → Create your own application**. Name it (e.g. “Straion”), keep *“Integrate any other application you don’t find in the gallery (Non-gallery)”* selected, and click **Create**.
 
-![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Entra's Create your own application panel with the name Straion and the non-gallery option selected](https://straion.com/.netlify/images?url=_astro%2F08-entra-create-app.BKQJv0oq.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 ### 2. Choose SAML as the sign-on method
 
 In the new application, open **Single sign-on** in the left menu and pick the **SAML** tile.
 
-![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Entra's single sign-on method selection with the SAML option](https://straion.com/.netlify/images?url=_astro%2F09-entra-sso-method.CW4YgS9P.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 ### 3. Configure the SAML settings
 
@@ -2533,7 +2533,7 @@ In **Basic SAML Configuration**, click **Edit** and enter the values from your I
 
 Save. In **Attributes & Claims**, the defaults work when your team’s User Principal Names are their email addresses; if not, set the **Unique User Identifier (Name ID)** claim to `user.mail`.
 
-![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![Entra's SAML-based sign-on page with the Straion identifier, reply URL, claims, and signing certificate configured](https://straion.com/.netlify/images?url=_astro%2F10-entra-saml-config.BEX55F7t.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 ### 4. Assign users and connect Straion
 
@@ -2576,7 +2576,7 @@ Once the connection exists, your team has three ways in:
 - **Direct link**: share `https://straion.app/auth/sso?subdomain=<your-subdomain>` with your team; the subdomain arrives prefilled.
 - **From the IdP dashboard**: users click the Straion tile in their IdP portal (e.g. the Okta End-User Dashboard) and land in Straion directly.
 
-![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+![The Single sign-on login page asking for the organization subdomain](https://straion.com/.netlify/images?url=_astro%2F07-sso-login.DfCdfJrm.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 After authenticating with the IdP, users land in your Straion organization. No Straion password is involved.
 
@@ -2617,13 +2617,13 @@ SCIM manages the accounts. [SAML single sign-on (SSO)](saml-sso.md) logs people 
 3. Enter a **Name**, for example “Okta”.
 4. Under **SCIM Connection Type**, select your provider. If it is not in the list, select **Generic SCIM v2.0**.
 
-   ![The SCIM provisioning form with the connection type list open, showing Entra ID, OneLogin, Okta, JumpCloud and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+   ![The SCIM provisioning form with the connection type list open, showing Entra ID, OneLogin, Okta, JumpCloud and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 5. Click **Create SCIM Connection**. Straion shows the two values your IdP needs:
 
    - **SCIM Endpoint**: the URL your IdP sends its requests to.
    - **SCIM Secret**: the bearer token that authenticates those requests. Treat it like a password.
 
-   ![The SCIM connection with the SCIM Endpoint, the hidden SCIM Secret and their copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b32613360281ffb4661481d)
+   ![The SCIM connection with the SCIM Endpoint, the hidden SCIM Secret and their copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
 
 Keep this page open. You copy both values into your IdP in the next step.
 
@@ -4087,8 +4087,8 @@ Audit trail
 
 ## You shouldn't be finding violations in code review.
 
-Your agent can't finish its turn while a rule is unresolved. It fixes the violation, or a
-named reviewer approves the deviation.
+If the agent stops with a rule open, Straion sends it back. The agent fixes the violation,
+or a developer approves the exception.
 
 Waiting for approval
  src/net/frame_pool.c:118
@@ -4108,7 +4108,7 @@ and when. Your next audit gets an answer instead of a shrug.
 
 [Read how to catch violations before review](blog/rule-violations-code-review.md)
 
-   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b32613360281ffb4661481d)
+   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -4257,7 +4257,7 @@ Catch mistakes before they cost tokens. Validate your AI's proposed approach aga
 
 Claude Code, Codex, GitHub Copilot & Grok Build ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b32613360281ffb4661481d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b32613360281ffb4661481d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b32613360281ffb4661481d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b32613360281ffb4661481d)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b339f0975c248ab4b8e5c6d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b339f0975c248ab4b8e5c6d)
 
 ### Rules Live in Your Git
 
@@ -4297,7 +4297,7 @@ Partners
 
 ## Shaping the future with our pilot partners
 
-[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b32613360281ffb4661481d)](https://www.dynatrace.com/)
+[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b339f0975c248ab4b8e5c6d)](https://www.dynatrace.com/)
 
 Ready to join?
 
@@ -4312,9 +4312,9 @@ Funding
 
 ## Supported & funded by
 
-[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b32613360281ffb4661481d)](https://marathon.vc/)
+[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b339f0975c248ab4b8e5c6d)](https://marathon.vc/)
 
-[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b32613360281ffb4661481d)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b32613360281ffb4661481d) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b32613360281ffb4661481d)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b32613360281ffb4661481d)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b32613360281ffb4661481d)](https://daytona.io/startups?utm_source=straion.com)
+[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b339f0975c248ab4b8e5c6d)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b339f0975c248ab4b8e5c6d) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b339f0975c248ab4b8e5c6d)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b339f0975c248ab4b8e5c6d)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b339f0975c248ab4b8e5c6d)](https://daytona.io/startups?utm_source=straion.com)
 
 ---
 
@@ -4325,7 +4325,7 @@ Funding
 
 Source: https://straion.com/about-us
 
-![A rural Austrian landscape with a town center and a well](https://straion.com/.netlify/images?url=_astro%2Fbackground-about-us.indCduUw.png&fm=png&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)    ![Stray wearing a dirndl](https://straion.com/.netlify/images?url=_astro%2Fstray-dirndl.DV3bECHy.png&fm=png&w=400&h=400&dpl=6b32613360281ffb4661481d)    ![Stray wearing a Lederhosen](https://straion.com/.netlify/images?url=_astro%2Fstray-lederhosn.DofZh220.png&fm=png&w=400&h=400&dpl=6b32613360281ffb4661481d)
+![A rural Austrian landscape with a town center and a well](https://straion.com/.netlify/images?url=_astro%2Fbackground-about-us.indCduUw.png&fm=png&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)    ![Stray wearing a dirndl](https://straion.com/.netlify/images?url=_astro%2Fstray-dirndl.DV3bECHy.png&fm=png&w=400&h=400&dpl=6b339f0975c248ab4b8e5c6d)    ![Stray wearing a Lederhosen](https://straion.com/.netlify/images?url=_astro%2Fstray-lederhosn.DofZh220.png&fm=png&w=400&h=400&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -4367,19 +4367,19 @@ platforms.
 Our backgrounds span Elastic, Dynatrace, Netlify, and other companies where we learned what
 it takes to build tools that engineering teams actually love using.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Lukas Holzer CEO
 
 Previously at Netlify, where he designed and operated the build system handling millions of deploys. Built AI-powered diagnostics to help customers understand and fix failed builds faster. Deep experience in infrastructure, developer tools, and platform engineering.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Katrin Freihofner CPO
 
 Previously at Elastic and Dynatrace. Led the development of AI-driven observability workflows and managed international teams at Elastic. Sharp eye for user experience with a passion for turning complex ideas into clean, intuitive interfaces.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Fabian Friedl CTO
 
@@ -4416,11 +4416,11 @@ November 18, 2026
 
 Straion now works with Codex. Your rules, Automode, and the audit trail work the same as in Claude Code, Grok Build, and GitHub Copilot. Run straion setup and pick Codex.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl
 
-![Straion Now Supports Codex](https://straion.com/.netlify/images?url=_astro%2F2026-11-18-header-codex-support.Btj3Qg2e.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/straion-now-supports-codex.md)
+![Straion Now Supports Codex](https://straion.com/.netlify/images?url=_astro%2F2026-11-18-header-codex-support.Btj3Qg2e.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/straion-now-supports-codex.md)
 
 ---
 
@@ -4436,11 +4436,11 @@ November 25, 2026
 
 Straion already gets your rules to every agent in your organization. Rule bindings let you decide, as code, which repositories each rule reaches. Every change goes through a pull request.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl
 
-![Control Where Your Rules Land](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/straion-rule-bindings.md)
+![Control Where Your Rules Land](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/straion-rule-bindings.md)
 
 [AI Coding Agents
 
@@ -4450,11 +4450,11 @@ October 12, 2026
 
 straion-trail is a Claude Code mod that shows what Straion corrected while the agent works, and tells you when it waits for your approval.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl
 
-![See the Straion Audit Trail Live in Claude Code](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-header-audit-trail-claude-code.DjPppWja.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/audit-trail-in-claude-code.md)
+![See the Straion Audit Trail Live in Claude Code](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-header-audit-trail-claude-code.DjPppWja.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/audit-trail-in-claude-code.md)
 
 [AI Coding Agents
 
@@ -4464,13 +4464,13 @@ October 12, 2026
 
 With Automode, your coding agent looks up your Straion rules in every session, without anyone calling a skill. If it skips that step, Straion sends it back.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Lukas Holzer, Fabian Friedl
 
-![Automode: Straion Now Runs in Every Session](https://straion.com/.netlify/images?url=_astro%2F2026-10-05-header-automode.CMf2FbaV.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/straion-automode.md)
+![Automode: Straion Now Runs in Every Session](https://straion.com/.netlify/images?url=_astro%2F2026-10-05-header-automode.CMf2FbaV.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/straion-automode.md)
 
 [AI Coding Agents
 
@@ -4478,15 +4478,15 @@ With Automode, your coding agent looks up your Straion rules in every session, w
 
 August 12, 2026
 
-Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl, Katrin Freihofner
 
-![You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/.netlify/images?url=_astro%2F2026-08-12-header-rule-violations-code-review.YRbfDmTa.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/rule-violations-code-review.md)
+![You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/.netlify/images?url=_astro%2F2026-08-12-header-rule-violations-code-review.YRbfDmTa.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/rule-violations-code-review.md)
 
 [AI Coding Agents
 
@@ -4496,11 +4496,11 @@ July 30, 2026
 
 Straion rules can now be managed in Git: versioning, pull request reviews, and full history. Available on the enterprise plan and in the free trial.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl
 
-![Straion Rules Now Live in Git](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/straion-rules-now-live-in-git.md)
+![Straion Rules Now Live in Git](https://straion.com/.netlify/images?url=_astro%2F2026-07-16-header-rules-in-git.CyLH8Pwv.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/straion-rules-now-live-in-git.md)
 
 [AI Coding Agents
 
@@ -4510,11 +4510,11 @@ June 2, 2026
 
 A developer filed GitHub issue #14467 on claude-code describing exactly the problem Straion solves. We built it. Here is the full story.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Katrin Freihofner
 
-![Developers Asked Anthropic to Build This. We Did.](https://straion.com/.netlify/images?url=_astro%2F2026-05-27-header-developers-asked-anthropic.OHX96VgI.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/developers-asked-anthropic-to-build-this.md)
+![Developers Asked Anthropic to Build This. We Did.](https://straion.com/.netlify/images?url=_astro%2F2026-05-27-header-developers-asked-anthropic.OHX96VgI.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/developers-asked-anthropic-to-build-this.md)
 
 [AI Coding Agents
 
@@ -4524,11 +4524,11 @@ May 19, 2026
 
 Building your own AI coding governance layer sounds like a config project. It isn't. Here is what it actually takes, and when buying is the smarter call.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Katrin Freihofner
 
-![The Real Cost of Building AI Coding Governance](https://straion.com/.netlify/images?url=_astro%2F2026-05-19-header-build-vs-buy.BqAErlN0.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/build-vs-buy-ai-coding-governance.md)
+![The Real Cost of Building AI Coding Governance](https://straion.com/.netlify/images?url=_astro%2F2026-05-19-header-build-vs-buy.BqAErlN0.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/build-vs-buy-ai-coding-governance.md)
 
 [AI Coding Agents
 
@@ -4538,11 +4538,11 @@ March 26, 2026
 
 When Claude Code runs with Straion, rule adherence climbs into the 90%+ range. See how the automated context layer keeps AI code on your standards.
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Katrin Freihofner
 
-![90% Rule Adherence](https://straion.com/.netlify/images?url=_astro%2F2026-03-24-header-benchmark.CM2ydGw3.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/90-percent-rule-adherence-straion-coding-agents.md)
+![90% Rule Adherence](https://straion.com/.netlify/images?url=_astro%2F2026-03-24-header-benchmark.CM2ydGw3.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/90-percent-rule-adherence-straion-coding-agents.md)
 
 [AI Coding Agents
 
@@ -4553,11 +4553,11 @@ Updated May 21, 2026
 
 Sourcegraph data from 1,281 agent runs confirms the research: more context degrades AI coding performance. Why less context wins, and what it means for tools.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Lukas Holzer
 
-![1M Tokens Won't Save Your Engineering Standards](https://straion.com/.netlify/images?url=_astro%2F2026-03-17-header-context-window.DCFHTSaQ.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/1m-tokens-wont-save-your-engineering-standards.md)
+![1M Tokens Won't Save Your Engineering Standards](https://straion.com/.netlify/images?url=_astro%2F2026-03-17-header-context-window.DCFHTSaQ.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/1m-tokens-wont-save-your-engineering-standards.md)
 
 [AI Coding Agents
 
@@ -4567,11 +4567,11 @@ March 3, 2026
 
 ETH Zurich research: LLM-generated AGENTS.md and CLAUDE.md files cut resolve rates and raise cost. The fix is delivering only the rules that matter, per task.
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Fabian Friedl
 
-![Your AGENTS.md is costing more than you think](https://straion.com/.netlify/images?url=_astro%2Fsection-off-track.ClNnPII9.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/delete-your-claude-md-science-says-so.md)
+![Your AGENTS.md is costing more than you think](https://straion.com/.netlify/images?url=_astro%2Fsection-off-track.ClNnPII9.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/delete-your-claude-md-science-says-so.md)
 
 [News & Announcements
 
@@ -4581,15 +4581,15 @@ February 24, 2026
 
 Straion announces its €1.1M seed round led by Marathon VC and outlines why autonomous engineering needs a rules layer to prevent AI coding drift.
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d)
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d)
 
  Lukas Holzer, Katrin Freihofner, Fabian Friedl
 
-![We raised €1.1M to fix AI coding drift](https://straion.com/.netlify/images?url=_astro%2F2026-02-24-header-seed-round-announcement.j5RTFg-V.jpg&fm=jpg&w=1920&h=815&dpl=6b32613360281ffb4661481d)](blog/we-raised-1-1m-to-fix-ai-coding-drift.md)
+![We raised €1.1M to fix AI coding drift](https://straion.com/.netlify/images?url=_astro%2F2026-02-24-header-seed-round-announcement.j5RTFg-V.jpg&fm=jpg&w=1920&h=815&dpl=6b339f0975c248ab4b8e5c6d)](blog/we-raised-1-1m-to-fix-ai-coding-drift.md)
 
 ## Get started in under 5 minutes, stay on track as you scale
 
@@ -4954,7 +4954,7 @@ Sourcegraph. (2026). *CodeScaleBench: Testing coding agents on large codebases a
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Lukas Holzer
 
@@ -5141,7 +5141,7 @@ If you want to explore Straion in your organization, reach out via [Discord](htt
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 
@@ -5194,7 +5194,7 @@ straion config audit.mode trail
 
 Now run `/straion-trail` in Claude Code. A pane titled “Straion” opens. As long as nothing has happened it shows “Straion is watching”.
 
-   ![A Claude Code terminal session. The /straion-trail command prints 'Straion pane opened.' and below it a bordered pane reads 'Straion is watching' and 'Corrections show up here'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&fm=png&w=2938&h=287&dpl=6b32613360281ffb4661481d)  
+   ![A Claude Code terminal session. The /straion-trail command prints 'Straion pane opened.' and below it a bordered pane reads 'Straion is watching' and 'Corrections show up here'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-terminal-watching.Cjpa9ATD.png&fm=png&w=2938&h=287&dpl=6b339f0975c248ab4b8e5c6d)  
 
 The empty pane in the terminal, before Straion has caught anything.
 
@@ -5202,7 +5202,7 @@ The empty pane in the terminal, before Straion has caught anything.
 
 One of the sessions we ran it on: Claude Code upgrading cppcheck in opendbc and fixing the MISRA 10.3 findings, which are integers that get assigned to bools. Straion found 4 rules for the task, and the pane shows “Straion kept everything on track” and “4 rules checked”.
 
-   ![The Claude Code desktop app in light mode. The agent summarizes a cppcheck upgrade and MISRA fix in opendbc. On the right, the Straion pane shows the Straion signet, 'Straion kept everything on track' and '4 rules checked', followed by an expanded list of four compliant rules, among them 'MUST NOT use magic values in code'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&fm=png&w=2000&h=1249&dpl=6b32613360281ffb4661481d)  
+   ![The Claude Code desktop app in light mode. The agent summarizes a cppcheck upgrade and MISRA fix in opendbc. On the right, the Straion pane shows the Straion signet, 'Straion kept everything on track' and '4 rules checked', followed by an expanded list of four compliant rules, among them 'MUST NOT use magic values in code'.](https://straion.com/.netlify/images?url=_astro%2F2026-10-06-trail-pane-on-track.tAA5iawO.png&fm=png&w=2000&h=1249&dpl=6b339f0975c248ab4b8e5c6d)  
 
 A session in opendbc. We expanded the compliant rules for the screenshot. Normally they are folded away.
 
@@ -5260,7 +5260,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -5379,7 +5379,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 
@@ -5498,7 +5498,7 @@ Gloaguen, T., Mündler, N., Müller, M., Raychev, V., & Vechev, M. (2026). *Eval
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -5622,7 +5622,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 
@@ -5645,9 +5645,9 @@ AI Coding Agents  Engineering Leadership  Claude Code  Straion  Product
 
 ## TLDR;
 
-Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 
-Your agent knows your rules. It just doesn’t have to follow them. Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+Your agent knows your rules. It just doesn’t have to follow them. Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 
 ## You can’t tell whether the agent followed your rules
 
@@ -5661,9 +5661,9 @@ Maybe that’s true. You have no way to tell, so you check. This is how a senior
 
 An agent that breaks a rule today produces, at most, a line of text. The turn ends, the diff is ready, and the violation is now yours to catch.
 
-With Straion, the agent can’t finish its turn while a rule is unresolved. Every rule Straion matched needs a decision, and there are exactly three: **fix** it, **accept** the violation, or say the rule is **not applicable** here. Fix is silent, the agent gets on with it, and can’t stop until the fix lands. The other two are yours.
+With Straion, an agent that stops while a rule is still open is sent back with the list of open rules. Every rule Straion matched needs a decision, and there are exactly three: **fix** it, **accept** the violation, or say the rule is **not applicable** here. Fix is silent, the agent gets on with it, and the rule stays open until the fix lands. The other two are yours.
 
-This changes what you review. By the time a PR reaches you, its rule violations have already been fixed or accepted, so you can spend the review on design and intent.
+This changes what you review. By the time a PR reaches you, the audit trail shows which violations were fixed or accepted and which rules are still undecided, so you can spend the review on design and intent.
 
 ## Nothing ships broken unless you approve it
 
@@ -5702,13 +5702,11 @@ The agent still judges whether a rule was met. If it evaluates a rule and calls 
 
 What you get is narrower, and more useful than a vague claim of correctness:
 
-> **Every rule that applied got a decision, and every violation that shipped was accepted by a person.**
+> **Every rule that Straion returned is in the trail, with its decision or marked as undecided. For every exception, the trail shows whether a person was asked.**
 
-## Early access
+## Get started
 
-We’re opening this to a small number of teams before it goes public. You’re a good fit if you already have written coding standards, and have struggled with pointing out the same violations week by week.
-
-## Request early access
+The audit trail is part of the Enterprise plan and can be tested as part of a free trial. The docs explain [how the audit trail works](../docs/concepts/audit-trail.md) and [how to read the audit report](../docs/guides/read-the-audit-report.md).
 
 ---
 
@@ -5722,7 +5720,7 @@ One deliberate exception: if you accept a violation and the agent later rewrites
 
 ### Can I get out of it when I’m in a hurry?
 
-Yes, and that’s a requirement rather than a gap. Accepting a violation with a reason resolves any rule, and you can always just interrupt the agent. The agent can’t end a turn with rules left open; you always can, and the trail records that the session ended that way. You’re never blocked.
+Yes, and that’s a requirement rather than a gap. Accepting a violation with a reason resolves any rule, and you can always just interrupt the agent. If the agent stops with rules left open, Straion sends it back. You can end the turn yourself at any time, and the trail records that the session ended that way. You’re never blocked.
 
 ### Which coding agents does this work with?
 
@@ -5759,11 +5757,11 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 
@@ -5913,11 +5911,11 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Lukas Holzer
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -6010,7 +6008,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -6126,7 +6124,7 @@ Fabian
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -6165,7 +6163,7 @@ Today we’re closing that gap. Straion rules can now be fully managed in Git, i
 
 You write, review, and ship rules the same way you write, review, and ship code. It meets your engineers where they already are, in the workflow they use every day.
 
-   ![A Git repository browser showing a dedicated straion/rules/v1 branch with a rules folder containing rule collections and a CI config file.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-rule-repo-overview.q-R5wwF0.png&fm=png&w=3025&h=1659&dpl=6b32613360281ffb4661481d)  
+   ![A Git repository browser showing a dedicated straion/rules/v1 branch with a rules folder containing rule collections and a CI config file.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-rule-repo-overview.q-R5wwF0.png&fm=png&w=3025&h=1659&dpl=6b339f0975c248ab4b8e5c6d)  
 
 Rules live on a dedicated branch as plain files. Each folder is a collection, grouping rules, versioned and reviewed like any other part of your repo.
 
@@ -6191,7 +6189,7 @@ You get your git workflows, versioning and permissions without losing the thing 
 
 **Auto-sync.** Your latest commit syncs to Straion automatically through GitHub Actions, GitLab CI, or your existing CI pipeline. There’s no manual publish step, no “did someone push the update?”. Merge your rule updates and it’s enforced on every new run.
 
-   ![A CI pipeline run that passed, showing a single straion-rules-sync job triggered by a commit that adds a new rule.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-ci-sync-pipeline.1FK491qZ.png&fm=png&w=3023&h=1657&dpl=6b32613360281ffb4661481d)  
+   ![A CI pipeline run that passed, showing a single straion-rules-sync job triggered by a commit that adds a new rule.](https://straion.com/.netlify/images?url=_astro%2F2026-07-20-ci-sync-pipeline.1FK491qZ.png&fm=png&w=3023&h=1657&dpl=6b339f0975c248ab4b8e5c6d)  
 
 Every commit triggers a straion-rules-sync job in your existing CI. Merge a rule change, and it reaches every developer's agent automatically.
 
@@ -6244,7 +6242,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -6286,7 +6284,7 @@ Because organizational context is missing.
 
 Today, we’re announcing that **Straion raised a €1.1M seed round led by [Marathon Venture Capital](https://marathon.vc/)** to solve this problem.
 
-![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b32613360281ffb4661481d)
+![Marathon VC](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b339f0975c248ab4b8e5c6d)
 
 ## The problem we’re building for
 
@@ -6354,15 +6352,15 @@ If you lead an engineering team and want to stop AI drift before review, we’d 
 
 ---
 
-![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Lukas Holzer](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Lukas Holzer
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 
-![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian Friedl](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Fabian Friedl
 
@@ -6375,7 +6373,7 @@ Written by Fabian Friedl
 
 Source: https://straion.com/career
 
-![A guild hall with a large board and wanted job signs](https://straion.com/.netlify/images?url=_astro%2Fhero-career.BAcofhAk.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)
+![A guild hall with a large board and wanted job signs](https://straion.com/.netlify/images?url=_astro%2Fhero-career.BAcofhAk.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -6384,7 +6382,7 @@ Source: https://straion.com/career
 We're supercharging software development in an AI-driven world. Join our team dedicated to
 transforming how teams design, implement and ship software.
 
-  ![A squirrel (stray) coding on a computer](https://straion.com/.netlify/images?url=_astro%2Fstray-coding.D42U85qQ.png&fm=png&w=400&h=400&q=50&dpl=6b32613360281ffb4661481d)
+  ![A squirrel (stray) coding on a computer](https://straion.com/.netlify/images?url=_astro%2Fstray-coding.D42U85qQ.png&fm=png&w=400&h=400&q=50&dpl=6b339f0975c248ab4b8e5c6d)
 
 The team 
 
@@ -6398,19 +6396,19 @@ You can be part of our journey to reshape the future of software development.
 
 ### Meet The Founder Team
 
-![Lukas](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Lukas](https://straion.com/.netlify/images?url=_astro%2Flukas.DfqEGcEf.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Lukas
 
 Lukas is a builder at heart, with a hacker's mindset and a deep love for clean, scalable code
 
-![Katrin](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Katrin
 
 Katrin brings a sharp eye for user experience and a passion for product management to the team, honed through her work at tech powerhouses Dynatrace and Elastic
 
-![Fabian](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Fabian](https://straion.com/.netlify/images?url=_astro%2Ffabian.Bq-43Efc.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 ### Fabian
 
@@ -6440,7 +6438,7 @@ underrepresented group in tech.
 
 Source: https://straion.com/faqs
 
-![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)
+![A cave with hovering boxes containing a question mark](https://straion.com/.netlify/images?url=_astro%2Fhero-faq.CTu-733B.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -6486,7 +6484,7 @@ Straion validates the agent's plan against your rules before any code is written
 
   Does Straion help reduce token costs?  
 
-Yes. Because rule files load all of your rules into context on every task, token spend climbs as agent usage scales. Straion selects only the rules relevant to each task, so less irrelevant context is loaded and you pay for fewer wasted tokens.
+Not necessarily. Straion loads only the rules that are relevant to each task, so less irrelevant context is loaded than with rule files that load everything. How many tokens you use also depends on the task. In our own benchmark, total token usage was higher with Straion. You get two things for the extra tokens. First, the agent followed the guidelines more closely: from 5% with a CLAUDE.md to 90% with Straion on one codebase, and from 75% to 85% on the other. Second, on the Enterprise plan and in the free trial, you get an audit trail for each session. It shows which rules applied, what the agent decided on each one, and which rules are still undecided.
 
   How long does setup take?  
 
@@ -6548,13 +6546,13 @@ Yes. Straion stores your rules as plain files on a dedicated branch in your own 
 
 Yes. Straion is designed for teams with strict requirements, including SSO/SAML, organization-scoped access, and managing rules, permissions, and versioning in your own Git system such as GitHub, GitLab, or Bitbucket.
 
-  Does Straion read or store our source code?  
+  Does Straion transfer or store our source code?  
 
-No. Straion never reads your repository, never clones it, and never stores your code files. The CLI runs locally on the developer machine and syncs rules, not code. What travels to Straion is the task context your agent describes: a title, a task description, a summary, file paths, tags, and keywords. That context is used to select the matching rules and is then returned to the agent.
+Straion doesn't transfer or store your code files, and it never clones your repository. The CLI runs on the developer's machine. It reads files and Git information there, but it doesn't send file contents to Straion. Straion receives the agent's description of the task: a title, a task description, a summary, tags and keywords. The agent may quote a few lines of code in it. The CLI adds the programming languages it works out from your file paths, the repository URL and the branch name. It doesn't send the paths themselves. Straion uses this information to select the matching rules and returns them to the agent.
 
   Can the task context sent by the CLI contain code snippets?  
 
-It can. Your AI agent writes the task description, so if it quotes a few lines of code in the description, those lines are part of the request. Straion never opens your files to add code itself, and full files are never transmitted. If you want to see exactly what leaves the machine, run the CLI with verbose output and inspect the arguments of every find-rules call.
+It can. The agent writes the task description, so if it quotes a few lines of code there, those lines are part of the request. The CLI never adds code from your files.
 
   Do you train models on our data?  
 
@@ -6759,7 +6757,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 Source: https://straion.com/press
 
-![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)
+![A screen printing press that prints the daily news](https://straion.com/.netlify/images?url=_astro%2Fhero-press.CGnCxk5P.jpg&fm=jpg&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -6775,7 +6773,7 @@ range of sizes.
 For interview opportunities or to schedule a product demonstration, please contact
 [team@straion.com](mailto:team@straion.com).
 
-[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b32613360281ffb4661481d) 
+[Download](https://drive.google.com/drive/folders/1tQXn2ZQvEo_ZVxZnNx9IKl14UoYTlfgU?usp=sharing)   ![Straion founder team](https://straion.com/.netlify/images?url=_astro%2Ffounder-team02.D117vZMq.jpg&fm=jpg&w=3901&h=5844&q=100&dpl=6b339f0975c248ab4b8e5c6d) 
 
 From left to right: Fabian Friedl, Lukas Holzer, Katrin Freihofner
 
@@ -6944,7 +6942,7 @@ Lukas Holzer
 
 Source: https://straion.com/pricing
 
-![Pixel-art racetrack landscape](https://straion.com/.netlify/images?url=_astro%2Flandscape-background.i5mei75N.png&fm=png&w=1920&h=815&q=50&dpl=6b32613360281ffb4661481d)    ![Stray the squirrel jumping through a trail of coins](https://straion.com/.netlify/images?url=_astro%2Fstray-jumping-coins.C6g75xZp.png&fm=png&w=900&h=382&dpl=6b32613360281ffb4661481d)
+![Pixel-art racetrack landscape](https://straion.com/.netlify/images?url=_astro%2Flandscape-background.i5mei75N.png&fm=png&w=1920&h=815&q=50&dpl=6b339f0975c248ab4b8e5c6d)    ![Stray the squirrel jumping through a trail of coins](https://straion.com/.netlify/images?url=_astro%2Fstray-jumping-coins.C6g75xZp.png&fm=png&w=900&h=382&dpl=6b339f0975c248ab4b8e5c6d)
 
 ---
 
@@ -7039,7 +7037,7 @@ Claude Code, Codex, Grok Build, or GitHub Copilot.
 
 Works with
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b32613360281ffb4661481d) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b32613360281ffb4661481d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b32613360281ffb4661481d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b32613360281ffb4661481d)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b339f0975c248ab4b8e5c6d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b339f0975c248ab4b8e5c6d)
 
 straion governance check
 
@@ -7558,7 +7556,7 @@ No credit card required.
 
 Source: https://straion.com/product/feedback-on-requirements
 
-![An image of a female in a business context.](https://straion.com/.netlify/images?url=_astro%2Fwoman-2.CYrnn16P.png&fm=png&w=433&h=600&dpl=6b32613360281ffb4661481d) 
+![An image of a female in a business context.](https://straion.com/.netlify/images?url=_astro%2Fwoman-2.CYrnn16P.png&fm=png&w=433&h=600&dpl=6b339f0975c248ab4b8e5c6d) 
 
 # Transform vague ideas into actionable requirements
 
@@ -8255,8 +8253,8 @@ Security & Trust
 
 # Enterprise-Ready. Secure by Design.
 
-Straion enforces your engineering standards without ever touching your source code. Your
-rules. Your codebase. Your control.
+Straion enforces your engineering standards without receiving your code files. Your rules.
+Your codebase. Your control.
 
 [Start free trial](https://straion.app/auth/signup)
 
@@ -8266,7 +8264,7 @@ The commitments
 
 ### Your code stays where it is
 
-Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and your codebase stays on your machine. There is no copy of your files on our side. Nothing to leak.
+Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and your code files are never sent to Straion. There is no copy of your files on our side. Nothing to leak.
 
 ### Rules stay under your control
 
@@ -8292,7 +8290,7 @@ On your machine
 Claude Code, Codex, Grok Build, or Copilot runs in your existing environment. The Straion CLI runs
 there too and asks for the rules that fit the task at hand.
 
-✓ Your codebase never leaves this box
+✓ The CLI doesn't send your code files
 
  
 
@@ -8364,14 +8362,14 @@ Found 14 matching rule(s) across 2 collection(s):
 - - MUST cover each new public driver method with a test against the mock I2C bus.
 - - MUST colocate tests with the driver they cover.
 
-That is the whole exchange. A task description goes out, a list of rule statements comes
-back. The files are named, never opened.
+The task description, repository URL and branch name go out, and a list of rule statements
+comes back. The CLI uses the file paths locally and doesn't send the file contents.
 
 For your security team 
 
 ## The payload, field by field
 
-Every argument the CLI puts on the wire, and everything it leaves behind.
+What a find-rules call sends, and what stays on your machine.
 
 ### What is sent
 
@@ -8385,7 +8383,7 @@ Every argument the CLI puts on the wire, and everything it leaves behind.
 :   A short statement of what is being validated.
 
 --files
-:   File paths only. Never file contents.
+:   The programming languages and repositories the CLI works out from the paths. The paths and the file contents stay on your machine.
 
 --tags
 :   Coarse labels such as driver, embedded, testing.
@@ -8393,26 +8391,30 @@ Every argument the CLI puts on the wire, and everything it leaves behind.
 --keywords
 :   Libraries and patterns involved, such as I2C or interrupt.
 
+Repository URL
+:   The address of the repository you are working in, and of its parent repositories if it is a submodule. Straion uses it to pick the rules that apply there. It is sent as Git stores it, so keep access tokens out of it.
+
+Branch name
+:   The name of the branch you are on.
+
 ### What is never sent
 
 - Your repository, cloned or otherwise
 - The contents of the files you name in --files
-- Commit history, branches, or diffs
-- Environment variables, secrets, or credentials from your machine
+- Commit history or diffs
+- The contents of your .env files or other secret files
 
 "Does the CLI send code snippets?"
 
-It can, and we would rather say so plainly. Your agent writes the task description, so
-if it quotes a few lines in --body, those lines travel
-with the request. Straion never opens a file to add code itself, and full files are
-never transmitted. Run the CLI with verbose output to inspect every call before it
-leaves the machine.
+It can. The agent writes the task description, so if it quotes a few lines in
+--body, those lines are part of the request. The CLI
+never adds code from your files.
 
 The short list
 
 ## What Straion does not do
 
-Never reads, transmits, or stores your full code files
+Never transmits or stores your full code files
 
 Never shares your rule definitions with other organizations
 
@@ -8455,13 +8457,13 @@ if you need one.
 
 ## Security questions, answered
 
-Does Straion read or store our source code?  
+Does Straion transfer or store our source code?  
 
-No. Straion never reads your repository, never clones it, and never stores your code files. The CLI runs locally on the developer machine and syncs rules, not code. What travels to Straion is the task context your agent describes: a title, a task description, a summary, file paths, tags, and keywords. That context is used to select the matching rules and is then returned to the agent.
+Straion doesn't transfer or store your code files, and it never clones your repository. The CLI runs on the developer's machine. It reads files and Git information there, but it doesn't send file contents to Straion. Straion receives the agent's description of the task: a title, a task description, a summary, tags and keywords. The agent may quote a few lines of code in it. The CLI adds the programming languages it works out from your file paths, the repository URL and the branch name. It doesn't send the paths themselves. Straion uses this information to select the matching rules and returns them to the agent.
 
   Can the task context sent by the CLI contain code snippets?  
 
-It can. Your AI agent writes the task description, so if it quotes a few lines of code in the description, those lines are part of the request. Straion never opens your files to add code itself, and full files are never transmitted. If you want to see exactly what leaves the machine, run the CLI with verbose output and inspect the arguments of every find-rules call.
+It can. The agent writes the task description, so if it quotes a few lines of code there, those lines are part of the request. The CLI never adds code from your files.
 
   Do you train models on our data?  
 
@@ -8521,8 +8523,8 @@ Audit trail
 
 ## You shouldn't be finding violations in code review.
 
-Your agent can't finish its turn while a rule is unresolved. It fixes the violation, or a
-named reviewer approves the deviation.
+If the agent stops with a rule open, Straion sends it back. The agent fixes the violation,
+or a developer approves the exception.
 
 Waiting for approval
  src/net/frame_pool.c:118
@@ -8605,9 +8607,9 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 ### The agents your developers already use
 
-Install the CLI, add the skill, and Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build. Your source code never leaves the developer's machine.
+Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build, so nobody has to switch tools. Install the CLI and add the skill. The CLI runs locally and doesn't send your code files to Straion.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b32613360281ffb4661481d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b32613360281ffb4661481d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b32613360281ffb4661481d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b32613360281ffb4661481d)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b339f0975c248ab4b8e5c6d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b339f0975c248ab4b8e5c6d)
 
 Same prompt, two outcomes 
 
@@ -8721,14 +8723,14 @@ the ones that do arrive with a decision record attached.
 
 Getting started 
 
-## Up and running in 10 minutes
+## Up and running in 5 minutes
 
 No change to your build, your analyzer or your review process. Straion sits between the
 developer and the agent, and nowhere else.
 
 1. ### Install the CLI
 
-   One global install, then connect it to the agent your team already uses: Claude Code, Codex, GitHub Copilot or Grok Build. Your source code stays on the developer machine.
+   Your team keeps the agent it already uses: Claude Code, Codex, GitHub Copilot or Grok Build. Install the CLI globally, then connect it. The CLI doesn't send your code files to Straion.
 2. ### Start from the rule pack
 
    Load the MISRA-aligned pack for C:2012 and C++:2023, then add your project standard, your deviation permits and your architecture rules on top. Every statement is editable.
@@ -8737,7 +8739,7 @@ developer and the agent, and nowhere else.
    Straion selects the relevant rules from the task and hands them to the agent before it plans. Not the whole standard. The part that matters for this change.
 4. ### Deviations get resolved or recorded
 
-   The agent cannot close the task with an open violation. It fixes the code, or a named reviewer approves a deviation and the reason goes on the record.
+   If the agent stops with a rule open, Straion sends it back. The agent fixes the code, or a developer approves the deviation, and the audit trail records why.
 
 Objections
 
@@ -8751,7 +8753,7 @@ Keep them. They are your gate and Straion is not trying to be one. Static analys
 
 ### "We cannot let an AI agent near safety-critical code."
 
-That is the reason Straion exists. Today the agent works from whatever context it happens to have and nobody can reconstruct why it made a call. With Straion the applicable rules are in front of it before it plans, it cannot silently deviate, and every exception has a named approver and a timestamp. That is what makes agent-written code reviewable and defensible.
+You can show how each applicable rule was handled. The agent gets the rules before it plans, and the audit trail records a verdict for each one and who approved each exception. The agent grades its own work, so your analyzer and your code review stay in place.
 
 ### "Is Straion certified or qualified?"
 
@@ -8770,9 +8772,9 @@ Trust
 Suppliers in automotive, defense and medical devices get asked where the data goes before
 anyone gets asked what the tool does. Here is the short version.
 
-## Your code never leaves the machine
+## Straion doesn't receive your code files
 
-Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and file contents are never sent. Straion sees paths, tags and the task description your agent wrote.
+The CLI runs locally and reads files and Git information there. It never adds file contents to a request, and Straion never clones your repository. Straion receives the agent's task description and tags, the programming languages, the repository URL and the branch name. The agent may quote a few lines of code in the task description.
 
 ## EU hosted, EU based models
 
@@ -8788,7 +8790,7 @@ Your rules, your task context and your usage are never used to train models. Not
 
 [Read the full security page](../security.md)
 
-## Set it up in under 5 minutes
+## Set it up in 5 minutes
 
 Your MISRA rule pack and your internal coding standards in every developer's agent before it
 writes a line of code.

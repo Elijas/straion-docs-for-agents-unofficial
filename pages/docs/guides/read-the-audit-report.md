@@ -64,7 +64,7 @@ The `audit.mode` setting has three values:
 
 To set it for everyone in your organization, set the `STRAION_AUDIT_MODE` environment variable, for example in your coding agent’s managed settings, which developers can’t edit. The variable overrides the config file.
 
-Be careful with `trail`. It sounds like the same record without the interruptions, but you’ll get far fewer decisions. Agents record decisions because Straion won’t let them finish until they do. In `trail` nothing holds the turn, so agents mostly skip it, and many rules end the session without one. The decisions that do get recorded were never shown to a person, including accepted violations. The report’s Mode line says asking was off on this machine, so nobody mistakes that for a lapse.
+Be careful with `trail`. It sounds like the same record without the interruptions, but you’ll get far fewer decisions. Agents record decisions because Straion sends them back if they stop while a rule is still open. In `trail` nothing holds the turn, so agents mostly skip it, and many rules end the session without one. The decisions that do get recorded were never shown to a person, including accepted violations. The report’s Mode line says asking was off on this machine, so nobody mistakes that for a lapse.
 
 ## In CI and unattended runs
 

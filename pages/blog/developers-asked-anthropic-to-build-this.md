@@ -115,7 +115,7 @@ Works with Claude Code, Codex, GitHub Copilot & Grok Build. No credit card requi
 
 ---
 
-![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b32613360281ffb4661481d) 
+![Katrin Freihofner](https://straion.com/.netlify/images?url=_astro%2Fkatrin.qSA9g74x.jpg&fm=jpg&w=500&h=500&dpl=6b339f0975c248ab4b8e5c6d) 
 
 Written by Katrin Freihofner
 

@@ -34,7 +34,7 @@ Listed in reading order, grouped as on the site.
 - [Run Straion in CI](https://straion.com/docs/guides/run-in-ci): Set up your CI pipeline to check rule changes in pull requests and sync the rules branch to Straion after each merge.
 
 ### Agent integrations
-- [Enforce your rules in Claude Code](https://straion.com/docs/agent-integrations/claude-code-rules): Set up Straion in Claude Code so the agent gets the rules for each task and can't finish until it has checked its work against them.
+- [Enforce your rules in Claude Code](https://straion.com/docs/agent-integrations/claude-code-rules): Set up Straion in Claude Code so the agent gets the rules for each task, and Straion sends it back if it stops while a rule is still open.
 - [Use the live pane in Claude Code](https://straion.com/docs/agent-integrations/claude-code-live-pane): The straion-trail mod shows the audit trail in Claude Code while the agent works: what Straion corrected, what the agent fixed, and when Straion needs your approval.
 - [Enforce your rules in Codex](https://straion.com/docs/agent-integrations/codex): Set up Straion in Codex so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them.
 - [Enforce your rules in GitHub Copilot](https://straion.com/docs/agent-integrations/github-copilot): Set up Straion in GitHub Copilot so the agent gets the rules for each task instead of one long AGENTS.md file, and checks its work against them.
@@ -70,7 +70,7 @@ Listed in reading order, grouped as on the site.
 - [The Real Cost of Building AI Coding Governance](https://straion.com/blog/build-vs-buy-ai-coding-governance): Building your own AI coding governance layer sounds like a config project. It isn't. Here is what it actually takes, and when buying is the smarter call.
 - [Your AGENTS.md is costing more than you think](https://straion.com/blog/delete-your-claude-md-science-says-so): ETH Zurich research: LLM-generated AGENTS.md and CLAUDE.md files cut resolve rates and raise cost. The fix is delivering only the rules that matter, per task.
 - [Developers Asked Anthropic to Build This. We Did.](https://straion.com/blog/developers-asked-anthropic-to-build-this): A developer filed GitHub issue #14467 on claude-code describing exactly the problem Straion solves. We built it. Here is the full story.
-- [You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/blog/rule-violations-code-review): Straion turns every rule that applies to a change into a decision the agent has to resolve before the work is done, and every exception into one you approve.
+- [You Shouldn't Be Finding Rule Violations in Code Review](https://straion.com/blog/rule-violations-code-review): Straion turns every rule that applies to a change into a decision the agent has to make, and every exception into one you approve.
 - [Automode: Straion Now Runs in Every Session](https://straion.com/blog/straion-automode): With Automode, your coding agent looks up your Straion rules in every session, without anyone calling a skill. If it skips that step, Straion sends it back.
 - [Straion Now Supports Codex](https://straion.com/blog/straion-now-supports-codex): Straion now works with Codex. Your rules, Automode, and the audit trail work the same as in Claude Code, Grok Build, and GitHub Copilot. Run straion setup and pick Codex.
 - [Control Where Your Rules Land](https://straion.com/blog/straion-rule-bindings): Straion already gets your rules to every agent in your organization. Rule bindings let you decide, as code, which repositories each rule reaches. Every change goes through a pull request.
@@ -102,7 +102,7 @@ Listed in reading order, grouped as on the site.
 - ["I already have custom skills.What does Straion add?"](https://straion.com/product/straion-vs-skills): Already using custom skills in Claude Code or Grok Build? Here's what Straion adds, and why the maintenance problem only grows at team scale.
 
 ## Security
-- [Enterprise-Ready.Secure by Design.](https://straion.com/security): Straion enforces your engineering standards without touching your source code. See the exact data flow, what the CLI sends, EU hosting, and our compliance status.
+- [Enterprise-Ready.Secure by Design.](https://straion.com/security): Straion enforces your engineering standards without receiving your code files. See the exact data flow, what the CLI sends, EU hosting, and our compliance status.
 
 ## Solutions
 - [Agents move fast. Safety-critical code cannot.Straion is how you get both.](https://straion.com/solutions/embedded-software): Straion gives every developer's AI agent the MISRA rules that apply to the task before it writes, and records the reason and approver behind every deviation. Works with Claude Code, Codex, Copilot and Grok Build.

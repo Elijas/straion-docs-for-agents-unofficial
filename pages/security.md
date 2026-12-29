@@ -1,15 +1,15 @@
 ---
 title: "Enterprise-Ready.Secure by Design."
 source: https://straion.com/security
-description: "Straion enforces your engineering standards without touching your source code. See the exact data flow, what the CLI sends, EU hosting, and our compliance status."
+description: "Straion enforces your engineering standards without receiving your code files. See the exact data flow, what the CLI sends, EU hosting, and our compliance status."
 ---
 
 Security & Trust
 
 # Enterprise-Ready. Secure by Design.
 
-Straion enforces your engineering standards without ever touching your source code. Your
-rules. Your codebase. Your control.
+Straion enforces your engineering standards without receiving your code files. Your rules.
+Your codebase. Your control.
 
 [Start free trial](https://straion.app/auth/signup)
 
@@ -19,7 +19,7 @@ The commitments
 
 ### Your code stays where it is
 
-Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and your codebase stays on your machine. There is no copy of your files on our side. Nothing to leak.
+Straion syncs rules, not code. The CLI runs locally, your repository is never cloned, and your code files are never sent to Straion. There is no copy of your files on our side. Nothing to leak.
 
 ### Rules stay under your control
 
@@ -45,7 +45,7 @@ On your machine
 Claude Code, Codex, Grok Build, or Copilot runs in your existing environment. The Straion CLI runs
 there too and asks for the rules that fit the task at hand.
 
-✓ Your codebase never leaves this box
+✓ The CLI doesn't send your code files
 
  
 
@@ -117,14 +117,14 @@ Found 14 matching rule(s) across 2 collection(s):
 - - MUST cover each new public driver method with a test against the mock I2C bus.
 - - MUST colocate tests with the driver they cover.
 
-That is the whole exchange. A task description goes out, a list of rule statements comes
-back. The files are named, never opened.
+The task description, repository URL and branch name go out, and a list of rule statements
+comes back. The CLI uses the file paths locally and doesn't send the file contents.
 
 For your security team 
 
 ## The payload, field by field
 
-Every argument the CLI puts on the wire, and everything it leaves behind.
+What a find-rules call sends, and what stays on your machine.
 
 ### What is sent
 
@@ -138,7 +138,7 @@ Every argument the CLI puts on the wire, and everything it leaves behind.
 :   A short statement of what is being validated.
 
 --files
-:   File paths only. Never file contents.
+:   The programming languages and repositories the CLI works out from the paths. The paths and the file contents stay on your machine.
 
 --tags
 :   Coarse labels such as driver, embedded, testing.
@@ -146,26 +146,30 @@ Every argument the CLI puts on the wire, and everything it leaves behind.
 --keywords
 :   Libraries and patterns involved, such as I2C or interrupt.
 
+Repository URL
+:   The address of the repository you are working in, and of its parent repositories if it is a submodule. Straion uses it to pick the rules that apply there. It is sent as Git stores it, so keep access tokens out of it.
+
+Branch name
+:   The name of the branch you are on.
+
 ### What is never sent
 
 - Your repository, cloned or otherwise
 - The contents of the files you name in --files
-- Commit history, branches, or diffs
-- Environment variables, secrets, or credentials from your machine
+- Commit history or diffs
+- The contents of your .env files or other secret files
 
 "Does the CLI send code snippets?"
 
-It can, and we would rather say so plainly. Your agent writes the task description, so
-if it quotes a few lines in --body, those lines travel
-with the request. Straion never opens a file to add code itself, and full files are
-never transmitted. Run the CLI with verbose output to inspect every call before it
-leaves the machine.
+It can. The agent writes the task description, so if it quotes a few lines in
+--body, those lines are part of the request. The CLI
+never adds code from your files.
 
 The short list
 
 ## What Straion does not do
 
-Never reads, transmits, or stores your full code files
+Never transmits or stores your full code files
 
 Never shares your rule definitions with other organizations
 
@@ -208,13 +212,13 @@ if you need one.
 
 ## Security questions, answered
 
-Does Straion read or store our source code?  
+Does Straion transfer or store our source code?  
 
-No. Straion never reads your repository, never clones it, and never stores your code files. The CLI runs locally on the developer machine and syncs rules, not code. What travels to Straion is the task context your agent describes: a title, a task description, a summary, file paths, tags, and keywords. That context is used to select the matching rules and is then returned to the agent.
+Straion doesn't transfer or store your code files, and it never clones your repository. The CLI runs on the developer's machine. It reads files and Git information there, but it doesn't send file contents to Straion. Straion receives the agent's description of the task: a title, a task description, a summary, tags and keywords. The agent may quote a few lines of code in it. The CLI adds the programming languages it works out from your file paths, the repository URL and the branch name. It doesn't send the paths themselves. Straion uses this information to select the matching rules and returns them to the agent.
 
   Can the task context sent by the CLI contain code snippets?  
 
-It can. Your AI agent writes the task description, so if it quotes a few lines of code in the description, those lines are part of the request. Straion never opens your files to add code itself, and full files are never transmitted. If you want to see exactly what leaves the machine, run the CLI with verbose output and inspect the arguments of every find-rules call.
+It can. The agent writes the task description, so if it quotes a few lines of code there, those lines are part of the request. The CLI never adds code from your files.
 
   Do you train models on our data?  
 

@@ -14,7 +14,7 @@ The audit trail is the record of which rules applied in a session and the decisi
 
 Your agent gets your rules from Straion. The audit trail shows whether it followed them and who approved any exceptions.
 
-For every task, Straion hands the agent the rules that apply. The agent has to record a decision on each rule before it can finish. If it wants to ship code that breaks a rule, it has to ask you first, and Straion records it if you approve.
+For every task, Straion hands the agent the rules that apply. If the agent stops before it has recorded a decision on each rule, Straion sends it back. If it wants to ship code that breaks a rule, it has to ask you first, and Straion records it if you approve.
 
 You end up with one record per session. It answers two questions:
 
@@ -23,21 +23,21 @@ You end up with one record per session. It answers two questions:
 
 ## How a session becomes a report
 
-![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block holds the turn while any rule is unresolved. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b32613360281ffb4661481d)
+![A row of five steps: Find, Work, Record, Block, Report. Find gets the rules for the task. Work is where the agent writes code. Record captures one decision per rule. Block catches unresolved rules. Report is the one record you read. At the Record step, you approve anything that ships as an exception](https://straion.com/.netlify/images?url=_astro%2F01-session-to-audit-report.BUQPNOj_.png&w=2400&h=466&dpl=6b339f0975c248ab4b8e5c6d)
 
 1. **Find.** The agent asks Straion which rules apply to the task. Straion writes every rule it returns into the trail.
 2. **Work.** The agent writes the code. It can’t edit or delete the trail.
 3. **Record.** For each rule, the agent records whether the code meets it, and what happens if it doesn’t.
-4. **Block.** While any rule is still open, the agent can’t end its turn. Straion sends it back with the list of open rules.
+4. **Block.** If the agent stops while a rule is still open, Straion sends it back with the list of open rules. If it stops again without settling them, the turn ends and Straion shows you which rules are undecided.
 5. **Report.** You read one report for the whole session.
 
 ## What the agent decides
 
 For each rule, the agent first judges the code as **compliant**, **partial**, or a **violation**. Partial compliance counts as a violation.
 
-![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b32613360281ffb4661481d)
+![The states a rule moves through. A rule holds the agent's turn while it has no verdict, needs fixing, or is stale. It settles as compliant, accepted, or not applicable. To accept a violation, or to rule it not applicable, Straion asks you first. If you change a covered file after a decision, the settled rule reopens](https://straion.com/.netlify/images?url=_astro%2F02-verdict-lifecycle.pip4Saip.png&w=2432&h=1332&dpl=6b339f0975c248ab4b8e5c6d)
 
-Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. The agent can hand the work back only when every rule is settled. That’s the whole mechanism.
+Every rule starts without a verdict. A rule is settled once it’s compliant, an accepted violation, or not applicable. If the agent stops while a rule is not settled, Straion sends it back once. If it stops again, the turn ends and the rule stays undecided.
 
 When the code breaks a rule, the agent picks one of three decisions:
 
@@ -47,7 +47,7 @@ When the code breaks a rule, the agent picks one of three decisions:
 | **accept** | Ship the violation on purpose. | Yes |
 | **not applicable** | The rule does not apply to this code. | Yes |
 
-Nobody is asked about a fix. The agent can’t finish until the fix is in. Accepting a violation or calling a rule not applicable is a judgment call about your codebase, so the agent has to ask you.
+Nobody is asked about a fix. The rule stays open until the fix is in. Accepting a violation or calling a rule not applicable is a judgment call about your codebase, so the agent has to ask you.
 
 That table covers most rules. A rule marked `gate: deny` can’t be accepted at all. See [Rules that can’t be accepted](#rules-that-cant-be-accepted).
 
@@ -101,19 +101,19 @@ A rule without `gate` gets `ask`, which is everything described above. The only 
 
 To enforce a `deny` rule in every repository, bind its collection to `all`. See [Apply collections to every repository](../guides/apply-rules-to-other-repositories.md#apply-collections-to-every-repository).
 
-Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The turn stays open until the fix is in.
+Nobody can accept a violation of a `deny` rule, not the agent and not you. If the agent tries, Straion refuses and tells it to fix the code. The rule stays open until the fix is in.
 
 | Decision | `ask` rule | `deny` rule |
 | --- | --- | --- |
 | **fix** | No question | No question |
 | **accept** | You approve | Not possible |
-| **not applicable** | You approve | You approve, then a second person approves before the build passes |
+| **not applicable** | You approve | You approve |
 
-Not applicable stays available because rule search sometimes gets it wrong. It can hand the agent a logging rule for a task that never touches a log. With nothing to fix and nothing it’s allowed to accept, the agent would be stuck, and the turn would never end. So Straion asks you, with the same prompt as any other decision.
+Not applicable stays available because rule search sometimes gets it wrong. It can hand the agent a logging rule for a task that never touches a log. With nothing to fix and nothing it’s allowed to accept, the agent could never settle the rule. So Straion asks you, with the same prompt as any other decision.
 
 What you’re approving is different, though. On an `ask` rule you can say “yes, this breaks the rule, ship it anyway.” On a `deny` rule you can’t. The only thing you can approve is “there’s no violation here, this rule doesn’t fit this change.” That’s a claim about the code, and the trail records that you made it.
 
-One person’s word isn’t enough for that claim. A not-applicable decision on a `deny` rule fails the build until a second person approves it. Calling a real violation not applicable is the only way left to get it through, and it takes two people.
+Your approval settles the rule, so check the claim before you approve. If you call a real violation not applicable, it ships. You are responsible for the decision. The audit trail records what was decided, why and when, and whether a person was asked.
 
 ## When code changes after a decision
 
@@ -130,7 +130,7 @@ The agent grades its own work. When it says a rule is met, nothing else checks t
 
 So the trail doesn’t promise your code is correct. In `gate` mode, it promises something that you can rely on:
 
-> Every rule that applied got a decision, and every violation that shipped was accepted by a person.
+> Every rule that Straion returned is in the trail, with its decision or marked as undecided. For every exception, the trail shows whether a person was asked.
 
 ## Related
 
