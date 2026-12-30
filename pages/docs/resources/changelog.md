@@ -1,7 +1,7 @@
 ---
 title: "CLI changelog"
 source: https://straion.com/docs/resources/changelog
-description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026."
+description: "Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.31, published December 30, 2026."
 section: "Resources"
 order: 33
 prev: troubleshooting.md
@@ -18,6 +18,18 @@ npm install -g @straion/cli@latest
 
 To hear about new releases, subscribe to the [RSS feed](https://straion.com/docs/resources/changelog/rss.xml). The
 [CLI reference](../reference/cli.md) describes every command.
+
+## 0.1.31
+
+December 30, 2026
+
+- **Fix:** The CLI ships with updated versions of the libraries it bundles, including the MCP SDK behind `straion mcp`. Nothing changes in how you run the CLI.
+- **Feature:** In Codex, the agent now asks you in Codex’s own question dialog (`request_user_input`) before it records a rule violation as accepted or the rule as not applicable, as it already does in Claude Code. You pick fix, accept or not applicable, and a note you type next to your pick is kept in the audit trail. Codex offers this dialog outside Plan mode only with the `default_mode_request_user_input` feature turned on. Run `straion setup` to update the hooks.
+- **Feature:** In the GitHub Copilot CLI, the agent now asks you in Copilot’s own question form (`ask_user`) before it records a rule violation as accepted or the rule as not applicable, as it already does in Claude Code and Codex. You pick fix, accept or not applicable. Cursor still asks in its permission prompt, because it runs no hook for its question tool. Run `straion setup` to update the hooks.
+- **Feature:** In Cursor, the agent now asks you in a form before it records a rule violation as accepted or the rule as not applicable. You pick fix, accept or not applicable, and can add a note for the audit trail. This replaces the approval prompt Cursor showed before. The hook on `record_verdict` now passes Cursor’s conversation id to the straion MCP server, which Cursor does not do itself. Run `straion setup` to update the plugin, then start a new session.
+- **Fix:** `straion source repo validate` and `straion source repo sync` no longer crash in a git repository that has no commits yet. In such a repository, `straion import-rules` no longer says the `origin` remote is missing when it is set, and `straion find-rules` no longer loses the repository information.
+- **Fix:** The question that asks you to fix, accept or mark a rule as not applicable now opens in current Claude Code versions. Claude Code 2.1.358 refused it when the rule was longer than a few words, because the whole rule was in the question’s tab title. The tab title is now the rule’s shortcode, also in Codex and Copilot, and the question still shows the rule in full.
+- **Docs:** The README no longer calls the CLI early access. It now lists Codex as a supported agent and every command shown in `straion --help`: `find-rules`, `import-rules`, `source repo connect`, `validate`, `sync` and `disconnect`, `config`, and `setup --agent` for setting up agents without prompts.
 
 ## 0.1.30
 

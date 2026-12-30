@@ -30,13 +30,13 @@ SCIM manages the accounts. [SAML single sign-on (SSO)](saml-sso.md) logs people 
 3. Enter a **Name**, for example “Okta”.
 4. Under **SCIM Connection Type**, select your provider. If it is not in the list, select **Generic SCIM v2.0**.
 
-   ![The SCIM provisioning form with the connection type list open, showing Entra ID, OneLogin, Okta, JumpCloud and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
+   ![The SCIM provisioning form with the connection type list open, showing Entra ID, OneLogin, Okta, JumpCloud and Generic SCIM v2.0](https://straion.com/.netlify/images?url=_astro%2F01-connection-types.sjWhLOyO.jpg&w=3832&h=2544&dpl=6b3502b1215d6b9ba220df4c)
 5. Click **Create SCIM Connection**. Straion shows the two values your IdP needs:
 
    - **SCIM Endpoint**: the URL your IdP sends its requests to.
    - **SCIM Secret**: the bearer token that authenticates those requests. Treat it like a password.
 
-   ![The SCIM connection with the SCIM Endpoint, the hidden SCIM Secret and their copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b339f0975c248ab4b8e5c6d)
+   ![The SCIM connection with the SCIM Endpoint, the hidden SCIM Secret and their copy buttons](https://straion.com/.netlify/images?url=_astro%2F02-endpoint-and-secret.Csvi6YC2.jpg&w=3832&h=2544&dpl=6b3502b1215d6b9ba220df4c)
 
 Keep this page open. You copy both values into your IdP in the next step.
 
