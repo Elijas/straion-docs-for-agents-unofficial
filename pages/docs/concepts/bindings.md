@@ -14,7 +14,7 @@ A binding is a YAML file that applies collections from a central source to other
 
 By default, the rules of a [connected repository](rule-sources.md) apply only to that repository. Bindings let you keep shared rules in one place and choose where they apply.
 
-![A central source holds three collections: secure-coding, payments-safety and embedded-c. Each has a binding. The first binding applies secure-coding to all repositories. The second applies payments-safety to the billing and ledger repositories. The third applies embedded-c to the firmware repository and its submodules](https://straion.com/.netlify/images?url=_astro%2F01-collections-to-repositories.C7ohzJqu.png&w=2400&h=800&dpl=6b339f0975c248ab4b8e5c6d)
+![A central source holds three collections: secure-coding, payments-safety and embedded-c. Each has a binding. The first binding applies secure-coding to all repositories. The second applies payments-safety to the billing and ledger repositories. The third applies embedded-c to the firmware repository and its submodules](https://straion.com/.netlify/images?url=_astro%2F01-collections-to-repositories.C7ohzJqu.png&w=2400&h=800&dpl=6b3502b1215d6b9ba220df4c)
 
 This binding applies one [collection](rules-and-collections.md) to two repositories:
 

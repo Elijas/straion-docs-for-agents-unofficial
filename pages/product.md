@@ -18,7 +18,7 @@ Claude Code, Codex, Grok Build, or GitHub Copilot.
 
 Works with
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b339f0975c248ab4b8e5c6d) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b339f0975c248ab4b8e5c6d) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b339f0975c248ab4b8e5c6d)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b3502b1215d6b9ba220df4c) ![Claude Code](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b3502b1215d6b9ba220df4c) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b3502b1215d6b9ba220df4c) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b3502b1215d6b9ba220df4c)
 
 straion governance check
 
@@ -35,23 +35,29 @@ AI coding tools generate code fast but they don't know your architecture decisio
 requirements, or compliance obligations. The result is inconsistent code, failed reviews,
 and avoidable production risk.
 
-56%
+94%
 
-of AI-generated code needs rework
+of developers don't fully trust AI-generated code
 
-Before it can be merged, because it doesn't match company standards
+Only 6% completely agree that it's functionally correct.
 
-8hrs
+[Sonar, State of Code 2027](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/)
 
-weekly review time per senior engineer
+53%
 
-Spent on manual checks that should be automated
+of developers now spend more time reviewing code than creating it
 
-45%
+Up from 18% before they used AI tools.
 
-of compliance issues missed in manual review
+[Sonar, State of Code 2027](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/)
 
-Non-functional requirements are easy to overlook at scale
+38%
+
+of AI coding tasks in security tests produced vulnerable code
+
+When the prompt gave no security guidance.
+
+[Veracode, October 2026](https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62/)
 
 ---
 
@@ -114,7 +120,7 @@ Dynamic Rule Selection + Plan Validation · ↓ Production Risk
 
 PII handling, audit logging, retention rules: the non-functional requirements that slip when someone is in a hurry. Straion checks them on every task, not when someone remembers to.
 
-Contextual Feedback · 45% of Compliance misses, closed
+Contextual Feedback · ↓ Compliance misses
 
 ### A second look once the code exists
 
@@ -157,7 +163,7 @@ Engineering managers
 
 Validation happens before the PR, so senior engineers review for intent instead of running compliance checklists. And you get team-level visibility into which rules get violated most, not per-developer guesswork.
 
-Plan Validation + Reporting · 8 hrs/week back per senior engineer
+Plan Validation + Reporting · ↓ Review time
 
 Teams using AI tools 
 
@@ -173,11 +179,16 @@ Boundaries
 
 ## What Straion is not
 
-- A shared prompt file or an engineering checklist has no memory of your decisions, no team-level scoping, and no enforcement. Straion turns your actual standards into structured, queryable rules that agents check at every step, not a one-time hint that gets ignored or overwritten.
-- Straion works alongside Claude Code, Codex, Grok Build, and GitHub Copilot. It doesn't generate code, it governs how your AI tools use your standards.
-- Straion doesn't replace your wiki or your ADRs. It turns selected standards into machine-readable rules that AI agents can act on.
-- Linters check syntax and patterns after the fact. Straion validates intent and approach before code is written.
-- Rules are scoped to teams, repositories, stacks, and task types. A frontend team and a backend team get different rules for the same codebase.
+- Not just a CLAUDE.md or a generic best-practices skill.   
+   A shared prompt file or an engineering checklist has no memory of your decisions, no team-level scoping, and no enforcement. Straion turns your actual standards into structured, queryable rules that agents check at every step, not a one-time hint that gets ignored or overwritten.
+- Not a Copilot replacement.   
+   Straion works alongside Claude Code, Codex, Grok Build, and GitHub Copilot. It doesn't generate code, it governs how your AI tools use your standards.
+- Not a generic document store.   
+   Straion doesn't replace your wiki or your ADRs. It turns selected standards into machine-readable rules that AI agents can act on.
+- Not a static linter.   
+   Linters check syntax and patterns after the fact. Straion validates intent and approach before code is written.
+- Not a one-size-fits-all ruleset.   
+   Rules are scoped to teams, repositories, stacks, and task types. A frontend team and a backend team get different rules for the same codebase.
 
 ## Get started in under 5 minutes, stay on track as you scale
 

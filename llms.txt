@@ -11,7 +11,7 @@ Listed in reading order, grouped as on the site.
 
 ### Get started
 - [What is Straion?](https://straion.com/docs): Straion is the governance layer that helps your coding agents follow your team's rules and keeps a record of every verdict and approval.
-- [Get started with Straion](https://straion.com/docs/get-started/quickstart): Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes.
+- [Get started with Straion](https://straion.com/docs/get-started/quickstart): Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in 5 minutes.
 - [Import AGENTS.md, CLAUDE.md and Grok Build rules](https://straion.com/docs/get-started/import-rules): Turn the instructions in your AGENTS.md, CLAUDE.md, .cursor/rules and CONTRIBUTING.md files into Straion rules that every coding agent gets.
 
 ### Concepts
@@ -54,7 +54,7 @@ Listed in reading order, grouped as on the site.
 
 ### Resources
 - [Troubleshooting](https://straion.com/docs/resources/troubleshooting): Solutions to common Straion issues: agent setup checks, missing rules, network, certificate and Codex sandbox errors, hook timeouts, blocked commits, skills that do not show up after setup, and SAML SSO and SCIM provisioning errors.
-- [CLI changelog](https://straion.com/docs/resources/changelog): Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.30, published December 15, 2026.
+- [CLI changelog](https://straion.com/docs/resources/changelog): Release notes for every version of the Straion CLI (@straion/cli). The latest release is 0.1.31, published December 30, 2026.
 
 ## Site
 - [Make them code your way.](https://straion.com/): Straion puts your architecture rules, security policies, and coding standards in every developer's AI agent. Works with Claude Code, Codex, Grok Build, and Copilot.
@@ -94,9 +94,6 @@ Listed in reading order, grouped as on the site.
 
 ## Product
 - [The governancelayer for AI coding.](https://straion.com/product): Straion is the governance layer for AI coding. It keeps Claude Code, Codex, Grok Build, and Copilot aligned with your rules and standards, from first prompt to merge.
-- [AI Coding Agent Guidance with Company Standards | Straion](https://straion.com/product/ai-coding-guidance): Guide Claude Code, Codex, Grok Build, and Copilot with company-specific rules so AI-generated code follows your architecture, security, and quality standards.
-- [AI-Powered Code Review](https://straion.com/product/code-review): Automate pull request validation against non-functional requirements. Straion reduces manual review time and keeps code aligned with company standards.
-- [Transform vague ideas into actionable requirements](https://straion.com/product/feedback-on-requirements): Capture and manage your organization's requirements, and ensure your software specifications and code stay aligned every step of the way.
 - ["We already use AGENTS.md.Why do we need Straion?"](https://straion.com/product/straion-vs-agents-md): Already using AGENTS.md across your repos? See what Straion adds: a real before/after import, plus why the file breaks down at team scale.
 - ["We already run Cppcheck.Why would we need Straion?"](https://straion.com/product/straion-vs-cppcheck): Cppcheck finds MISRA violations after the code exists. Straion stops AI coding agents from writing them. An honest comparison, and why most AI-assisted MISRA teams should run both.
 - ["I already have custom skills.What does Straion add?"](https://straion.com/product/straion-vs-skills): Already using custom skills in Claude Code or Grok Build? Here's what Straion adds, and why the maintenance problem only grows at team scale.

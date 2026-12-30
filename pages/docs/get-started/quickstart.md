@@ -1,7 +1,7 @@
 ---
 title: "Get started with Straion"
 source: https://straion.com/docs/get-started/quickstart
-description: "Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes."
+description: "Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in 5 minutes."
 section: "Get started"
 order: 2
 prev: ../../docs.md
@@ -10,7 +10,7 @@ next: import-rules.md
 
 # Get started with Straion
 
-Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in under five minutes.
+Set up Straion: install the CLI, import your rules, and connect your first AI coding agent in 5 minutes.
 
 Straion keeps your coding agents aligned with your engineering standards.
 
