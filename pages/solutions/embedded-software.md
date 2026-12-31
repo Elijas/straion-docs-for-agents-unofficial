@@ -1,15 +1,15 @@
 ---
 title: "Agents move fast. Safety-critical code cannot.Straion is how you get both."
 source: https://straion.com/solutions/embedded-software
-description: "Straion gives every developer's AI agent the MISRA rules that apply to the task before it writes, and records the reason and approver behind every deviation. Works with Claude Code, Codex, Copilot and Grok Build."
+description: "Straion gives every developer's AI agent your CWE rules that apply to the task before it writes, and records the reason and approver behind every exception. Works with Claude Code, Codex, Copilot and Grok Build."
 ---
 
-For embedded teams working to MISRA
+For embedded C and C++ teams
 
 # Agents move fast. Safety-critical code cannot. Straion is how you get both.
 
-Straion hands every developer's agent the MISRA rules that apply to the task, before it
-plans and before it writes. When a deviation is unavoidable, the rule, the reason, and the
+Straion hands every developer's agent your CWE rules that apply to the task, before it
+plans and before it writes. When an exception is unavoidable, the rule, the reason, and the
 approver go on the record.
 
 [Book a technical demo
@@ -26,14 +26,14 @@ Waiting for approval
  src/net/frame_pool.c:118
 
 Rule
-:   MUST NOT call malloc, calloc, realloc or free outside startup.
+:   MUST free heap memory on every path, including error paths.
 
 Tags
-:   misra-c-2012 · rule-21.3 · required · deviable
+:   cwe-401 · memory · c
 
 Agent's reason
 :   "The vendor BSP allocates its ring buffer once during init and never frees it. I
-    cannot reach that code. Requesting a deviation."
+    cannot reach that code. Requesting an exception."
 
 Approve it and the decision is on the record: the rule, the reason, the file, who said yes,
 and when. Your next audit gets an answer instead of a shrug.
@@ -44,21 +44,21 @@ The blocker
 
 ## It was never about the agent's coding style.
 
-In a MISRA codebase the standard is not a preference. It is written into the contract, checked
-by the toolchain, and defended in front of an assessor. That changes what a non-deterministic
-code generator costs you.
+In a safety-critical codebase the coding standard is not a preference. It is written into the
+contract, checked by the toolchain, and defended in front of an assessor. That changes what a
+non-deterministic code generator costs you.
 
 01
 
 ### A generated violation is not a style nit.
 
-An agent that writes dynamic allocation into a Required-guideline codebase creates rework, a finding in the analyzer report, and a conversation you have to have later. Multiply that by every developer running an agent.
+An agent that writes an unchecked buffer copy into safety-critical code creates rework, a finding in the analyzer report, and a conversation you have to have later. Multiply that by every developer running an agent.
 
 02
 
-### An undocumented deviation is worse.
+### An undocumented exception is worse.
 
-Deviations are part of normal engineering. Deviations nobody wrote down are not. When the guideline compliance summary is assembled, an unexplained deviation has no author, no rationale, and no approver.
+Exceptions are part of normal engineering. Exceptions nobody wrote down are not. When the evidence for the audit is assembled, an unexplained exception has no author, no rationale, and no approver.
 
 03
 
@@ -77,13 +77,13 @@ get a record of every decision it could not make on its own.
 
 ### Standards-aware before the first line
 
-Straion selects the rules that apply to the task at hand and puts them in the agent's context before it plans. Dynamic allocation, recursion, pointer conversions, essential types: the agent writes to the standard instead of you catching it afterwards.
+Straion selects the rules that apply to the task at hand and puts them in the agent's context before it plans. Buffer bounds, unchecked return values, integer overflow, memory that is never freed: the agent writes to your rules instead of you catching it afterwards.
 
-Mandatory guidelines are never offered as deviable. The agent fixes the code or it stops.
+Forbid a rule, and nobody can accept a violation of it in the session.
 
-### Every deviation on the record
+### Every exception on the record
 
-When a deviation is genuinely needed, Straion captures the rule, the justification, the file, the approver and the date as a structured decision. Not a comment in the source. Not a message in a chat log nobody kept.
+When an exception is genuinely needed, Straion captures the rule, the justification, the file, the approver and the date as a structured decision. Not a comment in the source. Not a message in a chat log nobody kept.
 
 Export the decisions when it is time to assemble your evidence.
 
@@ -93,9 +93,9 @@ Straion is not a static analyzer and will never claim to be one. It runs before 
 
 Keep Axivion, Polyspace, LDRA, Coverity or Parasoft exactly as they are.
 
-### Your rules, next to MISRA
+### All your rules in one place
 
-The MISRA-aligned pack is a starting point. Your internal coding standard, your project deviation permits and your architecture rules live in the same place, selected the same way.
+Your CWE rules, your internal coding standard, your project exceptions and your architecture rules live in the same place, selected the same way.
 
 ### Rules live in your Git
 
@@ -105,7 +105,7 @@ On Enterprise plans rules are plain files on a dedicated branch in your own repo
 
 Straion works inside Claude Code, Codex, GitHub Copilot and Grok Build, so nobody has to switch tools. Install the CLI and add the skill. The CLI runs locally and doesn't send your code files to Straion.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b3502b1215d6b9ba220df4c) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b3502b1215d6b9ba220df4c) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b3502b1215d6b9ba220df4c) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b3502b1215d6b9ba220df4c)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b351bcd3894a66795303590) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b351bcd3894a66795303590) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b351bcd3894a66795303590) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b351bcd3894a66795303590)
 
 Same prompt, two outcomes 
 
@@ -136,9 +136,9 @@ int parse_frame(uint8_t *src, int len)
 }
 ```
 
-- Rule 21.3  Allocation from the standard library in a codebase that allocates statically.
-- Rule 16.4  Switch statement without a default label.
-- Rule 15.6  Body of an if statement is not a compound statement.
+- CWE-401  The buffer from malloc is never freed, on any path.
+- CWE-690  The result of malloc is used without a NULL check.
+- CWE-478  Switch statement without a default label.
 
 Three findings for your analyzer to be fixed in an additional iteration.
 
@@ -180,9 +180,9 @@ int32_t parse_frame(const uint8_t *src, uint16_t len)
 }
 ```
 
-- 21.3  Static buffer. No allocation to justify.
-- 16.4  Default label handles the unknown command.
-- 15.5  One exit at the end, the way the rest of the file does it.
+- CWE-401  Static buffer. Nothing to free.
+- CWE-690  No allocation that can fail, so no NULL to check for.
+- CWE-478  Default label handles the unknown command.
 
 Nothing to fix in review. Nothing to explain in the audit.
 
@@ -202,7 +202,7 @@ them are ever written. The tool you qualified into your toolchain stays exactly 
 
    ### Straion
 
-   Applicable rules go in before the plan. Deviations get resolved or recorded.
+   Applicable rules go in before the plan. Violations get fixed or recorded.
 3. 03
 
    ### Code review
@@ -227,15 +227,15 @@ developer and the agent, and nowhere else.
 1. ### Install the CLI
 
    Your team keeps the agent it already uses: Claude Code, Codex, GitHub Copilot or Grok Build. Install the CLI globally, then connect it. The CLI doesn't send your code files to Straion.
-2. ### Start from the rule pack
+2. ### Add your rules
 
-   Load the MISRA-aligned pack for C:2012 and C++:2023, then add your project standard, your deviation permits and your architecture rules on top. Every statement is editable.
+   Add rules for the CWE weaknesses that matter to your team, your project standard, your exceptions and your architecture rules. Every statement is editable.
 3. ### The agent gets the rules that apply
 
    Straion selects the relevant rules from the task and hands them to the agent before it plans. Not the whole standard. The part that matters for this change.
-4. ### Deviations get resolved or recorded
+4. ### Violations get fixed or recorded
 
-   If the agent stops with a rule open, Straion sends it back. The agent fixes the code, or a developer approves the deviation, and the audit trail records why.
+   If the agent stops with a rule open, Straion sends it back. The agent fixes the code, or a developer approves the exception, and the audit trail records why.
 
 Objections
 
@@ -245,7 +245,7 @@ Asked by the person who has to sign off. Answered without the marketing.
 
 ### "We already run Axivion, Polyspace or LDRA."
 
-Keep them. They are your gate and Straion is not trying to be one. Static analysis reports violations after the agent has written them, which means a person still has to go back and rework the code. Straion runs earlier, so most of those violations never get written, and the deviations that remain carry a documented rationale your analyzer has no way to capture.
+Keep them. They are your gate and Straion is not trying to be one. Static analysis reports violations after the agent has written them, which means a person still has to go back and rework the code. Straion runs earlier, so most of those violations never get written, and the exceptions that remain carry a documented rationale your analyzer has no way to capture.
 
 ### "We cannot let an AI agent near safety-critical code."
 
@@ -253,11 +253,11 @@ You can show how each applicable rule was handled. The agent gets the rules befo
 
 ### "Is Straion certified or qualified?"
 
-No, and we will not imply otherwise. Straion is a guardrail and a record, not a verification tool, and it carries no tool qualification. It helps your developers and their agents write to the standard and it documents the decisions behind deviations. Confirming conformance stays with your qualified toolchain and your process.
+No, and we will not imply otherwise. Straion is a guardrail and a record, not a verification tool, and it carries no tool qualification. It helps your developers and their agents write to your rules and it documents the decisions behind exceptions. Confirming conformance stays with your qualified toolchain and your process.
 
-### "Do you ship the MISRA guidelines themselves?"
+### "Where do the CWE rules come from?"
 
-No. The guidelines are published and licensed by MISRA and the documents stay the authority. Straion ships a rule pack written in our own words, structured so an agent can act on it, and mapped to the guidelines you work to. You can edit every statement, and you can add your own standard beside it.
+From your team. CWE is a public list of software and hardware weaknesses, not a coding standard. You decide which weaknesses matter for your code and add a rule for each, next to your own coding standard. Straion gives the agent the rules that apply to the task.
 
 [How we handle your code and data →](../security.md) [What the CLI actually sends →](../how-it-works.md) [Straion vs Cppcheck →](../product/straion-vs-cppcheck.md)
 
@@ -288,7 +288,7 @@ Your rules, your task context and your usage are never used to train models. Not
 
 ## Set it up in 5 minutes
 
-Your MISRA rule pack and your internal coding standards in every developer's agent before it
+Your CWE rules and your internal coding standards in every developer's agent before it
 writes a line of code.
 
 Works with Claude Code, Codex, GitHub Copilot & Grok Build. Sits upstream of the analyzer you already
@@ -299,7 +299,7 @@ qualified. No credit card required.
 
 ### Book a technical demo
 
-We'll go through your rule pack, your agent setup, and how a deviation gets recorded and
+We'll go through your rules, your agent setup, and how an exception gets recorded and
 approved. Bring your safety lead.
 
 Pick a time for a call. The booking calendar loads from cal.com.

@@ -1,10 +1,10 @@
 ---
 title: "\"We already run Cppcheck.Why would we need Straion?\""
 source: https://straion.com/product/straion-vs-cppcheck
-description: "Cppcheck finds MISRA violations after the code exists. Straion stops AI coding agents from writing them. An honest comparison, and why most AI-assisted MISRA teams should run both."
+description: "Cppcheck finds CWE weaknesses after the code exists. Straion stops AI coding agents from writing them. An honest comparison, and why most AI-assisted C and C++ teams should run both."
 ---
 
-Cppcheck vs Straion for MISRA
+Cppcheck vs Straion for CWE
 
 # "We already run Cppcheck. Why would we need Straion?"
 
@@ -36,8 +36,8 @@ Cppcheck verifies the code. Straion shapes it before it exists.
 "Cppcheck is an analyzer. Straion is not."
 
 Cppcheck parses your C and C++ and reports violations once the code is written. Straion is
-a rules layer for AI coding agents. It hands the agent the MISRA rules for the task before
-it plans, and keeps a record of every deviation. It works upstream of your analyzer and
+a rules layer for AI coding agents. It hands the agent your CWE rules for the task before
+it plans, and keeps a record of every exception. It works upstream of your analyzer and
 does not replace it.
 
 01
@@ -52,14 +52,14 @@ at all.
 
 ### Cppcheck is the evidence. Straion is not.
 
-For MISRA compliance evidence, an assessor will accept a qualified analyzer like
+For compliance evidence, an assessor will accept a qualified analyzer like
 Cppcheck Premium. Straion carries no certification and does not try to fill that role.
 
 03
 
 ### A suppression is not a decision record.
 
-When an agent asks to deviate, Straion records the rule, the justification, the file,
+When an agent asks for an exception, Straion records the rule, the justification, the file,
 the approver and the date. Your analyzer sees the suppression. Straion keeps the reason
 behind it.
 
@@ -75,7 +75,7 @@ Open source and Premium
 
 ### Straion
 
-With the MISRA rule pack
+With the rules your team adds
 
 When it acts
 :   Cppcheck
@@ -89,23 +89,17 @@ What it checks
 :   Straion
      Works through a supported AI coding agent. Checks specs and code, written by a human or an AI.
 
-MISRA editions
+CWE
 :   Cppcheck
-     Open source: MISRA C:2012. Premium: newer MISRA C (2023, 2025) and MISRA C++ (2008, 2023).
+     Open source: its own bug checks, most of them linked to a CWE ID. Premium: also the CWE Top 25.
 :   Straion
-     A rule pack for MISRA C:2012 and C++:2023. Add your own project rules, deviation permits and architecture rules on top.
+     Any weakness your team writes a rule for. Your project rules, exceptions and architecture rules sit next to them.
 
 Other standards
 :   Cppcheck
-     Open source: its own bug checks, each linked to a CWE ID. Premium: also CERT C, CERT C++, AUTOSAR C++14 and the CWE Top 25.
+     Open source: MISRA C:2012, partial. Premium: newer MISRA C (2023, 2025), MISRA C++ (2008, 2023), CERT C, CERT C++ and AUTOSAR C++14 (partial).
 :   Straion
-     Any standard you can write down as rules. For example OWASP Top 10, CWE, AUTOSAR, CERT, or your own best practices.
-
-Coverage
-:   Cppcheck
-     The open source MISRA addon is partial. Full coverage needs Premium.
-:   Straion
-     Agent guardrails. Covers MISRA directives as well as rules.
+     Any standard you can write down as rules.
 
 Qualification
 :   Cppcheck
@@ -113,17 +107,17 @@ Qualification
 :   Straion
      Not certified. Conformance stays with your qualified toolchain.
 
-Deviations
+Exceptions
 :   Cppcheck
      Suppressions, plus compliance reports in Premium.
 :   Straion
      A structured record of rule, justification, file, approver and date. You can export it.
 
-Rule texts
+Where rules come from
 :   Cppcheck
-     Needs your licensed MISRA texts for full messages.
+     Built into the analyzer. Addons can extend them.
 :   Straion
-     Ships its own rule pack, written in our words and mapped to the guidelines. It does not ship the MISRA documents.
+     Your team adds them. You can edit every statement.
 
 Data and hosting
 :   Cppcheck
@@ -141,7 +135,7 @@ Our recommendation
 
 ## Straion before the code. Cppcheck after it.
 
-Straion works upstream to cut findings and document deviations. Cppcheck Premium, or another
+Straion works upstream to cut findings and document exceptions. Cppcheck Premium, or another
 qualified analyzer, stays in CI as the verification gate.
 
 1. 01
@@ -153,7 +147,7 @@ qualified analyzer, stays in CI as the verification gate.
 
    ### Straion
 
-   The rules that apply go in before the plan. Deviations get fixed or recorded with an approver.
+   The rules that apply go in before the plan. Violations get fixed or recorded with an approver.
 3. 03
 
    ### Code review
@@ -183,11 +177,11 @@ example.
 
 What is the difference between Cppcheck and Straion?  
 
-Cppcheck is a static analyzer. It parses your C and C++ and reports violations after the code exists. Straion is not an analyzer. It is a rules layer for AI coding agents. It gives the agent the MISRA rules that apply to the task before it plans and writes, stops it from closing a task with an open violation, and records the reason and approver behind every deviation.
+Cppcheck is a static analyzer. It parses your C and C++ and reports violations after the code exists. Straion is not an analyzer. It is a rules layer for AI coding agents. It gives the agent your CWE rules that apply to the task before it plans and writes, stops it from closing a task with an open violation, and records the reason and approver behind every exception.
 
-  Does Straion replace Cppcheck or another MISRA analyzer?  
+  Does Straion replace Cppcheck or another static analyzer?  
 
-No. If you need MISRA compliance evidence, a qualified analyzer such as Cppcheck Premium, Axivion, Polyspace, LDRA, Coverity or Parasoft is what an assessor will accept. Straion carries no tool qualification and does not try to fill that role. It works upstream of your analyzer, so fewer violations reach it.
+No. If you need compliance evidence, a qualified analyzer such as Cppcheck Premium, Axivion, Polyspace, LDRA, Coverity or Parasoft is what an assessor will accept. Straion carries no tool qualification and does not try to fill that role. It works upstream of your analyzer, so fewer violations reach it.
 
   Do I need Straion if my team does not use AI coding agents?  
 
