@@ -25,21 +25,21 @@ Waiting for approval
  src/net/frame_pool.c:118
 
 Rule
-:   MUST NOT call malloc, calloc, realloc or free outside startup.
+:   MUST free heap memory on every path, including error paths.
 
 Tags
-:   misra-c-2012 · rule-21.3 · required · deviable
+:   cwe-401 · memory · c
 
 Agent's reason
 :   "The vendor BSP allocates its ring buffer once during init and never frees it. I
-    cannot reach that code. Requesting a deviation."
+    cannot reach that code. Requesting an exception."
 
 Approve it and the decision is on the record: the rule, the reason, the file, who said yes,
 and when. Your next audit gets an answer instead of a shrug.
 
 [Read how to catch violations before review](blog/rule-violations-code-review.md)
 
-   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b3502b1215d6b9ba220df4c)
+   ![Stray the squirrel waving a race flag](https://straion.com/.netlify/images?url=_astro%2Fstray-race-flag-waving.DE8iyHi0.png&fm=png&w=500&h=462&dpl=6b351bcd3894a66795303590)
 
 ---
 
@@ -48,8 +48,8 @@ For safety-critical code software
 ## Building embedded software?
 
 Most teams keep agents out of embedded code. One generated violation turns into a finding you
-defend at audit. So does one deviation nobody wrote down. Straion gives your agent the MISRA rules
-that apply to the task before it writes, and every deviation goes on the record with its
+defend at audit. So does one exception nobody wrote down. Straion gives your agent your CWE rules
+that apply to the task before it writes, and every exception goes on the record with its
 reason and approver.
 
 [Straion for embedded software](solutions/embedded-software.md)
@@ -188,7 +188,7 @@ Catch mistakes before they cost tokens. Validate your AI's proposed approach aga
 
 Claude Code, Codex, GitHub Copilot & Grok Build ready. Install the Straion CLI globally and add the skill. Integrates with your existing AI coding workflow in minutes.
 
-![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b3502b1215d6b9ba220df4c) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b3502b1215d6b9ba220df4c) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b3502b1215d6b9ba220df4c) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b3502b1215d6b9ba220df4c)
+![Grok Build](https://straion.com/_astro/cursor.BgqlSlVP.svg?dpl=6b351bcd3894a66795303590) ![Claude](https://straion.com/_astro/claude.8mBNgHyt.svg?dpl=6b351bcd3894a66795303590) ![GitHub Copilot](https://straion.com/_astro/github-copilot.D9kKwRWf.svg?dpl=6b351bcd3894a66795303590) ![Codex](https://straion.com/_astro/codex.BxcUX5cK.svg?dpl=6b351bcd3894a66795303590)
 
 ### Rules Live in Your Git
 
@@ -228,7 +228,7 @@ Partners
 
 ## Shaping the future with our pilot partners
 
-[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b3502b1215d6b9ba220df4c)](https://www.dynatrace.com/)
+[![Logo of our Partner Dynatrace](https://straion.com/.netlify/images?url=_astro%2FDynatrace_Logo_color_negative_horizontal.BVqT2dTr.png&fm=png&w=2048&h=364&dpl=6b351bcd3894a66795303590)](https://www.dynatrace.com/)
 
 Ready to join?
 
@@ -243,8 +243,8 @@ Funding
 
 ## Supported & funded by
 
-[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b3502b1215d6b9ba220df4c)](https://marathon.vc/)
+[![Marathon Logo](https://straion.com/.netlify/images?url=_astro%2Fmarathon.Chr47bMq.png&w=500&h=103&dpl=6b351bcd3894a66795303590)](https://marathon.vc/)
 
-[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b3502b1215d6b9ba220df4c)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b3502b1215d6b9ba220df4c) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b3502b1215d6b9ba220df4c)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b3502b1215d6b9ba220df4c)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b3502b1215d6b9ba220df4c)](https://daytona.io/startups?utm_source=straion.com)
+[![Austrian Wirtschaftsservice - logo](https://straion.com/_astro/aws-logo.-fg8QdzF.svg?dpl=6b351bcd3894a66795303590)](https://www.aws.at/)  ![Federal Ministry Republic of Austria Climate Action, Environment, Energy, Mobility, Innovation and Technology - logo](https://straion.com/.netlify/images?url=_astro%2Fbmk-logo.madhDZXc.png&w=1717&h=712&dpl=6b351bcd3894a66795303590) ![Federal Ministry Republic of Austria Labour and Economy logo](https://straion.com/.netlify/images?url=_astro%2Fbmaw-logo.mrB4g2HR.png&w=1317&h=463&dpl=6b351bcd3894a66795303590)  [![tech2b Logo](https://straion.com/.netlify/images?url=_astro%2Ftech2b-logo.BwIH0KKX.png&w=843&h=597&dpl=6b351bcd3894a66795303590)](https://www.tech2b.at/startup/straion/)   [![Daytona Logo](https://straion.com/_astro/daytona-logo.Cga6w_5Z.svg?dpl=6b351bcd3894a66795303590)](https://daytona.io/startups?utm_source=straion.com)
 
 ---
