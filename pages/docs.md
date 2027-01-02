@@ -24,7 +24,7 @@ Coding agents write code faster than your team can check it. Without Straion, tw
 
 ## How Straion helps prevent violations
 
-![Four boxes in a row. Your rules, in your git repository, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DiQAVhep.png&w=2400&h=600&dpl=6b351bcd3894a66795303590)
+![Four boxes in a row. Your rules, in your git repository, go to Straion. Straion picks the rules that apply to the task and gives them to the coding agent. Straion steers the agent: it checks the plan and the code to prevent violations, and asks you before a violation ships. Straion records the verdicts and approvals in the audit trail, the last box. The matching and the audit trail are both marked as parts of Straion](https://straion.com/.netlify/images?url=_astro%2F01-where-straion-fits.DiQAVhep.png&w=2400&h=600&dpl=6b38f9560df3e300a1d604b0)
 
 1. **Before the code: the right rules.** The agent describes the task, and Straion returns only the [rules](docs/concepts/rules-and-collections.md) that apply. The agent checks its implementation plan against them before it writes code.
 2. **After the code: a verdict for every rule.** The agent checks its changes and records whether they meet each rule. If it stops while a rule is open, Straion sends it back. If it stops again, Straion tells you which rules are open.

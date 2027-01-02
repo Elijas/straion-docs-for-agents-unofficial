@@ -78,7 +78,7 @@ MUST NOT use the `any` type.
 
 At the end, the agent shows the collections it created:
 
-![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b351bcd3894a66795303590)
+![The Straion CLI printing a 'Created collections' summary table, listing each rule collection and the number of rules it contains](https://straion.com/.netlify/images?url=_astro%2F03-created-collections.ChjMU2b4.jpg&w=806&h=510&dpl=6b38f9560df3e300a1d604b0)
 
 If your rules branch is protected, Straion can’t push to it. It pushes a branch that starts with `straion/rules/import-` instead. Open a pull request from that branch into `straion/rules/v1`. After the merge, run `straion source repo sync`, unless your CI already does.
 
@@ -86,14 +86,14 @@ If your rules branch is protected, Straion can’t push to it. It pushes a branc
 
 Open the **Rules** page in the Straion app and read through the new collections.
 
-![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b351bcd3894a66795303590)
+![The Straion Rules page listing imported collections such as Backend Tests, Playwright Patterns, Zod DTOs, and Node Definitions, each with a description and an 'Extracted from' repository badge](https://straion.com/.netlify/images?url=_astro%2F04-rules-list.CQ8CKef2.jpg&w=1080&h=596&dpl=6b38f9560df3e300a1d604b0)
 
 Check two things:
 
 - **Is anything missing?** Compare the rules with your files.
 - **Is each rule as strict as you want?** `MUST` is mandatory. `SHOULD` is a recommendation.
 
-![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b351bcd3894a66795303590)
+![A single collection opened in Straion, showing its rules numbered in order, each beginning with a strength word such as MUST or SHOULD](https://straion.com/.netlify/images?url=_astro%2F05-collection-rules.D0p0r1Ur.jpg&w=1080&h=596&dpl=6b38f9560df3e300a1d604b0)
 
 ## 6. Retire the old files
 
